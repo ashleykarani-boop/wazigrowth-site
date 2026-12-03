@@ -1,0 +1,545 @@
+(function () {
+  'use strict';
+
+  var CAL = 'https://calendar.app.google/c9VuKSQPjsdKh8rL7';
+  var EMAIL = 'ashley.karani@wazigrowth.com';
+  var WA_TEXT = '+254 705 789 262';
+  var SOCIALS = [
+    { name: 'Instagram', handle: '@wazigrowth_', href: 'https://www.instagram.com/wazigrowth_' },
+    { name: 'LinkedIn', handle: 'wazigrowth', href: 'https://www.linkedin.com/in/wazigrowth-8a6178454/' },
+    { name: 'TikTok', handle: '@wazigrowth', href: 'https://www.tiktok.com/@wazigrowth' },
+    { name: 'Facebook', handle: 'wazigrowth', href: 'https://www.facebook.com/wazigrowth' },
+    { name: 'X', handle: '@wazigrowth', href: 'https://x.com/wazigrowth' }
+  ];
+
+  // To add a product, add one entry to this list. Tabs, hero, briefing, sections,
+  // chat options and cross-links all render from it. Products that define
+  // connectors and expSteps also show the Connect and Experiments sections.
+  var PRODUCTS = [
+    {
+      id: 'analytics',
+      name: 'Wazi Analytics',
+      navCta: 'Book a data map call',
+      audience: 'For any team with data in more than one place',
+      blurb: 'Connect any source, get insights and recommended actions, and chat with your data.',
+      eyebrow: 'Insights, actions and chat for any data',
+      headline: 'Your data speaks up. Then it tells you what to do.',
+      sub: 'Wazi Analytics connects every source you have, flags what matters as soon as new data arrives, and recommends an action to your team with the reason and the expected result. Ask your data anything, whenever you like.',
+      promises: [
+        { t: 'Insights', d: 'Spoken up, not buried in a report' },
+        { t: 'Actions', d: 'Recommended, with the reason' },
+        { t: 'Chat', d: 'At any frequency you choose' }
+      ],
+      sources: ['Warehouses', 'Databases', 'Ad platforms', 'CRMs', 'Spreadsheets', 'Any API'],
+      ctaPrimary: 'Book a data map call',
+      demoTitle: 'Your briefing, Wednesday morning',
+      kpis: [
+        { label: 'Sources', value: '6 connected', note: 'ads, shop, CRM, database, sheets' },
+        { label: 'Last refresh', value: '06:00', note: 'daily schedule' },
+        { label: 'Waiting', value: '3 actions', note: 'for your approval' }
+      ],
+      feedLabel: 'Insights and recommended actions',
+      actionLabel: 'Do this',
+      approveLabel: 'Approve',
+      doneLabel: 'Approved. Undo',
+      pendingText: 'Waiting for your approval. Nothing changes in your accounts until your team acts on it.',
+      doneText: 'Approved and marked for your team to carry out.',
+      feed: [
+        { tone: 'crit', tag: 'Act now', impact: 'Saves about KES 18k a week', insight: 'CPA rose 38% on Tuesday. TikTok spend doubled after a budget change while conversions stayed flat.', action: 'Cut the TikTok daily budget back to KES 12k and pause two ad sets.' },
+        { tone: 'ok', tag: 'Opportunity', impact: 'About 25 to 35 more orders', insight: 'Google brand search is under its budget cap and has the lowest CPA this month.', action: 'Move KES 40k from TikTok to Google brand search.' },
+        { tone: 'ok', tag: 'Test result', impact: 'About 14% more conversions', insight: 'Free delivery over KES 3,000 won after 14 days: 3.2% against 2.8%, at 96% confidence.', action: 'Roll it out to all customers.' }
+      ],
+      chat: [
+        { q: 'What changed in revenue since last week?', a: 'Revenue is up 9%. Almost all of it comes from repeat customers in the Shopify orders, while new-customer revenue is flat and ad spend rose 14%.', d: 'Revenue from the orders table, week over week, split by first-order flag. Spend from the ad platform tables.' },
+        { q: 'Did the free-delivery test win?', a: 'Variant B converted at 3.2% against 2.8% for the control, with 96% confidence after 14 days. It meets your rule to roll out.', d: 'Two-proportion test on orders per session. Rule set at 95% confidence and a 7-day minimum.' },
+        { q: 'Which leads are going cold?', a: 'Nineteen leads have had no reply in 10 days, and fourteen of them came from the same campaign. Suggested action: send the follow-up sequence and review that landing page.', d: 'CRM leads with last activity older than 10 days, joined to campaign source.' }
+      ],
+      howTitle: 'We speak up when something matters, and recommend the next action.',
+      howSub: 'Reports wait for someone to open them. Wazi Analytics watches your data on the schedule you choose and tells your team when something changes, why it changed, and what to do about it.',
+      insights: ['Trends, growth and anomalies across every source you connect', 'Joins between systems, such as ad spend to orders to repeat purchases', 'Metric definitions your whole team shares', 'Data quality checks, so a broken feed is caught before it drives a decision'],
+      actions: ['A recommended next step with the reason and the expected range', 'Experiments you can set up, run and read with confidence', 'Alerts when a metric moves outside its normal range', 'Every action waits for a person to approve it'],
+      outputs: ['Dashboards with a login for each team', 'Briefings by email or Slack on your schedule', 'Reports and review packs', 'Chat with your data, with the definition shown'],
+      pushes: [
+        { via: 'Slack alert', when: 'Tue 07:02', text: 'CPA is up 38% since yesterday. TikTok spend doubled and conversions did not. Recommended: cut the TikTok daily budget. Review and approve in the dashboard.' },
+        { via: 'Email briefing', when: 'Mon 08:00', text: 'Last week revenue rose 9%, new-customer revenue was flat. Three actions are waiting for you.' },
+        { via: 'Dashboard', when: 'Wed 14:20', text: 'The free-delivery test reached 96% confidence. Variant B wins. Roll it out?' }
+      ],
+      connectTitle: 'If it holds data, we can usually connect it.',
+      connectors: [
+        { t: 'Warehouses and databases', tools: 'BigQuery · Snowflake · Postgres · MySQL · Redshift', d: 'Read-only access to the tables you choose. The data stays where it is.' },
+        { t: 'Ad and web platforms', tools: 'Google Ads · Meta · TikTok · Bing · GA4', d: 'Spend, clicks and conversions pulled on your schedule and kept as history.' },
+        { t: 'Commerce and payments', tools: 'Shopify · WooCommerce · payment and mobile money exports', d: 'Orders, customers and refunds tied back to the campaigns that drove them.' },
+        { t: 'CRM and sales', tools: 'HubSpot · Salesforce · Zoho', d: 'Leads, deals and stages, so marketing and sales read from the same numbers.' },
+        { t: 'Files and sheets', tools: 'CSV · Excel · Google Sheets', d: 'Upload or link the spreadsheet your team already keeps. Refreshed on a schedule.' },
+        { t: 'Anything with an API', tools: 'REST · webhooks · custom exports', d: 'If a system can send data, we build the connector and document it for you.' }
+      ],
+      expTitle: 'Test a change before you commit to it.',
+      expSteps: [
+        { when: 'Define', what: 'State the change, the metric it should move and how much of a lift counts as a win.' },
+        { when: 'Run', what: 'Split traffic or customers between control and variant. Exposure is tracked from your own data.' },
+        { when: 'Measure', what: 'See lift, confidence and sample size as results arrive, with the test used shown.' },
+        { when: 'Decide', what: 'Roll out, extend or stop. The decision and the evidence are saved for the team.' }
+      ],
+      cadTitle: 'Chat with your data at the pace your team works.',
+      cadDefault: 2,
+      cadence: [
+        { name: 'Live', d: 'Where a source supports it, questions run against the latest data it makes available. Some platforms limit how often data can be pulled.', ex: 'Best for spend checks during a campaign launch or a sales event.' },
+        { name: 'Hourly', d: 'Sources refresh every hour. Alerts fire as soon as a metric moves out of range.', ex: 'Best for order volume, stock and same-day performance.' },
+        { name: 'Daily', d: 'Data refreshes overnight and the morning briefing is ready before your team starts.', ex: 'Best for pacing, orders and pipeline reviews.' },
+        { name: 'Weekly', d: 'A fresh view each week, with what changed and what to do about it.', ex: 'Best for Monday team reviews and experiment readouts.' },
+        { name: 'Monthly', d: 'A full month, closed and reconciled, with trends against last month and last year.', ex: 'Best for board packs, client reports and budget reviews.' },
+        { name: 'On demand', d: 'Upload a file or point us at a source and ask. Nothing runs on a schedule.', ex: 'Best for one-off questions and audits.' }
+      ],
+      channels: [
+        { name: 'Dashboard', d: 'Chat inside your WaziGrowth dashboard, with charts and tables in the answer.' },
+        { name: 'Email', d: 'Reply to your briefing with a question and get the answer by return email.' },
+        { name: 'Slack', d: 'Ask in a channel or a direct message and get the answer where your team already works.' },
+        { name: 'WhatsApp', d: 'Available on request for teams that want short answers on their phone, with a link to the full view.' }
+      ],
+      waysTitle: 'Wherever your data lives, there is a way in.',
+      paths: [
+        { name: 'Data in a warehouse', who: 'Teams that already keep their data in one place.', pitch: 'We connect read-only to your warehouse, agree the metric definitions with you, and put insights, actions, experiments and chat on top. Nothing leaves your environment.', steps: [
+          { when: 'Week 1', what: 'Review your tables and agree on metric definitions.' },
+          { when: 'Week 2', what: 'Build the metrics layer, dashboards and alerts.' },
+          { when: 'Week 3 on', what: 'Chat, briefings and experiments on the schedule you choose.' }
+        ] },
+        { name: 'Data in tools and apps', who: 'Teams whose data sits in ad platforms, CRMs and commerce tools.', pitch: 'We connect each tool, land the data in a warehouse that you own, join it across systems, and add the same insights, actions and chat on top.', steps: [
+          { when: 'Week 1', what: 'Connect your sources read-only and load the history.' },
+          { when: 'Week 2', what: 'Clean and join the data. Agree on metrics and launch the first dashboard.' },
+          { when: 'Week 3 on', what: 'Chat, experiments and briefings, with new sources added as you need them.' }
+        ] },
+        { name: 'Data in files', who: 'Teams that run on spreadsheets and exports.', pitch: 'Start with the files you already have. We clean and combine them, set up a refresh schedule, and your team can chat with the result straight away. Connect live systems later.', steps: [
+          { when: 'Day 1', what: 'Share your files and the questions you want answered.' },
+          { when: 'Week 1', what: 'Clean, combine and define the metrics.' },
+          { when: 'Ongoing', what: 'Refresh on your schedule as new files arrive.' }
+        ] }
+      ],
+      trustTitle: 'You choose what we can see.',
+      trust: [
+        { t: 'You pick the data', d: 'We read only the tables, files and accounts you approve, and you can remove access at any time.' },
+        { t: 'Your environment', d: 'Data lands in a warehouse in your name, or stays where it already is.' },
+        { t: 'Answers you can check', d: 'Every chat answer shows the metric definition and the query behind it.' }
+      ],
+      ctaTitle: 'Tell us where your data lives.',
+      offers: [
+        { t: 'Data map call', d: 'A 15-minute call. We list your sources, the questions you want answered, and how often you need answers. No access is needed to book.', cta: 'Book a time', kind: 'cal' },
+        { t: 'One-question pilot', d: 'Pick one question that matters. We connect the data it needs and answer it, with chat live for your team.', cta: 'Ask about a pilot by email', kind: 'mail', subject: 'Wazi Analytics pilot enquiry', msg: 'Hello WaziGrowth, I would like to ask about a Wazi Analytics pilot.' }
+      ]
+    },
+    {
+      id: 'marketing',
+      name: 'Marketing Analytics',
+      navCta: 'Book a tracking check',
+      audience: 'For agencies, lead-gen and e-commerce brands',
+      blurb: 'Your ad platforms in one warehouse you own, with same-day alerts and recommended moves.',
+      eyebrow: 'For agencies, lead-gen and e-commerce brands',
+      headline: 'Every shilling of ad spend, one version of the truth.',
+      sub: 'Marketing Analytics connects your ad platforms to a warehouse you own, flags what needs attention the same day, and recommends the next move with the reason. Ask your numbers anything, whenever you like.',
+      promises: [
+        { t: 'One source', d: 'Google, Meta, TikTok and Bing together' },
+        { t: 'Same-day alerts', d: 'Pacing, CPA spikes, tracking breaks' },
+        { t: 'Chat', d: 'Plain English, definitions shown' }
+      ],
+      sources: ['Google Ads', 'Meta', 'TikTok', 'Bing', 'More on request'],
+      ctaPrimary: 'Book a tracking check',
+      demoTitle: 'Your briefing, this month',
+      kpis: [
+        { label: 'MTD spend', value: 'KES 1.42M', note: 'of KES 1.66M target to date' },
+        { label: 'Blended CPA', value: 'KES 1,180', note: 'across four platforms' },
+        { label: 'Tracking', value: '1 break', note: 'Bing tag not firing' }
+      ],
+      feedLabel: 'Insights and recommended actions',
+      actionLabel: 'Do this',
+      approveLabel: 'Approve',
+      doneLabel: 'Approved. Undo',
+      pendingText: 'Waiting for your approval. We never change your ad accounts. Your team applies each approved action.',
+      doneText: 'Approved and marked for your team to carry out.',
+      feed: [
+        { tone: 'crit', tag: 'Act now', impact: 'Restores Bing reporting', insight: 'Bing conversions have read zero since Monday. The conversion tag stopped firing.', action: 'Re-add the Bing conversion tag. We provide the exact snippet.' },
+        { tone: 'warn', tag: 'Over pace', impact: 'Brings the month back to target', insight: 'TikTok is 18% over pace and conversions are flat.', action: 'Lower the TikTok daily cap from KES 14k to KES 11k.' },
+        { tone: 'ok', tag: 'Opportunity', impact: 'About 25 to 35 more orders', insight: 'Google brand search is under its cap and has the lowest CPA this month.', action: 'Raise its cap by KES 40k.' }
+      ],
+      chat: [
+        { q: 'Which campaigns really make money?', a: 'Three of eleven campaigns return more than they cost once duplicate conversions are removed. Meta prospecting is the largest spender and sits below break-even.', d: 'ROAS = attributed revenue ÷ spend. Orders deduplicated by order ID across platforms, 7-day click window.' },
+        { q: 'Why did CPA jump on Tuesday?', a: 'CPA rose 38% day over day. TikTok spend was 2.1 times higher after a budget change while conversions stayed flat, and the Bing tag stopped firing so Bing read as zero.', d: 'CPA = spend ÷ conversions, per day and platform, in KES.' },
+        { q: 'Where should budget move next week?', a: 'Suggested: move KES 40k from TikTok (over pace, flat conversions) to Google brand search (under its cap, lowest CPA). Waiting for your approval. Nothing changes in the ad accounts until your team applies it.', d: '28-day CPA and impression share. Shown as an action with an expected range.' }
+      ],
+      howTitle: 'Every number comes with what to do about it.',
+      howSub: 'Dashboards wait for someone to look. We watch your accounts on the schedule you choose and tell your team what changed, why, and what to do next.',
+      insights: ['Pacing against target, by platform and campaign', 'Period-over-period and year-over-year growth', 'CPA and ROAS anomalies, flagged when the new data arrives', 'Tracking breaks: missing tags, UTM gaps, mismatched conversions'],
+      actions: ['Shift budget between campaigns, with the reason and expected range', 'Pause or refresh fatigued creative', 'Fix a tracking gap, with the exact tag or rule to change', 'Every action waits for your approval'],
+      outputs: ['Live dashboard with a client login', 'Monday briefing by email or Slack', 'Monthly review pack', 'Chat with your data, with the metric definition shown'],
+      pushes: [
+        { via: 'Slack alert', when: 'Tue 07:02', text: 'Bing conversions have read zero since Monday. The tag stopped firing. Here is the fix.' },
+        { via: 'Email briefing', when: 'Mon 08:00', text: 'Spend is 4% under target for the month. Three actions are waiting for you.' },
+        { via: 'Dashboard', when: 'Thu 11:40', text: 'TikTok is 18% over pace with flat conversions. Lower the daily cap to KES 11k?' }
+      ],
+      cadTitle: 'Ask about your ad spend whenever you need to.',
+      cadDefault: 2,
+      cadence: [
+        { name: 'Live', d: 'Where a platform supports it, spot checks use the latest data it makes available. Platforms limit how often data can be pulled.', ex: 'Best for launch days and big sales.' },
+        { name: 'Hourly', d: 'Platforms and your shop sync every hour, and alerts fire when spend or CPA moves out of range.', ex: 'Best for flash sales and new campaign launches.' },
+        { name: 'Daily', d: 'Data refreshes overnight and the pacing briefing is ready before your team starts.', ex: 'Best for day-to-day account management.' },
+        { name: 'Weekly', d: 'A Monday view of what changed, what to fix and what to test.', ex: 'Best for team reviews and client calls.' },
+        { name: 'Monthly', d: 'The month closed and reconciled, with pacing against target and year-over-year growth.', ex: 'Best for client reports and budget resets.' },
+        { name: 'On demand', d: 'Connect an account or upload an export and ask. Nothing runs on a schedule.', ex: 'Best for audits and pitches.' }
+      ],
+      channels: [
+        { name: 'Dashboard', d: 'Chat inside your WaziGrowth dashboard, with charts and tables in the answer.' },
+        { name: 'Email', d: 'Reply to your briefing with a question and get the answer by return email.' },
+        { name: 'Slack', d: 'Ask in a channel or a direct message and get the answer where your team already works.' },
+        { name: 'WhatsApp', d: 'Available on request for teams that want short answers on their phone, with a link to the full view.' }
+      ],
+      waysTitle: 'Already have a warehouse, or need one built?',
+      paths: [
+        { name: 'You have a warehouse', who: 'Larger e-commerce brands, funded lead-gen companies and agencies with a data person.', pitch: 'You have done the hard part and your data is in one place. We add a tested metrics layer so everyone uses the same numbers, same-day alerts, and a chat that shows how each answer was calculated. Nothing leaves your warehouse and we need read access only.', steps: [
+          { when: 'Week 1', what: 'Audit your tables, find gaps and mismatches, and agree on metric definitions.' },
+          { when: 'Week 2', what: 'Build the metrics layer, the pacing and performance dashboard, and alert rules.' },
+          { when: 'Week 3 on', what: 'Chat, the weekly briefing and a monthly review.' }
+        ] },
+        { name: 'You need one built', who: 'Most SMEs, agencies and growing e-commerce brands.', pitch: 'Your numbers live in four dashboards that do not agree. In about two weeks we connect your ad platforms to a warehouse that you own, clean the data, and put a dashboard, alerts and an AI chat on top. If you ever leave, the data stays yours.', steps: [
+          { when: 'Week 1', what: 'Connect accounts read-only, set up the warehouse and load 12 to 24 months of history.' },
+          { when: 'Week 2', what: 'Normalise naming, UTMs, currency and attribution windows. Launch the dashboard.' },
+          { when: 'Week 3 on', what: 'Weekly briefing, alerts, chat and a monthly review.' }
+        ] },
+        { name: 'You are an agency', who: 'Agencies managing 5 to 30 clients without an analytics engineer.', pitch: 'Your clients keep asking for better reporting. We become your white-label data team. We plug into each client’s ad accounts, produce reports under your brand, and give your account managers a chat tool to answer client questions in minutes.', steps: [
+          { when: 'Week 1', what: 'Connect your first clients read-only and agree on a shared report layout.' },
+          { when: 'Week 2', what: 'Reports under your brand. Chat tool live for your account managers.' },
+          { when: 'Ongoing', what: 'New clients are added as you win them, each with its own isolated data.' }
+        ] }
+      ],
+      trustTitle: 'Read-only, and your data stays yours.',
+      trust: [
+        { t: 'Read-only access', d: 'We read your ad accounts. We never change a campaign. Your team applies each action you approve.' },
+        { t: 'You own the warehouse', d: 'Data sits in a warehouse in your name. If we part ways, you keep it all.' },
+        { t: 'Shown working', d: 'Every answer links to the metric definition and the query behind it.' }
+      ],
+      ctaTitle: 'Two low-risk ways to begin.',
+      offers: [
+        { t: 'Tracking health check', d: 'A 15-minute call. We look at how your ad platforms and conversion tracking are set up and point out what is missing or mismatched. No access is needed to book.', cta: 'Book a time', kind: 'cal' },
+        { t: '2-week pilot', d: 'One or two platforms, a pacing dashboard and a five-findings report, with chat live for your team.', cta: 'Ask about a pilot by email', kind: 'mail', subject: 'Marketing Analytics pilot enquiry', msg: 'Hello WaziGrowth, I would like to ask about a Marketing Analytics pilot.' }
+      ]
+    },
+    {
+      id: 'fraud',
+      name: 'Fraud & Anomaly Detection',
+      navCta: 'Book a scoping call',
+      audience: 'For SACCOs and microfinance institutions',
+      blurb: 'A scoped audit that ranks suspicious members and loans, with a suggested check for each.',
+      eyebrow: 'For SACCOs and microfinance institutions',
+      headline: 'Find the members and loans that do not add up.',
+      sub: 'A scoped audit on an anonymised export of your member and loan data. We surface duplicate identities, loan stacking, ghost borrowers and unusual approvals, rank them by risk, and recommend the next check for each.',
+      promises: [
+        { t: 'Ranked cases', d: 'Highest risk first, with evidence' },
+        { t: 'Next steps', d: 'A suggested check for every flag' },
+        { t: 'Chat', d: 'Ask about any finding or member group' }
+      ],
+      sources: ['Member register', 'Loan book', 'Transactions', 'Repayments', 'More on request'],
+      ctaPrimary: 'Book a scoping call',
+      demoTitle: 'Flagged for review',
+      kpis: [
+        { label: 'Records scanned', value: '48,200', note: 'members, loans, transactions' },
+        { label: 'Flagged', value: '137', note: 'ranked by risk score' },
+        { label: 'Linked clusters', value: '9', note: 'by phone or ID number' }
+      ],
+      feedLabel: 'Findings and suggested checks',
+      actionLabel: 'Next check',
+      approveLabel: 'Assign for review',
+      doneLabel: 'Assigned. Undo',
+      pendingText: 'Not yet assigned. A flag is a lead for your team to check, not a finding.',
+      doneText: 'Assigned to a reviewer on your team for follow-up.',
+      feed: [
+        { tone: 'crit', tag: 'Review first', impact: 'Highest risk score', insight: 'Six members across two branches share one phone number, and four of them took loans within ten days.', action: 'Review the six files together and check who approved each loan.' },
+        { tone: 'warn', tag: 'Review', impact: '11 members', insight: 'Eleven members hold loans from three or more lenders inside 30 days. Seven already have a late repayment.', action: 'Add a lender-check step before approval.' },
+        { tone: 'warn', tag: 'Pattern to check', impact: '41% of flagged loans', insight: 'Two approvers account for 41% of flagged loans against 18% of all loans.', action: 'Have the committee sample their approvals. This is a pattern to review, not a finding.' }
+      ],
+      chat: [
+        { q: 'Which members share a phone number?', a: 'Six members across two branches share one phone number, and four of them took loans within the same ten days. Listed with their approvers for review.', d: 'Phone numbers normalised to one format, then matched. Identity fields are hashed in the working copy.' },
+        { q: 'Is anyone borrowing from several lenders at once?', a: 'Eleven members show loans from three or more lenders inside a 30-day window. Seven of them have a repayment already late.', d: 'Loan starts per member per 30-day window, joined to repayment status.' },
+        { q: 'Which approvers sign off the most flagged loans?', a: 'Two approvers account for 41% of flagged loans against 18% of all loans. That is a pattern to review, not a finding of wrongdoing.', d: 'Share of flagged loans per approver compared with their share of all approvals.' }
+      ],
+      howTitle: 'Every flag comes with the next step.',
+      howSub: 'A list of suspicious records is not enough. For each flag we show the evidence, how serious it looks, and the check your team should do next.',
+      insights: ['Duplicate ID numbers and phone numbers across members', 'Loan stacking and rapid repeat borrowing', 'Ghost borrowers and dormant accounts that suddenly move', 'Round-trip deposits and unusual approval patterns'],
+      actions: ['A ranked case list with the evidence behind each flag', 'A suggested check for the credit committee on every case', 'Rules you can keep running on new data', 'Every flag is a lead for a person to review, never a verdict'],
+      outputs: ['Audit report for the board', 'Case list your team can work through', 'Monthly anomaly briefing', 'Chat with the findings'],
+      pushes: [
+        { via: 'Audit report', when: 'End of week 3', text: 'A ranked list of 137 flagged cases, nine linked clusters, and a short summary for the board.' },
+        { via: 'Email briefing', when: 'Month end', text: 'Four new flags since the last export. One links to an existing cluster. Evidence attached.' },
+        { via: 'Dashboard', when: 'Any time', text: 'Open a case to see the linked members, loans and the evidence behind the flag.' }
+      ],
+      cadTitle: 'Ask about your findings on your own schedule.',
+      cadDefault: 0,
+      cadence: [
+        { name: 'On demand', d: 'Upload an anonymised export and ask. Each export is its own audit.', ex: 'Best for the first audit and one-off investigations.' },
+        { name: 'Weekly', d: 'For larger loan books: a fresh export each week and a short list of new flags.', ex: 'Best for institutions with high loan volumes.' },
+        { name: 'Monthly', d: 'The same checks on each month-end export, with new flags ranked.', ex: 'Best for the credit committee and board cycle.' },
+        { name: 'Quarterly', d: 'A full re-run each quarter, with trends against the last audit.', ex: 'Best for audit and risk committee reviews.' }
+      ],
+      channels: [
+        { name: 'Dashboard', d: 'Chat inside a secure dashboard. Answers refer to case numbers, not member names.' },
+        { name: 'Email', d: 'Briefings go to named people on your team only. Identity fields stay hashed.' }
+      ],
+      waysTitle: 'An audit first, then monitoring if you want it.',
+      paths: [
+        { name: 'One-off audit', who: 'SACCOs and microfinance institutions, including those regulated by SASRA and the Central Bank of Kenya.', pitch: 'You send an anonymised export. We run the checks and hand your board a ranked case list and a short report. No integration and no access to your systems.', steps: [
+          { when: 'Week 1', what: 'Sign an NDA and a data processing agreement. Export and anonymise the data.' },
+          { when: 'Week 2', what: 'Run the checks and walk through the flagged cases with your team.' },
+          { when: 'Week 3', what: 'Board report, case list and handover.' }
+        ] },
+        { name: 'Ongoing monitoring', who: 'Institutions that want new problems caught early.', pitch: 'After the audit, the same checks run on each new export. New duplicate identities, stacked loans and unusual approvals appear in a short briefing before they grow.', steps: [
+          { when: 'Month 1', what: 'Turn the audit checks into rules that run on each new export.' },
+          { when: 'Monthly', what: 'A briefing of new flags, ranked, with the evidence for each.' },
+          { when: 'Quarterly', what: 'Review of the rules with your risk or audit committee.' }
+        ] }
+      ],
+      trustTitle: 'Legal groundwork comes before any member data.',
+      trust: [
+        { t: 'Agreed in writing first', d: 'We work within the Data Protection Act 2019. An NDA and a data processing agreement are signed before any data moves.' },
+        { t: 'Anonymised exports', d: 'Identity fields are hashed in our working copy. We do not need access to your live systems.' },
+        { t: 'People decide', d: 'Every flag is a lead with evidence. Your committee decides what it means.' }
+      ],
+      ctaTitle: 'Begin with a conversation, not a data transfer.',
+      offers: [
+        { t: 'Scoping call', d: 'A 20-minute call. We agree what data you hold, what can be exported, and which legal steps come first. No member data is shared on this call.', cta: 'Book a time', kind: 'cal' },
+        { t: 'Scoped audit', d: 'Anonymised export in. Ranked case list and board report out.', cta: 'Ask about an audit by email', kind: 'mail', subject: 'Fraud and anomaly audit enquiry', msg: 'Hello WaziGrowth, I would like to ask about a fraud and anomaly audit for our institution.' }
+      ]
+    }
+  ];
+
+  var state = { product: 'analytics', path: 0, chat: 0, cad: 2, chan: 0, done: {} };
+
+  // ---------- helpers ----------
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function find(id) {
+    for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i];
+    return PRODUCTS[0];
+  }
+  function active() { return find(state.product); }
+  function each(list, fn) { return list.map(fn).join(''); }
+  function chip(action, i, label, on, extra) {
+    return '<button type="button" class="chip ' + (extra || '') + (on ? ' on' : '') + '" data-action="' + action +
+      '" data-i="' + i + '" data-key="' + action + '-' + i + '" aria-pressed="' + on + '">' + esc(label) + '</button>';
+  }
+  function ext(href, cls, label) {
+    return '<a class="' + cls + '" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(label) + '</a>';
+  }
+
+  // ---------- sections ----------
+  function header(p) {
+    var tabs = each(PRODUCTS, function (x) {
+      var on = x.id === state.product;
+      return '<button type="button" class="tab' + (on ? ' on' : '') + '" data-action="product" data-id="' + x.id +
+        '" data-key="tab-' + x.id + '" aria-pressed="' + on + '">' + esc(x.name) + '</button>';
+    });
+    return '<div class="wrap nav"><a class="logo" href="./">Wazi<span>Growth</span></a>' +
+      '<nav class="tabs" aria-label="Solutions">' + tabs + '</nav>' +
+      ext(CAL, 'btn btn-dark', p.navCta) + '</div>';
+  }
+
+  function hero(p) {
+    var feed = each(p.feed, function (f, i) {
+      var done = !!state.done[p.id + '-' + i];
+      return '<article class="item"><div class="item-top"><span class="tag tone-' + f.tone + '">' + esc(f.tag) +
+        '</span><span class="impact">' + esc(f.impact) + '</span></div>' +
+        '<p class="insight">' + esc(f.insight) + '</p>' +
+        '<div class="item-action"><p><span class="ml">' + esc(p.actionLabel) + '</span>' + esc(f.action) + '</p>' +
+        '<button type="button" class="btn btn-sm approve' + (done ? ' done' : '') + '" data-action="approve" data-i="' + i +
+        '" data-key="approve-' + i + '" aria-pressed="' + done + '">' + esc(done ? p.doneLabel : p.approveLabel) + '</button></div>' +
+        '<p class="status">' + esc(done ? p.doneText : p.pendingText) + '</p></article>';
+    });
+    return '<section class="wrap hero" aria-labelledby="h1">' +
+      '<div class="hero-copy">' +
+      '<div class="eyebrow mono"><span class="dot"></span><span>' + esc(p.eyebrow) + '</span></div>' +
+      '<h1 id="h1">' + esc(p.headline) + '</h1>' +
+      '<p class="lede">' + esc(p.sub) + '</p>' +
+      '<div class="promises">' + each(p.promises, function (m) { return '<div><b>' + esc(m.t) + '</b><span>' + esc(m.d) + '</span></div>'; }) + '</div>' +
+      '<div class="works"><span>Works with</span>' + each(p.sources, function (s) { return '<span class="s">' + esc(s) + '</span>'; }) + '</div>' +
+      '<div class="cta-row">' + ext(CAL, 'btn btn-dark', p.ctaPrimary) + '<a class="btn btn-outline" href="#how">See how it works</a></div>' +
+      '</div>' +
+      '<div class="brief"><div class="brief-head"><h2>' + esc(p.demoTitle) + '</h2><span class="badge">Sample data</span></div>' +
+      '<div class="kpis">' + each(p.kpis, function (k) {
+        return '<div class="kpi"><div class="l">' + esc(k.label) + '</div><div class="v">' + esc(k.value) + '</div><div class="n">' + esc(k.note) + '</div></div>';
+      }) + '</div>' +
+      '<div class="feed"><div class="feed-label">' + esc(p.feedLabel) + '</div>' + feed + '</div></div>' +
+      '</section>';
+  }
+
+  function crossLinks(p) {
+    var others = PRODUCTS.filter(function (x) { return x.id !== p.id; });
+    return '<section class="band soft" style="padding-block:56px"><div class="wrap cross">' +
+      '<div class="lead stack"><div class="mono">One platform, ready-made for your team</div>' +
+      '<h2>Start with the solution built for you, or connect any data.</h2></div>' +
+      '<div class="cards">' + each(others, function (x) {
+        return '<div class="xcard"><h3>' + esc(x.name) + '</h3><div class="aud">' + esc(x.audience) + '</div><p>' + esc(x.blurb) +
+          '</p><button type="button" class="btn btn-outline btn-sm" data-action="product" data-id="' + x.id + '" data-key="x-' + x.id + '">Open this solution</button></div>';
+      }) + '</div></div></section>';
+  }
+
+  function ask(p) {
+    var c = p.chat[Math.min(state.chat, p.chat.length - 1)];
+    return '<section class="band tan" id="chat"><div class="wrap split">' +
+      '<div class="ask-left"><div class="mono">Ask your data</div>' +
+      '<h2 class="h2">Ask in plain English. See how the answer was worked out.</h2>' +
+      '<p class="hint">Try a question. Your team can ask any time, on the schedule you choose.</p>' +
+      '<div class="qs">' + each(p.chat, function (x, i) { return chip('chat', i, x.q, i === state.chat, 'q'); }) + '</div></div>' +
+      '<div class="answer"><div class="mono on-dark">Answer · sample data</div><p class="a">' + esc(c.a) +
+      '</p><p class="d"><b>How this was calculated</b> &nbsp;' + esc(c.d) + '</p></div></div></section>';
+  }
+
+  function how(p) {
+    function col(title, sub, list, hot) {
+      return '<div class="col' + (hot ? ' hot' : '') + '"><h3>' + title + '</h3><div class="sub">' + sub + '</div>' +
+        each(list, function (x) { return '<div class="li">' + esc(x) + '</div>'; }) + '</div>';
+    }
+    return '<section class="band dark" id="how"><div class="wrap">' +
+      '<div class="how-head"><div class="mono on-dark">How it works</div><h2>' + esc(p.howTitle) + '</h2><p>' + esc(p.howSub) + '</p></div>' +
+      '<div class="cols">' +
+      col('Insights', 'We tell you what is happening', p.insights, false) +
+      col('Actions', 'We tell you what to do about it', p.actions, true) +
+      col('Outputs', 'What your team receives', p.outputs, false) + '</div>' +
+      '<div class="pushes"><div class="mono on-dark">What lands with your team</div><div class="pushrow">' +
+      each(p.pushes, function (n) {
+        return '<div class="push"><div class="t"><span>' + esc(n.via) + '</span><span>' + esc(n.when) + '</span></div><p>' + esc(n.text) + '</p></div>';
+      }) + '</div><div class="note">Examples use sample data.</div></div></div></section>';
+  }
+
+  function extras(p) {
+    if (!p.connectors) return '';
+    return '<section class="wrap connect" id="connect"><div class="stack" style="max-width:720px"><div class="mono">Connect</div>' +
+      '<h2 class="h2">' + esc(p.connectTitle) + '</h2></div><div class="row">' +
+      each(p.connectors, function (c) {
+        return '<div class="ccard"><h3>' + esc(c.t) + '</h3><div class="tools">' + esc(c.tools) + '</div><p>' + esc(c.d) + '</p></div>';
+      }) + '</div></section>' +
+      '<section class="band tan"><div class="wrap split" style="gap:56px">' +
+      '<div class="exp-copy"><div class="stack"><div class="mono">Experiments</div><h2 class="h2">' + esc(p.expTitle) + '</h2></div>' +
+      '<div class="steps">' + each(p.expSteps, function (s) {
+        return '<div class="step"><div class="w">' + esc(s.when) + '</div><div class="x">' + esc(s.what) + '</div></div>';
+      }) + '</div></div>' +
+      '<div class="expcard"><div class="brief-head"><h3 style="font-family:var(--display);font-size:20px">Free delivery over KES 3,000</h3><span class="badge">Sample data</span></div>' +
+      '<div class="stack" style="gap:12px">' +
+      '<div class="bar"><div class="l"><span>Control</span><i>2.8% conversion</i></div><div class="tr"><div class="fl" style="width:70%;background:#A8977C"></div></div></div>' +
+      '<div class="bar"><div class="l"><b>Variant B</b><i>3.2% conversion</i></div><div class="tr"><div class="fl" style="width:80%;background:#6B4630"></div></div></div></div>' +
+      '<div class="kpis"><div class="kpi"><div class="l">Lift</div><div class="v">+14%</div></div><div class="kpi"><div class="l">Confidence</div><div class="v">96%</div></div><div class="kpi"><div class="l">Duration</div><div class="v">14 days</div></div></div>' +
+      '<div class="item-top" style="border-top:1px solid #E3D5BD;padding-top:14px;justify-content:flex-start;gap:10px"><span class="tag tone-ok">Meets your rule</span><span class="impact" style="font-size:14px">Your rule: 95% confidence and at least 7 days.</span></div>' +
+      '</div></div></section>';
+  }
+
+  function cadence(p) {
+    var cad = p.cadence[Math.min(state.cad, p.cadence.length - 1)];
+    var chan = p.channels[Math.min(state.chan, p.channels.length - 1)];
+    return '<section class="band soft"><div class="wrap split" style="gap:56px">' +
+      '<div class="cad-copy"><div class="stack"><div class="mono">Chat whenever you want</div><h2 class="h2">' + esc(p.cadTitle) + '</h2></div>' +
+      '<p>Choose how fresh the data needs to be and where your team wants to ask. It is the same chat either way. Each answer comes from the latest refresh on the schedule you pick, and shows the definition behind it.</p>' +
+      '<div class="chips">' + each(p.cadence, function (c, i) { return chip('cad', i, c.name, i === state.cad); }) + '</div></div>' +
+      '<div class="cadcard"><div class="mono on-dark">Refresh</div><div class="big">' + esc(cad.name) + '</div><p class="d">' + esc(cad.d) + '</p><p class="ex">' + esc(cad.ex) + '</p>' +
+      '<div class="where"><div class="mono on-dark">Where you chat</div><div class="chips">' +
+      each(p.channels, function (c, i) { return chip('chan', i, c.name, i === state.chan, 'dark sm'); }) + '</div><p>' + esc(chan.d) + '</p></div></div>' +
+      '</div></section>';
+  }
+
+  function ways(p) {
+    var w = p.paths[Math.min(state.path, p.paths.length - 1)];
+    return '<section class="wrap ways"><div class="stack" style="max-width:720px"><div class="mono">Where you are starting from</div><h2 class="h2">' + esc(p.waysTitle) + '</h2></div>' +
+      '<div class="chips">' + each(p.paths, function (x, i) { return chip('path', i, x.name, i === state.path); }) + '</div>' +
+      '<div class="row" style="gap:24px;align-items:stretch">' +
+      '<div class="waycard"><div class="mono">Who it is for</div><div class="who">' + esc(w.who) + '</div><div class="mono" style="padding-top:8px">What we do</div><p>' + esc(w.pitch) + '</p></div>' +
+      '<div class="waysteps steps">' + each(w.steps, function (s) {
+        return '<div class="step"><div class="w">' + esc(s.when) + '</div><div class="x">' + esc(s.what) + '</div></div>';
+      }) + '</div></div></section>';
+  }
+
+  function trust(p) {
+    return '<section class="band tan"><div class="wrap trust"><div class="lead"><div class="mono">How we handle your data</div><h2>' + esc(p.trustTitle) + '</h2></div>' +
+      '<div class="facts">' + each(p.trust, function (t) { return '<div class="fact"><h3>' + esc(t.t) + '</h3><p>' + esc(t.d) + '</p></div>'; }) + '</div></div></section>';
+  }
+
+  function about() {
+    var facts = [
+      ['Based in Kenya', 'Working with teams across East Africa and beyond.'],
+      ['Engineering background', 'Pipelines, data models and reporting, built to be checked.'],
+      ['A direct line', 'You speak to the person who builds your setup.']
+    ];
+    return '<section class="wrap about"><div class="lead"><div class="mono">Who is behind WaziGrowth</div>' +
+      '<h2 class="h2">Built by an analytics engineer, for teams without one.</h2></div>' +
+      '<div class="body"><p>WaziGrowth is led by Ashley Karani, an analytics engineer who builds the data pipelines, models and reports that marketing and finance teams depend on. WaziGrowth exists so smaller teams can get the same quality of measurement without hiring a data team.</p>' +
+      '<div class="facts">' + each(facts, function (f) { return '<div class="fact"><h3>' + esc(f[0]) + '</h3><p>' + esc(f[1]) + '</p></div>'; }) + '</div></div></section>';
+  }
+
+  function contact(p) {
+    return '<section class="band brown contact" id="contact"><div class="wrap">' +
+      '<div class="head"><div class="mono">Start here</div><h2 class="h2">' + esc(p.ctaTitle) + '</h2></div>' +
+      '<div class="row">' + each(p.offers, function (o) {
+        var link = o.kind === 'mail'
+          ? '<a class="btn btn-light" href="mailto:' + EMAIL + '?subject=' + encodeURIComponent(o.subject) + '&amp;body=' + encodeURIComponent(o.msg) + '">' + esc(o.cta) + '</a>'
+          : ext(CAL, 'btn btn-light', o.cta);
+        return '<div class="offer"><h3>' + esc(o.t) + '</h3><p>' + esc(o.d) + '</p>' + link + '</div>';
+      }) + '</div>' +
+      '<div class="details"><span>Email: <a href="mailto:' + EMAIL + '">' + EMAIL + '</a></span><span>WhatsApp: ' + WA_TEXT + '</span>' +
+      '<span>' + ext(CAL, '', 'Book a time') + '</span></div>' +
+      '<div class="socials">' + each(SOCIALS, function (s) {
+        return '<a class="social" href="' + esc(s.href) + '" target="_blank" rel="noopener"><b>' + esc(s.name) + '</b><span>' + esc(s.handle) + '</span></a>';
+      }) + '</div></div></section>';
+  }
+
+  function footer() {
+    return '<div class="wrap"><span>WaziGrowth Solutions · Kenya</span><span>Figures shown on this site are sample data.</span></div>';
+  }
+
+  // ---------- render ----------
+  function render() {
+    var p = active();
+    var focused = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-key');
+    document.getElementById('site-header').innerHTML = header(p);
+    document.getElementById('main').innerHTML = hero(p) + crossLinks(p) + ask(p) + how(p) + extras(p) + cadence(p) + ways(p) + trust(p) + about() + contact(p);
+    document.getElementById('site-footer').innerHTML = footer();
+    document.title = (state.product === 'analytics' ? '' : p.name + ' | ') + 'WaziGrowth' + (state.product === 'analytics' ? ' | Insights, actions and chat for any data' : '');
+    if (focused) {
+      var el = document.querySelector('[data-key="' + focused + '"]');
+      if (el && el.focus) { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }
+    }
+  }
+
+  function setProduct(id, push) {
+    var p = find(id);
+    state.product = p.id; state.path = 0; state.chat = 0; state.chan = 0; state.cad = p.cadDefault || 0;
+    if (push) {
+      var url = p.id === 'analytics' ? location.pathname : location.pathname + '?solution=' + p.id;
+      try { history.pushState({ p: p.id }, '', url); } catch (e) {}
+    }
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-action]') : null;
+    if (!t) return;
+    var a = t.getAttribute('data-action');
+    var i = parseInt(t.getAttribute('data-i'), 10);
+    if (a === 'product') { setProduct(t.getAttribute('data-id'), true); return; }
+    if (a === 'chat') state.chat = i;
+    else if (a === 'path') state.path = i;
+    else if (a === 'cad') state.cad = i;
+    else if (a === 'chan') state.chan = i;
+    else if (a === 'approve') {
+      var p = active(), key = p.id + '-' + i;
+      state.done[key] = !state.done[key];
+      document.getElementById('live').textContent = state.done[key] ? p.doneText : 'Action returned to waiting for approval.';
+    }
+    render();
+  });
+
+  window.addEventListener('popstate', function () {
+    var q = new URLSearchParams(location.search).get('solution');
+    setProduct(q || 'analytics', false);
+  });
+
+  var initial = new URLSearchParams(location.search).get('solution');
+  state.product = find(initial || 'analytics').id;
+  state.cad = find(state.product).cadDefault || 0;
+  render();
+})();
