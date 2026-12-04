@@ -93,7 +93,7 @@
         { name: 'Dashboard', d: 'Chat inside your WaziGrowth dashboard, with charts and tables in the answer.' },
         { name: 'Email', d: 'Reply to your briefing with a question and get the answer by return email.' },
         { name: 'Slack', d: 'Ask in a channel or a direct message and get the answer where your team already works.' },
-        { name: 'WhatsApp', d: 'Available on request for teams that want short answers on their phone, with a link to the full view.' }
+        { name: 'WhatsApp', d: 'Short answers sent to a phone message app on request, with a link to the full view.' }
       ],
       waysTitle: 'Wherever your data lives, there is a way in.',
       paths: [
@@ -121,8 +121,8 @@
       ],
       ctaTitle: 'Tell us where your data lives.',
       offers: [
-        { t: 'Data map call', d: 'A 15-minute call. We list your sources, the questions you want answered, and how often you need answers. No access is needed to book.', cta: 'Book a time', kind: 'cal' },
-        { t: 'One-question pilot', d: 'Pick one question that matters. We connect the data it needs and answer it, with chat live for your team.', cta: 'Ask about a pilot by email', kind: 'mail', subject: 'Wazi Analytics pilot enquiry', msg: 'Hello WaziGrowth, I would like to ask about a Wazi Analytics pilot.' }
+        { t: 'Data map call', d: 'A 15-minute call. We list your sources, the questions you want answered, and how often you need answers. No access is needed to book.', cta: 'Book a time', kind: 'cal', more: ['15 minutes, no access needed','You get: a written list of sources, questions and update frequency'] },
+        { t: 'One-question pilot', d: 'Pick one question that matters. We connect the data it needs and answer it, with chat live for your team.', cta: 'Ask about a pilot by email', kind: 'mail', subject: 'Wazi Analytics pilot enquiry', msg: 'Hello WaziGrowth, I would like to ask about a Wazi Analytics pilot.', more: ['About 2 weeks','You provide: read-only access to the data the question needs','You get: the answer, the method behind it, and chat for your team'] }
       ]
     },
     {
@@ -187,7 +187,7 @@
         { name: 'Dashboard', d: 'Chat inside your WaziGrowth dashboard, with charts and tables in the answer.' },
         { name: 'Email', d: 'Reply to your briefing with a question and get the answer by return email.' },
         { name: 'Slack', d: 'Ask in a channel or a direct message and get the answer where your team already works.' },
-        { name: 'WhatsApp', d: 'Available on request for teams that want short answers on their phone, with a link to the full view.' }
+        { name: 'WhatsApp', d: 'Short answers sent to a phone message app on request, with a link to the full view.' }
       ],
       waysTitle: 'Already have a warehouse, or need one built?',
       paths: [
@@ -215,8 +215,8 @@
       ],
       ctaTitle: 'Two low-risk ways to begin.',
       offers: [
-        { t: 'Tracking health check', d: 'A 15-minute call. We look at how your ad platforms and conversion tracking are set up and point out what is missing or mismatched. No access is needed to book.', cta: 'Book a time', kind: 'cal' },
-        { t: '2-week pilot', d: 'One or two platforms, a pacing dashboard and a five-findings report, with chat live for your team.', cta: 'Ask about a pilot by email', kind: 'mail', subject: 'Marketing Analytics pilot enquiry', msg: 'Hello WaziGrowth, I would like to ask about a Marketing Analytics pilot.' }
+        { t: 'Tracking health check', d: 'A 15-minute call. We look at how your ad platforms and conversion tracking are set up and point out what is missing or mismatched. No access is needed to book.', cta: 'Book a time', kind: 'cal', more: ['15 minutes, no access needed','You get: a short list of tracking gaps to fix'] },
+        { t: '2-week pilot', d: 'One or two platforms, a pacing dashboard and a five-findings report, with chat live for your team.', cta: 'Ask about a pilot by email', kind: 'mail', subject: 'Marketing Analytics pilot enquiry', msg: 'Hello WaziGrowth, I would like to ask about a Marketing Analytics pilot.', more: ['2 weeks','You provide: read-only access to one or two ad platforms','You get: a pacing dashboard, five findings and chat for your team'] }
       ]
     },
     {
@@ -300,8 +300,8 @@
       ],
       ctaTitle: 'Begin with a conversation, not a data transfer.',
       offers: [
-        { t: 'Scoping call', d: 'A 20-minute call. We agree what data you hold, what can be exported, and which legal steps come first. No member data is shared on this call.', cta: 'Book a time', kind: 'cal' },
-        { t: 'Scoped audit', d: 'Anonymised export in. Ranked case list and board report out.', cta: 'Ask about an audit by email', kind: 'mail', subject: 'Fraud and anomaly audit enquiry', msg: 'Hello WaziGrowth, I would like to ask about a fraud and anomaly audit for our institution.' }
+        { t: 'Scoping call', d: 'A 20-minute call. We agree what data you hold, what can be exported, and which legal steps come first. No member data is shared on this call.', cta: 'Book a time', kind: 'cal', more: ['20 minutes, no member data shared','You get: a written scope and the legal steps to complete first'] },
+        { t: 'Scoped audit', d: 'Anonymised export in. Ranked case list and board report out.', cta: 'Ask about an audit by email', kind: 'mail', subject: 'Fraud and anomaly audit enquiry', msg: 'Hello WaziGrowth, I would like to ask about a fraud and anomaly audit for our institution.', more: ['Starts once legal steps are complete','You provide: an anonymised export','You get: a ranked case list and a board report'] }
       ]
     }
   ];
@@ -474,18 +474,26 @@
         var link = o.kind === 'mail'
           ? '<a class="btn btn-dark" href="mailto:' + EMAIL + '?subject=' + encodeURIComponent(o.subject) + '&amp;body=' + encodeURIComponent(o.msg) + '">' + ICONS.mail + esc(o.cta) + '</a>'
           : '<a class="btn btn-dark" href="' + esc(CAL) + '" target="_blank" rel="noopener">' + ICONS.cal + esc(o.cta) + '</a>';
-        return '<div class="offer"><h3>' + esc(o.t) + '</h3><p>' + esc(o.d) + '</p>' + link + '</div>';
+        return '<div class="offer"><h3>' + esc(o.t) + '</h3><p>' + esc(o.d) + '</p>' +
+          '<ul class="more">' + each(o.more, function (m) { return '<li>' + esc(m) + '</li>'; }) + '</ul>' + link + '</div>';
       }) + '</div>' +
+      '<ol class="next"><li><b>Book or email</b><span>Pick a time or send a note. No data is needed.</span></li><li><b>A short call</b><span>We agree the question, the data and what you will get.</span></li><li><b>Written scope in 2 working days</b><span>Pilots are scoped and quoted after the call.</span></li></ol>' +
       '<div class="reach"><div class="reach-label mono">Or reach us directly</div><div class="reach-list">' +
       '<a class="social" href="mailto:' + EMAIL + '">' + ICONS.mail + '<b>Email us</b></a>' +
       '<a class="social" href="' + esc(CAL) + '" target="_blank" rel="noopener">' + ICONS.cal + '<b>Book a time</b></a>' +
       each(SOCIALS, function (s) {
         return '<a class="social" href="' + esc(s.href) + '" target="_blank" rel="noopener" aria-label="' + esc(s.name) + ' ' + esc(s.handle) + '">' + ICONS[s.name] + '<b>' + esc(s.name) + '</b></a>';
-      }) + '</div></div></div></section>';
+      }) + '</div></div>' +
+      '<p class="led">Led by Ashley Karani, analytics engineer, Kenya. <a href="' + esc(SOCIALS[1].href) + '" target="_blank" rel="noopener">View LinkedIn profile</a></p></div></section>';
+  }
+
+  function privacy() {
+    return '<section class="wrap privacy" id="privacy"><h2 class="h3">Privacy notice</h2>' +
+      '<p>We collect only what you send us: your name, work email and the message you write, plus the booking details you enter in Google Calendar. We use it to reply and to plan the work you ask about. We do not sell it or use it for advertising. Client data is handled only under the access you agree in writing, and in line with the Data Protection Act, 2019 of Kenya. To see, correct or delete what we hold about you, email <a href="mailto:' + EMAIL + '?subject=Privacy%20request">' + EMAIL + '</a>.</p></section>';
   }
 
   function footer() {
-    return '<div class="wrap"><span>WaziGrowth Solutions · Kenya</span><span>Figures shown on this site are sample data.</span></div>';
+    return '<div class="wrap"><span>WaziGrowth Solutions · Kenya</span><span>Figures shown on this site are sample data.</span><a href="#privacy">Privacy notice</a></div>';
   }
 
   // ---------- render ----------
@@ -493,7 +501,7 @@
     var p = active();
     var focused = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-key');
     document.getElementById('site-header').innerHTML = header(p);
-    document.getElementById('main').innerHTML = hero(p) + crossLinks(p) + ask(p) + how(p) + extras(p) + cadence(p) + ways(p) + trust(p) + contact(p);
+    document.getElementById('main').innerHTML = hero(p) + crossLinks(p) + ask(p) + how(p) + extras(p) + cadence(p) + ways(p) + trust(p) + contact(p) + privacy();
     document.getElementById('site-footer').innerHTML = footer();
     document.title = (state.product === 'analytics' ? '' : p.name + ' | ') + 'WaziGrowth' + (state.product === 'analytics' ? ' | Insights, actions and chat for any data' : '');
     if (focused) {
