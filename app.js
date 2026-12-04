@@ -3,7 +3,6 @@
 
   var CAL = 'https://calendar.app.google/c9VuKSQPjsdKh8rL7';
   var EMAIL = 'ashley.karani@wazigrowth.com';
-  var WA_TEXT = '+254 705 789 262';
   var SOCIALS = [
     { name: 'Instagram', handle: '@wazigrowth_', href: 'https://www.instagram.com/wazigrowth_' },
     { name: 'LinkedIn', handle: 'wazigrowth', href: 'https://www.linkedin.com/in/wazigrowth-8a6178454/' },
@@ -357,8 +356,8 @@
       '<div class="eyebrow mono"><span class="dot"></span><span>' + esc(p.eyebrow) + '</span></div>' +
       '<h1 id="h1">' + esc(p.headline) + '</h1>' +
       '<p class="lede">' + esc(p.sub) + '</p>' +
-      '<div class="promises">' + each(p.promises, function (m) { return '<div><b>' + esc(m.t) + '</b><span>' + esc(m.d) + '</span></div>'; }) + '</div>' +
-      '<div class="works"><span>Works with</span>' + each(p.sources, function (s) { return '<span class="s">' + esc(s) + '</span>'; }) + '</div>' +
+      '<div class="promises">' + each(p.promises, function (m, i) { return '<div class="promise"><span class="pn mono">0' + (i + 1) + '</span><b>' + esc(m.t) + '</b><span class="pd">' + esc(m.d) + '</span></div>'; }) + '</div>' +
+      '<div class="works"><div class="works-label mono">Works with</div><div class="works-list">' + each(p.sources, function (s) { return '<span class="s"><i aria-hidden="true"></i>' + esc(s) + '</span>'; }) + '</div></div>' +
       '<div class="cta-row">' + ext(CAL, 'btn btn-dark', p.ctaPrimary) + '<a class="btn btn-outline" href="#how">See how it works</a></div>' +
       '</div>' +
       '<div class="brief"><div class="brief-head"><h2>' + esc(p.demoTitle) + '</h2><span class="badge">Sample data</span></div>' +
@@ -458,32 +457,31 @@
       '<div class="facts">' + each(p.trust, function (t) { return '<div class="fact"><h3>' + esc(t.t) + '</h3><p>' + esc(t.d) + '</p></div>'; }) + '</div></div></section>';
   }
 
-  function about() {
-    var facts = [
-      ['Based in Kenya', 'Working with teams across East Africa and beyond.'],
-      ['Engineering background', 'Pipelines, data models and reporting, built to be checked.'],
-      ['A direct line', 'You speak to the person who builds your setup.']
-    ];
-    return '<section class="wrap about"><div class="lead"><div class="mono">Who is behind WaziGrowth</div>' +
-      '<h2 class="h2">Built by an analytics engineer, for teams without one.</h2></div>' +
-      '<div class="body"><p>WaziGrowth is led by Ashley Karani, an analytics engineer who builds the data pipelines, models and reports that marketing and finance teams depend on. WaziGrowth exists so smaller teams can get the same quality of measurement without hiring a data team.</p>' +
-      '<div class="facts">' + each(facts, function (f) { return '<div class="fact"><h3>' + esc(f[0]) + '</h3><p>' + esc(f[1]) + '</p></div>'; }) + '</div></div></section>';
-  }
+  var ICONS = {
+    mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg>',
+    cal: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>',
+    Instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".8" class="f"/></svg>',
+    LinkedIn: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 8v.01M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1 1 2.1 2.6V16"/></svg>',
+    TikTok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5M14 4c.4 2.4 2 4 4.5 4.2"/></svg>',
+    Facebook: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 20.5v-7h2.5l.5-3h-3V8.8c0-.9.4-1.5 1.6-1.5H17V4.6c-.3-.1-1.2-.2-2.1-.2C12.7 4.4 11 5.700 11 8.2v2.3H8.5v3H11v7"/></svg>',
+    X: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5 19.500 19.500M19 4.5 5 19.500"/></svg>'
+  };
 
   function contact(p) {
-    return '<section class="band brown contact" id="contact"><div class="wrap">' +
+    return '<section class="band contact" id="contact"><div class="wrap">' +
       '<div class="head"><div class="mono">Start here</div><h2 class="h2">' + esc(p.ctaTitle) + '</h2></div>' +
-      '<div class="row">' + each(p.offers, function (o) {
+      '<div class="offers">' + each(p.offers, function (o) {
         var link = o.kind === 'mail'
-          ? '<a class="btn btn-light" href="mailto:' + EMAIL + '?subject=' + encodeURIComponent(o.subject) + '&amp;body=' + encodeURIComponent(o.msg) + '">' + esc(o.cta) + '</a>'
-          : ext(CAL, 'btn btn-light', o.cta);
+          ? '<a class="btn btn-dark" href="mailto:' + EMAIL + '?subject=' + encodeURIComponent(o.subject) + '&amp;body=' + encodeURIComponent(o.msg) + '">' + ICONS.mail + esc(o.cta) + '</a>'
+          : '<a class="btn btn-dark" href="' + esc(CAL) + '" target="_blank" rel="noopener">' + ICONS.cal + esc(o.cta) + '</a>';
         return '<div class="offer"><h3>' + esc(o.t) + '</h3><p>' + esc(o.d) + '</p>' + link + '</div>';
       }) + '</div>' +
-      '<div class="details"><span>Email: <a href="mailto:' + EMAIL + '">' + EMAIL + '</a></span><span>WhatsApp: ' + WA_TEXT + '</span>' +
-      '<span>' + ext(CAL, '', 'Book a time') + '</span></div>' +
-      '<div class="socials">' + each(SOCIALS, function (s) {
-        return '<a class="social" href="' + esc(s.href) + '" target="_blank" rel="noopener"><b>' + esc(s.name) + '</b><span>' + esc(s.handle) + '</span></a>';
-      }) + '</div></div></section>';
+      '<div class="reach"><div class="reach-label mono">Or reach us directly</div><div class="reach-list">' +
+      '<a class="social" href="mailto:' + EMAIL + '">' + ICONS.mail + '<b>Email us</b></a>' +
+      '<a class="social" href="' + esc(CAL) + '" target="_blank" rel="noopener">' + ICONS.cal + '<b>Book a time</b></a>' +
+      each(SOCIALS, function (s) {
+        return '<a class="social" href="' + esc(s.href) + '" target="_blank" rel="noopener" aria-label="' + esc(s.name) + ' ' + esc(s.handle) + '">' + ICONS[s.name] + '<b>' + esc(s.name) + '</b></a>';
+      }) + '</div></div></div></section>';
   }
 
   function footer() {
@@ -495,7 +493,7 @@
     var p = active();
     var focused = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-key');
     document.getElementById('site-header').innerHTML = header(p);
-    document.getElementById('main').innerHTML = hero(p) + crossLinks(p) + ask(p) + how(p) + extras(p) + cadence(p) + ways(p) + trust(p) + about() + contact(p);
+    document.getElementById('main').innerHTML = hero(p) + crossLinks(p) + ask(p) + how(p) + extras(p) + cadence(p) + ways(p) + trust(p) + contact(p);
     document.getElementById('site-footer').innerHTML = footer();
     document.title = (state.product === 'analytics' ? '' : p.name + ' | ') + 'WaziGrowth' + (state.product === 'analytics' ? ' | Insights, actions and chat for any data' : '');
     if (focused) {
