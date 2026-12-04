@@ -265,3 +265,17 @@ noscript .wrap{padding-block:48px}
 .s3 h3{font-family:var(--display);font-size:24px}
 .s3 p{font-size:15px;line-height:1.55;color:var(--body)}
 .s3 .m{margin-top:auto;padding-top:10px;border-top:1px solid var(--card-line);font-weight:600;color:var(--ink)}
+.nav .tabs{display:flex;gap:4px}
+.navlink{padding:10px 14px;border-radius:8px;color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
+.navlink:hover{background:var(--card)}
+@media (max-width:760px){.nav .tabs{display:none}}
+.insts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.insts .mono{font-size:11px;margin-right:2px}
+.chip.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.inst-cta{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;border-top:1px solid var(--card-line);padding-top:16px;font-size:14px;color:var(--body)}
+.roi-label{margin:18px 0 8px;display:block}
+.roi-out{flex:1 1 360px;min-width:0;background:var(--ink);color:var(--cream);border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:10px}
+.roi-out .mono{color:#EBC08A}
+.roi-out .big{font-family:var(--display);font-weight:700;font-size:clamp(30px,5vw,46px);line-height:1.05}
+.roi-out p{font-size:15px;line-height:1.55;color:#F1E7D4}
+@media (max-width:560px){.promises{grid-template-columns:repeat(3,1fr);gap:8px}.promise{padding:12px}.promise b{font-size:18px}.promise .pd{font-size:13px}}

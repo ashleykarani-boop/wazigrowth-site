@@ -2,11 +2,17 @@
 
 A plain static site (HTML, CSS and JavaScript). No build step and no dependencies.
 
+## After every change
+
+Run `python3 build.py`. It pre-renders the page into `index.html` so search engines, AI tools and visitors without JavaScript can read the content. Commit the updated `index.html` with your change.
+
 ## Files
 
 - `index.html`: page shell, title and description
 - `styles.css`: brown and beige design
 - `app.js`: all content and behaviour. The product list near the top is the only place you need to edit to change copy or add a product.
+- `build.py`: pre-renders the page into index.html (run it after edits)
+- `robots.txt`, `sitemap.xml`: for search engines
 - `.nojekyll`: tells GitHub Pages to serve the files as they are
 
 ## Add a product

@@ -18,12 +18,14 @@
     {
       id: 'analytics',
       name: 'Wazi Analytics',
+      instLabel: 'All your data',
+      instCta: { t: 'Get this on your data: fixed-price audit', kind: 'cal' },
       navCta: 'Get a fixed-price audit',
       audience: 'For any team with data in more than one place',
       blurb: 'Connect any source, get insights and recommended actions, and chat with your data.',
-      eyebrow: 'For e-commerce, lead-gen and agency teams with data in several places',
-      headline: 'Your data speaks up. Then it tells you what to do.',
-      sub: 'We connect the data you already have, show your team where money is leaking, and recommend the next move with the reason. Read-only access, a fixed price, and you approve every action. Your team can ask questions in plain language whenever they like.',
+      eyebrow: 'For e-commerce, lead-gen, agency and lending teams',
+      headline: 'Find where your business is losing money, and what to do about it.',
+      sub: 'We connect the data you already have, whether ad spend, orders, leads or loans, show your team what is leaking, and recommend the next move with the reason. Read-only access, a fixed price, and you approve every action.',
       ladderTitle: 'Start small. Grow when it pays.',
       ladder: [
         { n: 'Step 1', t: 'Audit', d: 'We connect read-only, find where spend or revenue is leaking, and give you a ranked list of fixes with a 45-minute walkthrough.', m: 'Fixed price, quoted in writing. First findings in 10 working days after access.' },
@@ -144,11 +146,14 @@
           { when: 'Ongoing', what: 'Refresh on your schedule as new files arrive.' }
         ] }
       ],
-      trustTitle: 'You choose what we can see.',
+      trustTitle: 'You stay in control of your data and your decisions.',
       trust: [
         { t: 'You pick the data', d: 'We read only the tables, files and accounts you approve, and you can remove access at any time.' },
         { t: 'Your environment', d: 'Data lands in a warehouse in your name, or stays where it already is.' },
-        { t: 'Answers you can check', d: 'Every chat answer shows the metric definition and the query behind it.' }
+        { t: 'Answers you can check', d: 'Every answer shows the metric definition and the query behind it, so a wrong number is caught, not trusted.' },
+        { t: 'People approve actions', d: 'We recommend. Your team decides and carries out every change. Nothing is changed in your accounts for you.' },
+        { t: 'Who sees what is agreed', d: 'Access for each person and team is agreed in writing before we start, and data checks run before a number reaches a decision.' },
+        { t: 'You can leave cleanly', d: 'If we stop working together, you keep the warehouse, the models and the documentation.' }
       ],
       ctaTitle: 'Tell us where your data lives.',
       offers: [
@@ -159,6 +164,8 @@
     {
       id: 'marketing',
       name: 'Marketing Analytics',
+      instLabel: 'Ad spend',
+      instCta: { t: 'Get this on your ad data', kind: 'mail', subject: 'Ad spend audit enquiry', msg: 'Hello WaziGrowth, I would like a fixed-price ad spend audit. We spend about KES [amount] a month on [platforms], and our main question is [question].' },
       navCta: 'Book a tracking check',
       audience: 'For agencies, lead-gen and e-commerce brands',
       blurb: 'Your ad platforms in one warehouse you own, with same-day alerts and recommended moves.',
@@ -251,7 +258,37 @@
       ]
     },
     {
+      id: 'leads',
+      name: 'Leads and CRM',
+      instLabel: 'Leads and CRM',
+      instCta: { t: 'Get this on your pipeline data', kind: 'mail', subject: 'Lead and pipeline audit enquiry', msg: 'Hello WaziGrowth, I would like a fixed-price audit of our lead pipeline. We use [CRM], get about [number] leads a month, and our main question is [question].' },
+      demoTitle: 'Your pipeline, Monday morning',
+      kpis: [
+        { label: 'New leads', value: '212', note: 'last 7 days, 5 sources' },
+        { label: 'Lead to sale', value: '6.4%', note: 'was 8.1% last month' },
+        { label: 'Going cold', value: '19 leads', note: 'no reply in 10 days' }
+      ],
+      feedLabel: 'Insights and recommended actions',
+      actionLabel: 'Do this',
+      approveLabel: 'Approve',
+      doneLabel: 'Approved. Undo',
+      pendingText: 'Waiting for your approval. Nothing changes in your CRM until your team acts on it.',
+      doneText: 'Approved and marked for your team to carry out.',
+      feed: [
+        { tone: 'crit', tag: 'Act now', impact: 'Recovers about 6 sales a month', insight: 'Nineteen leads have had no reply in 10 days, and fourteen came from the same campaign.', action: 'Send the follow-up sequence today and review that landing page form.' },
+        { tone: 'warn', tag: 'Slow response', impact: 'Lifts lead to sale', insight: 'Leads answered within one hour close at 11%. Leads answered the next day close at 3%.', action: 'Route new leads to the on-duty rep and alert after 30 minutes.' },
+        { tone: 'ok', tag: 'Opportunity', impact: 'Lower cost per sale', insight: 'Referral leads close at 14% but make up only 9% of new leads.', action: 'Add a referral prompt to the post-sale email.' }
+      ],
+      chat: [
+        { q: 'Which leads are going cold?', a: 'Nineteen leads have had no reply in 10 days, and fourteen of them came from the same campaign. Suggested action: send the follow-up sequence and review that landing page.', d: 'CRM leads with last activity older than 10 days, joined to campaign source.' },
+        { q: 'Which source closes best?', a: 'Referrals close at 14%, the highest of five sources. Paid social is the largest source at 4%.', d: 'Closed-won deals divided by leads created in the period, grouped by lead source.' },
+        { q: 'Why did lead to sale drop?', a: 'It fell from 8.1% to 6.4%. Median first response time rose from 52 minutes to 9 hours after a staffing change, and slow-response leads close at a third of the rate.', d: 'Lead to sale by response-time band, compared across the last two months.' }
+      ]
+    },
+    {
       id: 'fraud',
+      instLabel: 'Loans and SACCOs',
+      instCta: { t: 'Ask about a scoped audit', kind: 'mail', subject: 'Fraud and anomaly audit enquiry', msg: 'Hello WaziGrowth, I would like to ask about a fraud and anomaly audit for our institution.' },
       name: 'Fraud & Anomaly Detection',
       navCta: 'Book a scoping call',
       audience: 'For SACCOs and microfinance institutions',
@@ -337,7 +374,7 @@
     }
   ];
 
-  var state = { product: 'analytics', path: 0, chat: 0, cad: 2, chan: 0, done: {} };
+  var state = { product: 'analytics', inst: 'analytics', path: 0, chat: 0, cad: 2, chan: 0, spend: 1, pct: 1, done: {} };
 
   // ---------- helpers ----------
   function esc(s) {
@@ -361,26 +398,22 @@
 
   // ---------- sections ----------
   function header(p) {
-    var tabs = each(PRODUCTS, function (x) {
-      var on = x.id === state.product;
-      return '<button type="button" class="tab' + (on ? ' on' : '') + '" data-action="product" data-id="' + x.id +
-        '" data-key="tab-' + x.id + '" aria-pressed="' + on + '">' + esc(x.name) + '</button>';
-    });
     return '<div class="wrap nav"><a class="logo" href="./">Wazi<span>Growth</span></a>' +
-      '<nav class="tabs" aria-label="Solutions">' + tabs + '</nav>' +
+      '<nav class="tabs" aria-label="Page sections"><a class="navlink" href="#samples-top">Sample reports</a><a class="navlink" href="#how">How it works</a><a class="navlink" href="#faq">FAQ</a></nav>' +
       ext(CAL, 'btn btn-dark', p.navCta) + '</div>';
   }
 
   function hero(p) {
-    var feed = each(p.feed, function (f, i) {
-      var done = !!state.done[p.id + '-' + i];
+    var inst = instance();
+    var feed = each(inst.feed, function (f, i) {
+      var done = !!state.done[inst.id + '-' + i];
       return '<article class="item"><div class="item-top"><span class="tag tone-' + f.tone + '">' + esc(f.tag) +
         '</span><span class="impact">' + esc(f.impact) + '</span></div>' +
         '<p class="insight">' + esc(f.insight) + '</p>' +
-        '<div class="item-action"><p><span class="ml">' + esc(p.actionLabel) + '</span>' + esc(f.action) + '</p>' +
+        '<div class="item-action"><p><span class="ml">' + esc(inst.actionLabel) + '</span>' + esc(f.action) + '</p>' +
         '<button type="button" class="btn btn-sm approve' + (done ? ' done' : '') + '" data-action="approve" data-i="' + i +
-        '" data-key="approve-' + i + '" aria-pressed="' + done + '">' + esc(done ? p.doneLabel : p.approveLabel) + '</button></div>' +
-        '<p class="status">' + esc(done ? p.doneText : p.pendingText) + '</p></article>';
+        '" data-key="approve-' + i + '" aria-pressed="' + done + '">' + esc(done ? inst.doneLabel : inst.approveLabel) + '</button></div>' +
+        '<p class="status">' + esc(done ? inst.doneText : inst.pendingText) + '</p></article>';
     });
     return '<section class="wrap hero" aria-labelledby="h1">' +
       '<div class="hero-copy">' +
@@ -392,12 +425,35 @@
       '<div class="cta-row">' + ext(CAL, 'btn btn-dark', p.ctaPrimary) + '<a class="btn btn-outline" href="#how">See how it works</a></div>' +
       '<p class="byline">Led by <b>Ashley Karani</b>, analytics engineer, Kenya. You work with the person who builds it. <a href="' + esc(SOCIALS[1].href) + '" target="_blank" rel="noopener">LinkedIn</a></p>' +
       '</div>' +
-      '<div class="brief"><div class="brief-head"><h2>' + esc(p.demoTitle) + '</h2><span class="badge">Sample data</span></div>' +
-      '<div class="kpis">' + each(p.kpis, function (k) {
+      '<div class="brief" id="samples-top"><div class="insts" role="group" aria-label="See it on your kind of data"><span class="mono">See it on</span>' + each(PRODUCTS, function (x, i) { return chip('inst', i, x.instLabel, x.id === inst.id, 'sm'); }) + '</div><div class="brief-head"><h2>' + esc(inst.demoTitle) + '</h2><span class="badge">Sample data</span></div>' +
+      '<div class="kpis">' + each(inst.kpis, function (k) {
         return '<div class="kpi"><div class="l">' + esc(k.label) + '</div><div class="v">' + esc(k.value) + '</div><div class="n">' + esc(k.note) + '</div></div>';
       }) + '</div>' +
-      '<div class="feed"><div class="feed-label">' + esc(p.feedLabel) + '</div>' + feed + '</div></div>' +
+      '<div class="feed"><div class="feed-label">' + esc(inst.feedLabel) + '</div>' + feed + '</div>' + instCta(inst) + '</div>' +
       '</section>';
+  }
+
+  function instance() { return find(state.inst); }
+  function instCta(inst) {
+    var c = inst.instCta;
+    var link = c.kind === 'mail'
+      ? '<a class="btn btn-dark btn-sm" href="mailto:' + EMAIL + '?subject=' + encodeURIComponent(c.subject) + '&amp;body=' + encodeURIComponent(c.msg) + '">' + c.t + '</a>'
+      : '<a class="btn btn-dark btn-sm" href="' + esc(CAL) + '" target="_blank" rel="noopener">' + esc(c.t) + '</a>';
+    return '<div class="inst-cta"><span>This is a sample. Want it on your data?</span>' + link + '</div>';
+  }
+
+  var SPEND = [100000, 500000, 1000000, 5000000];
+  var PCT = [5, 10, 15];
+  function money(n) { return 'KES ' + Math.round(n).toLocaleString('en-US'); }
+  function roi() {
+    var s = SPEND[state.spend], pc = PCT[state.pct], yr = s * 12 * pc / 100;
+    return '<section class="band soft roi" id="roi"><div class="wrap split">' +
+      '<div class="ask-left"><div class="mono">What it could be worth</div><h2 class="h2">Do the sums before you book.</h2>' +
+      '<p class="hint">Choose your monthly ad spend and how much of it you think is wasted. The audit replaces this guess with a measured figure.</p>' +
+      '<div class="roi-label mono">Monthly ad spend</div><div class="chips">' + each(SPEND, function (v, i) { return chip('spend', i, money(v), i === state.spend); }) + '</div>' +
+      '<div class="roi-label mono">Share that may be recoverable</div><div class="chips">' + each(PCT, function (v, i) { return chip('pct', i, v + '%', i === state.pct); }) + '</div></div>' +
+      '<div class="roi-out"><div class="mono">Illustration only</div><div class="big">' + money(yr) + ' a year</div>' +
+      '<p>' + pc + '% of ' + money(s) + ' a month, over 12 months. This is an arithmetic example, not a forecast or a promise. Your audit measures the real figure from your own data.</p></div></div></section>';
   }
 
   function glance(p) {
@@ -441,12 +497,13 @@
   }
 
   function ask(p) {
-    var c = p.chat[Math.min(state.chat, p.chat.length - 1)];
+    var inst = instance();
+    var c = inst.chat[Math.min(state.chat, inst.chat.length - 1)];
     return '<section class="band tan" id="chat"><div class="wrap split">' +
       '<div class="ask-left"><div class="mono">Ask your data</div>' +
       '<h2 class="h2">Ask in plain English. See how the answer was worked out.</h2>' +
       '<p class="hint">Try a question. Your team can ask any time, on the schedule you choose.</p>' +
-      '<div class="qs">' + each(p.chat, function (x, i) { return chip('chat', i, x.q, i === state.chat, 'q'); }) + '</div></div>' +
+      '<div class="qs">' + each(inst.chat, function (x, i) { return chip('chat', i, x.q, i === state.chat, 'q'); }) + '</div></div>' +
       '<div class="answer"><div class="mono on-dark">Answer · sample data</div><p class="a">' + esc(c.a) +
       '</p><p class="d"><b>How this was calculated</b> &nbsp;' + esc(c.d) + '</p></div></div></section>';
   }
@@ -562,24 +619,13 @@
     var p = active();
     var focused = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-key');
     document.getElementById('site-header').innerHTML = header(p);
-    document.getElementById('main').innerHTML = hero(p) + glance(p) + ladder(p) + crossLinks(p) + ask(p) + how(p) + extras(p) + cadence(p) + ways(p) + trust(p) + fit(p) + faq(p) + contact(p) + privacy();
+    document.getElementById('main').innerHTML = hero(p) + glance(p) + ask(p) + ladder(p) + roi() + how(p) + extras(p) + cadence(p) + trust(p) + fit(p) + faq(p) + contact(p) + privacy();
     document.getElementById('site-footer').innerHTML = footer();
-    document.title = (state.product === 'analytics' ? '' : p.name + ' | ') + 'WaziGrowth' + (state.product === 'analytics' ? ' | Insights, actions and chat for any data' : '');
+    document.title = 'WaziGrowth | Find where your business is losing money';
     if (focused) {
       var el = document.querySelector('[data-key="' + focused + '"]');
       if (el && el.focus) { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }
     }
-  }
-
-  function setProduct(id, push) {
-    var p = find(id);
-    state.product = p.id; state.path = 0; state.chat = 0; state.chan = 0; state.cad = p.cadDefault || 0;
-    if (push) {
-      var url = p.id === 'analytics' ? location.pathname : location.pathname + '?solution=' + p.id;
-      try { history.pushState({ p: p.id }, '', url); } catch (e) {}
-    }
-    render();
-    window.scrollTo(0, 0);
   }
 
   document.addEventListener('click', function (e) {
@@ -587,26 +633,23 @@
     if (!t) return;
     var a = t.getAttribute('data-action');
     var i = parseInt(t.getAttribute('data-i'), 10);
-    if (a === 'product') { setProduct(t.getAttribute('data-id'), true); return; }
-    if (a === 'chat') state.chat = i;
+    if (a === 'inst') { state.inst = PRODUCTS[i].id; state.chat = 0; try { history.replaceState(null, '', state.inst === 'analytics' ? location.pathname : location.pathname + '?solution=' + state.inst); } catch (e) {} }
+    else if (a === 'spend') state.spend = i;
+    else if (a === 'pct') state.pct = i;
+    else if (a === 'chat') state.chat = i;
     else if (a === 'path') state.path = i;
     else if (a === 'cad') state.cad = i;
     else if (a === 'chan') state.chan = i;
     else if (a === 'approve') {
-      var p = active(), key = p.id + '-' + i;
+      var ins = instance(), key = ins.id + '-' + i;
       state.done[key] = !state.done[key];
-      document.getElementById('live').textContent = state.done[key] ? p.doneText : 'Action returned to waiting for approval.';
+      document.getElementById('live').textContent = state.done[key] ? ins.doneText : 'Action returned to waiting for approval.';
     }
     render();
   });
 
-  window.addEventListener('popstate', function () {
-    var q = new URLSearchParams(location.search).get('solution');
-    setProduct(q || 'analytics', false);
-  });
-
   var initial = new URLSearchParams(location.search).get('solution');
-  state.product = find(initial || 'analytics').id;
-  state.cad = find(state.product).cadDefault || 0;
+  state.inst = find(initial || 'analytics').id;
+  state.cad = find('analytics').cadDefault || 0;
   render();
 })();
