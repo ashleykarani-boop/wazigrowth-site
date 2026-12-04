@@ -292,3 +292,14 @@ noscript .wrap{padding-block:48px}
 .founder a{color:var(--ink);text-underline-offset:3px;font-weight:600}
 @media (max-width:560px){.founder{flex-direction:column;align-items:flex-start}}
 .founder .role{font-weight:600;color:var(--accent);font-size:15px;margin-top:-6px}
+
+.founder{max-width:1000px;align-items:flex-start}
+.founder .fbody{min-width:0;display:flex;flex-direction:column;gap:12px}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:6px}
+.rolecard{display:flex;flex-direction:column;gap:4px;border-top:2px solid var(--ink);padding-top:10px}
+.rolecard b{font-size:16px}
+.rolecard span{font-size:14px;line-height:1.5;color:var(--body)}
+.lead-by{font-size:14px!important;margin-top:4px}
+.fphoto.fi{font-size:34px;letter-spacing:.02em}
+.logo .mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#E3B27A;font-family:var(--display);font-weight:700;font-size:14px;margin-right:10px;vertical-align:middle;letter-spacing:.02em}
+.founder{max-width:1100px}.roles{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}

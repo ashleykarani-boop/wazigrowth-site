@@ -7,9 +7,13 @@
   var FOUNDER = {
     name: 'Ashley Karani',
     role: 'Analytics engineer, Kenya',
-    bio: 'I build the data pipelines, models and reports that marketing and finance teams depend on. WaziGrowth exists so smaller teams can get the same quality of measurement without hiring a data team. You work with me directly.',
-    photo: '',        // e.g. 'ashley.jpg' (file in the repo)
-    credentials: []   // e.g. ['8 years building reporting for retail and finance teams']
+    title: 'A specialist team working alongside AI agents.',
+    bio: 'Analytics engineers, insight analysts and AI engineers work with AI agents, so smaller teams get the same quality of measurement without hiring a data team.',
+    roles: [
+      { t: 'Analytics engineers', d: 'Connect your sources and build the pipelines, models and metrics your numbers rest on.' },
+      { t: 'Insight analysts', d: 'Turn what the data shows into clear recommendations your team can act on.' },
+      { t: 'AI engineers and agents', d: 'Watch your data, answer questions and draft findings. People check the work before it reaches you.' }
+    ]
   };
   var VIDEO = '';     // e.g. a Loom link to a 60-second walkthrough
   var CASES = [];     // e.g. { client: 'Nairobi e-commerce brand', result: 'Cut TikTok CPA by 38% in 6 weeks', story: '...' }
@@ -408,7 +412,7 @@
 
   // ---------- sections ----------
   function header(p) {
-    return '<div class="wrap nav"><a class="logo" href="./">Wazi<span>Growth</span></a>' +
+    return '<div class="wrap nav"><a class="logo" href="./" aria-label="WaziGrowth home"><span class="mark" aria-hidden="true">WG</span>Wazi<span>Growth</span></a>' +
       '<nav class="tabs" aria-label="Page sections"><a class="navlink" href="#samples-top">Sample reports</a><a class="navlink" href="#how">How it works</a><a class="navlink" href="#faq">FAQ</a></nav>' +
       ext(CAL, 'btn btn-dark', p.navCta) + '</div>';
   }
@@ -444,11 +448,10 @@
 
   function founder() {
     var f = FOUNDER;
-    var initials = f.name.split(' ').map(function (w) { return w.charAt(0); }).join('');
-    var pic = f.photo ? '<img class="fphoto" src="' + esc(f.photo) + '" alt="' + esc(f.name) + '" width="120" height="120">' : '<div class="fphoto fi" aria-hidden="true">' + esc(initials) + '</div>';
-    return '<section class="wrap founder" id="founder">' + pic + '<div><div class="mono">Who you work with</div><h2 class="h3">' + esc(f.name) + '</h2><div class="role">' + esc(f.role) + '</div><p>' + esc(f.bio) + '</p>' +
-      (f.credentials.length ? '<ul>' + each(f.credentials, function (c) { return '<li>' + esc(c) + '</li>'; }) + '</ul>' : '') +
-      '<a href="' + esc(SOCIALS[1].href) + '" target="_blank" rel="noopener">View LinkedIn profile</a></div></section>';
+    return '<section class="wrap founder" id="founder"><div class="fphoto fi" aria-hidden="true">WG</div><div class="fbody">' +
+      '<div class="mono">Who you work with</div><h2 class="h3">' + esc(f.title) + '</h2><p>' + esc(f.bio) + '</p>' +
+      '<div class="roles">' + each(f.roles, function (r) { return '<div class="rolecard"><b>' + esc(r.t) + '</b><span>' + esc(r.d) + '</span></div>'; }) + '</div>' +
+      '<p class="lead-by">Led by <b>' + esc(f.name) + '</b>, ' + esc(f.role.charAt(0).toLowerCase() + f.role.slice(1)) + '. <a href="' + esc(SOCIALS[1].href) + '" target="_blank" rel="noopener">LinkedIn</a></p></div></section>';
   }
 
   function cases() {
