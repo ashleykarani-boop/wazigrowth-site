@@ -23,7 +23,32 @@
       blurb: 'Connect any source, get insights and recommended actions, and chat with your data.',
       eyebrow: 'Insights, actions and chat for any data',
       headline: 'Your data speaks up. Then it tells you what to do.',
-      sub: 'Wazi Analytics connects every source you have, flags what matters as soon as new data arrives, and recommends an action to your team with the reason and the expected result. Ask your data anything, whenever you like.',
+      sub: 'Connect the data you already have. Wazi Analytics flags what changed, recommends the next move with the reason, and lets your team ask questions in plain language, as often as they like.',
+      contrast: [
+        { before: 'Numbers in five tools that do not agree', after: 'One set of metrics every team shares' },
+        { before: 'Reports nobody opens until something has gone wrong', after: 'A message when something changes, with the reason' },
+        { before: 'A question to the analyst, an answer next week', after: 'Ask in plain language and get the answer with the query shown' },
+        { before: 'Changes made on a hunch', after: 'Tests with lift and confidence before you roll out' }
+      ],
+      fit: [
+        'You have data in two or more places, such as ad platforms, a shop, a CRM or spreadsheets.',
+        'Someone on your team makes decisions from those numbers every week.',
+        'You want recommendations your team approves, not changes made behind your back.',
+        'You can name one question that would be worth answering first.'
+      ],
+      notFit: [
+        'You want a one-off dashboard with no questions or follow-up.',
+        'You expect changes to be made in your accounts without anyone approving them.',
+        'You have no data yet. Start by tracking it, then come back.'
+      ],
+      faq: [
+        { q: 'What do you need from us to start?', a: 'A 15-minute call and one question that matters. No access is needed to book. For a pilot we ask for read-only access to just the data that question needs.' },
+        { q: 'Do you change anything in our accounts?', a: 'No. Wazi Analytics recommends an action with the reason and the expected result. Your team approves it and carries it out.' },
+        { q: 'Where does our data live?', a: 'In a warehouse in your name, or where it already is. You choose what we can see and can remove access at any time.' },
+        { q: 'How soon do we see a first result?', a: 'The one-question pilot takes about 2 weeks. The data map call gives you a written list of sources, questions and update frequency the same week.' },
+        { q: 'What does it cost?', a: 'Work is scoped and quoted after the first call, so you pay for what you need.' },
+        { q: 'Can we trust the answers?', a: 'Every chat answer shows the metric definition and the query behind it, so your team can check it.' }
+      ],
       promises: [
         { t: 'Insights', d: 'Spoken up, not buried in a report' },
         { t: 'Actions', d: 'Recommended, with the reason' },
@@ -368,6 +393,27 @@
       '</section>';
   }
 
+  function glance(p) {
+    if (!p.contrast) return '';
+    return '<section class="band soft glance" aria-label="At a glance"><div class="wrap"><div class="mono">At a glance</div>' +
+      '<div class="contrast"><div class="cth">Today</div><div class="cth">With ' + esc(p.name) + '</div>' +
+      each(p.contrast, function (r) { return '<div class="cb">' + esc(r.before) + '</div><div class="ca"><span aria-hidden="true">&rarr;</span>' + esc(r.after) + '</div>'; }) +
+      '</div></div></section>';
+  }
+
+  function fit(p) {
+    if (!p.fit) return '';
+    return '<section class="wrap fit" id="fit"><div class="lead"><div class="mono">Is this for you?</div><h2 class="h2">Best for teams who want answers they can act on.</h2></div>' +
+      '<div class="fitcols"><div class="fitcol yes"><h3>A good fit if</h3><ul>' + each(p.fit, function (t) { return '<li>' + esc(t) + '</li>'; }) + '</ul></div>' +
+      '<div class="fitcol no"><h3>Probably not yet if</h3><ul>' + each(p.notFit, function (t) { return '<li>' + esc(t) + '</li>'; }) + '</ul></div></div></section>';
+  }
+
+  function faq(p) {
+    if (!p.faq) return '';
+    return '<section class="wrap faq" id="faq"><div class="mono">Questions buyers ask</div><div class="faqlist">' +
+      each(p.faq, function (f) { return '<details><summary>' + esc(f.q) + '</summary><p>' + esc(f.a) + '</p></details>'; }) + '</div></section>';
+  }
+
   function crossLinks(p) {
     var others = PRODUCTS.filter(function (x) { return x.id !== p.id; });
     return '<section class="band soft" style="padding-block:56px"><div class="wrap cross">' +
@@ -501,7 +547,7 @@
     var p = active();
     var focused = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-key');
     document.getElementById('site-header').innerHTML = header(p);
-    document.getElementById('main').innerHTML = hero(p) + crossLinks(p) + ask(p) + how(p) + extras(p) + cadence(p) + ways(p) + trust(p) + contact(p) + privacy();
+    document.getElementById('main').innerHTML = hero(p) + glance(p) + crossLinks(p) + ask(p) + how(p) + extras(p) + cadence(p) + ways(p) + trust(p) + fit(p) + faq(p) + contact(p) + privacy();
     document.getElementById('site-footer').innerHTML = footer();
     document.title = (state.product === 'analytics' ? '' : p.name + ' | ') + 'WaziGrowth' + (state.product === 'analytics' ? ' | Insights, actions and chat for any data' : '');
     if (focused) {
