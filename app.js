@@ -3,6 +3,16 @@
 
   var CAL = 'https://calendar.app.google/c9VuKSQPjsdKh8rL7';
   var EMAIL = 'ashley.karani@wazigrowth.com';
+  // Fill these in as real proof becomes available; sections appear automatically when set.
+  var FOUNDER = {
+    name: 'Ashley Karani',
+    role: 'Analytics engineer, Kenya',
+    bio: 'I build the data pipelines, models and reports that marketing and finance teams depend on. WaziGrowth exists so smaller teams can get the same quality of measurement without hiring a data team. You work with me directly.',
+    photo: '',        // e.g. 'ashley.jpg' (file in the repo)
+    credentials: []   // e.g. ['8 years building reporting for retail and finance teams']
+  };
+  var VIDEO = '';     // e.g. a Loom link to a 60-second walkthrough
+  var CASES = [];     // e.g. { client: 'Nairobi e-commerce brand', result: 'Cut TikTok CPA by 38% in 6 weeks', story: '...' }
   var SOCIALS = [
     { name: 'Instagram', handle: '@wazigrowth_', href: 'https://www.instagram.com/wazigrowth_' },
     { name: 'LinkedIn', handle: 'wazigrowth', href: 'https://www.linkedin.com/in/wazigrowth-8a6178454/' },
@@ -422,7 +432,8 @@
       '<p class="lede">' + esc(p.sub) + '</p>' +
       '<div class="promises">' + each(p.promises, function (m, i) { return '<div class="promise"><span class="pn mono">0' + (i + 1) + '</span><b>' + esc(m.t) + '</b><span class="pd">' + esc(m.d) + '</span></div>'; }) + '</div>' +
       '<div class="works"><div class="works-label mono">Works with</div><div class="works-list">' + each(p.sources, function (s) { return '<span class="s"><i aria-hidden="true"></i>' + esc(s) + '</span>'; }) + '</div></div>' +
-      '<div class="cta-row">' + ext(CAL, 'btn btn-dark', p.ctaPrimary) + '<a class="btn btn-outline" href="#how">See how it works</a></div>' +
+      '<div class="cta-row">' + ext(CAL, 'btn btn-dark', p.ctaPrimary) + '<a class="btn btn-outline" href="#how">See how it works</a>' + (VIDEO ? ext(VIDEO, 'btn btn-outline', 'Watch the 60-second walkthrough') : '') + '</div>' +
+      '<p class="proofline">Fixed price &nbsp;·&nbsp; First findings in 10 working days &nbsp;·&nbsp; Read-only access</p>' +
       '<p class="byline">Led by <b>Ashley Karani</b>, analytics engineer, Kenya. You work with the person who builds it. <a href="' + esc(SOCIALS[1].href) + '" target="_blank" rel="noopener">LinkedIn</a></p>' +
       '</div>' +
       '<div class="brief" id="samples-top"><div class="insts" role="group" aria-label="See it on your kind of data"><span class="mono">See it on</span>' + each(PRODUCTS, function (x, i) { return chip('inst', i, x.instLabel, x.id === inst.id, 'sm'); }) + '</div><div class="brief-head"><h2>' + esc(inst.demoTitle) + '</h2><span class="badge">Sample data</span></div>' +
@@ -431,6 +442,21 @@
       }) + '</div>' +
       '<div class="feed"><div class="feed-label">' + esc(inst.feedLabel) + '</div>' + feed + '</div>' + instCta(inst) + '</div>' +
       '</section>';
+  }
+
+  function founder() {
+    var f = FOUNDER;
+    var initials = f.name.split(' ').map(function (w) { return w.charAt(0); }).join('');
+    var pic = f.photo ? '<img class="fphoto" src="' + esc(f.photo) + '" alt="' + esc(f.name) + '" width="120" height="120">' : '<div class="fphoto fi" aria-hidden="true">' + esc(initials) + '</div>';
+    return '<section class="wrap founder" id="founder">' + pic + '<div><div class="mono">Who you work with</div><h2 class="h3">' + esc(f.name) + '</h2><div class="role">' + esc(f.role) + '</div><p>' + esc(f.bio) + '</p>' +
+      (f.credentials.length ? '<ul>' + each(f.credentials, function (c) { return '<li>' + esc(c) + '</li>'; }) + '</ul>' : '') +
+      '<a href="' + esc(SOCIALS[1].href) + '" target="_blank" rel="noopener">View LinkedIn profile</a></div></section>';
+  }
+
+  function cases() {
+    if (!CASES.length) return '';
+    return '<section class="wrap cases" id="results"><div class="mono">Results</div><h2 class="h2">What changed for our clients.</h2><div class="steps3">' +
+      each(CASES, function (c) { return '<article class="s3"><div class="mono">' + esc(c.client) + '</div><h3>' + esc(c.result) + '</h3><p>' + esc(c.story) + '</p></article>'; }) + '</div></section>';
   }
 
   function instance() { return find(state.inst); }
@@ -481,7 +507,7 @@
     if (!p.ladder) return '';
     return '<section class="wrap ladder" id="ladder"><div class="lead"><div class="mono">How we work with you</div><h2 class="h2">' + esc(p.ladderTitle) + '</h2></div>' +
       '<div class="steps3">' + each(p.ladder, function (s) {
-        return '<article class="s3"><div class="mono">' + esc(s.n) + '</div><h3>' + esc(s.t) + '</h3><p>' + esc(s.d) + '</p><p class="m">' + esc(s.m) + '</p></article>';
+        return '<article class="s3"><div class="mono">' + esc(s.n) + '</div><h3>' + esc(s.t) + '</h3><p>' + esc(s.d) + '</p><p class="m">' + (s.from ? '<span class="from">' + esc(s.from) + '</span> ' : '') + esc(s.m) + '</p></article>';
       }) + '</div>' + '<div class="cta-row">' + ext(CAL, 'btn btn-dark', p.ctaPrimary) + '</div></section>';
   }
 
@@ -602,7 +628,7 @@
       each(SOCIALS, function (s) {
         return '<a class="social" href="' + esc(s.href) + '" target="_blank" rel="noopener" aria-label="' + esc(s.name) + ' ' + esc(s.handle) + '">' + ICONS[s.name] + '<b>' + esc(s.name) + '</b></a>';
       }) + '</div></div>' +
-      '<p class="led">Led by Ashley Karani, analytics engineer, Kenya. <a href="' + esc(SOCIALS[1].href) + '" target="_blank" rel="noopener">View LinkedIn profile</a></p></div></section>';
+      '</div></section>';
   }
 
   function privacy() {
@@ -619,7 +645,7 @@
     var p = active();
     var focused = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-key');
     document.getElementById('site-header').innerHTML = header(p);
-    document.getElementById('main').innerHTML = hero(p) + glance(p) + ask(p) + ladder(p) + roi() + how(p) + extras(p) + cadence(p) + trust(p) + fit(p) + faq(p) + contact(p) + privacy();
+    document.getElementById('main').innerHTML = hero(p) + glance(p) + cases() + ask(p) + ladder(p) + roi() + how(p) + extras(p) + cadence(p) + trust(p) + fit(p) + faq(p) + founder() + contact(p) + privacy();
     document.getElementById('site-footer').innerHTML = footer();
     document.title = 'WaziGrowth | Find where your business is losing money';
     if (focused) {
