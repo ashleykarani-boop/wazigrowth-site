@@ -433,8 +433,6 @@
       '<div class="promises">' + each(p.promises, function (m, i) { return '<div class="promise"><span class="pn mono">0' + (i + 1) + '</span><b>' + esc(m.t) + '</b><span class="pd">' + esc(m.d) + '</span></div>'; }) + '</div>' +
       '<div class="works"><div class="works-label mono">Works with</div><div class="works-list">' + each(p.sources, function (s) { return '<span class="s"><i aria-hidden="true"></i>' + esc(s) + '</span>'; }) + '</div></div>' +
       '<div class="cta-row">' + ext(CAL, 'btn btn-dark', p.ctaPrimary) + '<a class="btn btn-outline" href="#how">See how it works</a>' + (VIDEO ? ext(VIDEO, 'btn btn-outline', 'Watch the 60-second walkthrough') : '') + '</div>' +
-      '<p class="proofline">Fixed price &nbsp;·&nbsp; First findings in 10 working days &nbsp;·&nbsp; Read-only access</p>' +
-      '<p class="byline">Led by <b>Ashley Karani</b>, analytics engineer, Kenya. You work with the person who builds it. <a href="' + esc(SOCIALS[1].href) + '" target="_blank" rel="noopener">LinkedIn</a></p>' +
       '</div>' +
       '<div class="brief" id="samples-top"><div class="insts" role="group" aria-label="See it on your kind of data"><span class="mono">See it on</span>' + each(PRODUCTS, function (x, i) { return chip('inst', i, x.instLabel, x.id === inst.id, 'sm'); }) + '</div><div class="brief-head"><h2>' + esc(inst.demoTitle) + '</h2><span class="badge">Sample data</span></div>' +
       '<div class="kpis">' + each(inst.kpis, function (k) {
