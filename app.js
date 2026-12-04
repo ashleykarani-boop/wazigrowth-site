@@ -18,12 +18,18 @@
     {
       id: 'analytics',
       name: 'Wazi Analytics',
-      navCta: 'Book a data map call',
+      navCta: 'Get a fixed-price audit',
       audience: 'For any team with data in more than one place',
       blurb: 'Connect any source, get insights and recommended actions, and chat with your data.',
-      eyebrow: 'Insights, actions and chat for any data',
+      eyebrow: 'For e-commerce, lead-gen and agency teams with data in several places',
       headline: 'Your data speaks up. Then it tells you what to do.',
-      sub: 'Connect the data you already have. Wazi Analytics flags what changed, recommends the next move with the reason, and lets your team ask questions in plain language, as often as they like.',
+      sub: 'We connect the data you already have, show your team where money is leaking, and recommend the next move with the reason. Read-only access, a fixed price, and you approve every action. Your team can ask questions in plain language whenever they like.',
+      ladderTitle: 'Start small. Grow when it pays.',
+      ladder: [
+        { n: 'Step 1', t: 'Audit', d: 'We connect read-only, find where spend or revenue is leaking, and give you a ranked list of fixes with a 45-minute walkthrough.', m: 'Fixed price, quoted in writing. First findings in 10 working days after access.' },
+        { n: 'Step 2', t: 'Growth sprint', d: 'We act on the audit: fix tracking, build the dashboard and alerts, and run two controlled tests, with a monthly review.', m: '90 days. Scoped from the audit findings.' },
+        { n: 'Step 3', t: 'Monthly partner', d: 'Ongoing monitoring, a weekly briefing, chat for your team, experiments and a quarterly business review.', m: 'Monthly, with no long lock-in. Your warehouse and models stay yours.' }
+      ],
       contrast: [
         { before: 'Numbers in five tools that do not agree', after: 'One set of metrics every team shares' },
         { before: 'Reports nobody opens until something has gone wrong', after: 'A message when something changes, with the reason' },
@@ -55,7 +61,7 @@
         { t: 'Chat', d: 'At any frequency you choose' }
       ],
       sources: ['Warehouses', 'Databases', 'Ad platforms', 'CRMs', 'Spreadsheets', 'Any API'],
-      ctaPrimary: 'Book a data map call',
+      ctaPrimary: 'Get a fixed-price audit',
       demoTitle: 'Your briefing, Wednesday morning',
       kpis: [
         { label: 'Sources', value: '6 connected', note: 'ads, shop, CRM, database, sheets' },
@@ -146,8 +152,8 @@
       ],
       ctaTitle: 'Tell us where your data lives.',
       offers: [
-        { t: 'Data map call', d: 'A 15-minute call. We list your sources, the questions you want answered, and how often you need answers. No access is needed to book.', cta: 'Book a time', kind: 'cal', more: ['15 minutes, no access needed','You get: a written list of sources, questions and update frequency'] },
-        { t: 'One-question pilot', d: 'Pick one question that matters. We connect the data it needs and answer it, with chat live for your team.', cta: 'Ask about a pilot by email', kind: 'mail', subject: 'Wazi Analytics pilot enquiry', msg: 'Hello WaziGrowth, I would like to ask about a Wazi Analytics pilot.', more: ['About 2 weeks','You provide: read-only access to the data the question needs','You get: the answer, the method behind it, and chat for your team'] }
+        { t: 'Audit scoping call', d: 'A 20-minute call. We agree the question, the data and a fixed price for your audit, in writing within 2 working days. No access is needed to book.', cta: 'Book a time', kind: 'cal', more: ['20 minutes, no access needed','You get: a written scope and fixed price within 2 working days'] },
+        { t: 'Fixed-price audit', d: 'We connect read-only to the data that matters, find where money is leaking, and recommend what to change. Your team can chat with the results.', cta: 'Ask about an audit by email', kind: 'mail', subject: 'Fixed-price audit enquiry', msg: 'Hello WaziGrowth, I would like a fixed-price audit. My team spends about KES [amount] a month on [channels], and our main question is [question].', more: ['First findings in 10 working days after access','You provide: read-only access to the data the audit needs','You get: a ranked list of fixes, recommended actions and a 45-minute walkthrough'] }
       ]
     },
     {
@@ -384,6 +390,7 @@
       '<div class="promises">' + each(p.promises, function (m, i) { return '<div class="promise"><span class="pn mono">0' + (i + 1) + '</span><b>' + esc(m.t) + '</b><span class="pd">' + esc(m.d) + '</span></div>'; }) + '</div>' +
       '<div class="works"><div class="works-label mono">Works with</div><div class="works-list">' + each(p.sources, function (s) { return '<span class="s"><i aria-hidden="true"></i>' + esc(s) + '</span>'; }) + '</div></div>' +
       '<div class="cta-row">' + ext(CAL, 'btn btn-dark', p.ctaPrimary) + '<a class="btn btn-outline" href="#how">See how it works</a></div>' +
+      '<p class="byline">Led by <b>Ashley Karani</b>, analytics engineer, Kenya. You work with the person who builds it. <a href="' + esc(SOCIALS[1].href) + '" target="_blank" rel="noopener">LinkedIn</a></p>' +
       '</div>' +
       '<div class="brief"><div class="brief-head"><h2>' + esc(p.demoTitle) + '</h2><span class="badge">Sample data</span></div>' +
       '<div class="kpis">' + each(p.kpis, function (k) {
@@ -412,6 +419,14 @@
     if (!p.faq) return '';
     return '<section class="wrap faq" id="faq"><div class="mono">Questions buyers ask</div><div class="faqlist">' +
       each(p.faq, function (f) { return '<details><summary>' + esc(f.q) + '</summary><p>' + esc(f.a) + '</p></details>'; }) + '</div></section>';
+  }
+
+  function ladder(p) {
+    if (!p.ladder) return '';
+    return '<section class="wrap ladder" id="ladder"><div class="lead"><div class="mono">How we work with you</div><h2 class="h2">' + esc(p.ladderTitle) + '</h2></div>' +
+      '<div class="steps3">' + each(p.ladder, function (s) {
+        return '<article class="s3"><div class="mono">' + esc(s.n) + '</div><h3>' + esc(s.t) + '</h3><p>' + esc(s.d) + '</p><p class="m">' + esc(s.m) + '</p></article>';
+      }) + '</div>' + '<div class="cta-row">' + ext(CAL, 'btn btn-dark', p.ctaPrimary) + '</div></section>';
   }
 
   function crossLinks(p) {
@@ -547,7 +562,7 @@
     var p = active();
     var focused = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-key');
     document.getElementById('site-header').innerHTML = header(p);
-    document.getElementById('main').innerHTML = hero(p) + glance(p) + crossLinks(p) + ask(p) + how(p) + extras(p) + cadence(p) + ways(p) + trust(p) + fit(p) + faq(p) + contact(p) + privacy();
+    document.getElementById('main').innerHTML = hero(p) + glance(p) + ladder(p) + crossLinks(p) + ask(p) + how(p) + extras(p) + cadence(p) + ways(p) + trust(p) + fit(p) + faq(p) + contact(p) + privacy();
     document.getElementById('site-footer').innerHTML = footer();
     document.title = (state.product === 'analytics' ? '' : p.name + ' | ') + 'WaziGrowth' + (state.product === 'analytics' ? ' | Insights, actions and chat for any data' : '');
     if (focused) {

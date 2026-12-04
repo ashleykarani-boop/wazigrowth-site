@@ -254,3 +254,14 @@ noscript .wrap{padding-block:48px}
 .faqlist details[open] summary:after{content:"\2212"}
 .faqlist p{padding:0 0 16px;font-size:16px;line-height:1.6;color:var(--body);max-width:680px}
 @media (max-width:560px){.contrast{grid-template-columns:1fr}.cth{display:none}.cb{border-top:1px solid var(--line);padding-bottom:4px}.ca{border-top:0;padding-top:0}}
+
+.byline{font-size:14px;line-height:1.5;color:var(--body);max-width:560px}
+.byline a{color:var(--ink);text-underline-offset:3px}
+.ladder{padding-block:64px;display:flex;flex-direction:column;gap:28px}
+.ladder .lead{max-width:720px;display:flex;flex-direction:column;gap:12px}
+.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;counter-reset:s}
+.s3{background:var(--card);border:1px solid var(--card-line);border-top:3px solid var(--accent);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.s3 .mono{color:var(--accent)}
+.s3 h3{font-family:var(--display);font-size:24px}
+.s3 p{font-size:15px;line-height:1.55;color:var(--body)}
+.s3 .m{margin-top:auto;padding-top:10px;border-top:1px solid var(--card-line);font-weight:600;color:var(--ink)}
