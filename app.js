@@ -24,8 +24,8 @@
       audience: 'For any team with data in more than one place',
       blurb: 'Connect any source, get insights and recommended actions, and chat with your data.',
       eyebrow: 'For e-commerce, lead-gen, agency and lending teams',
-      headline: 'Find where your business is losing money, and what to do about it.',
-      sub: 'We connect the data you already have, whether ad spend, orders, leads or loans, show your team what is leaking, and recommend the next move with the reason. Read-only access, a fixed price, and you approve every action.',
+      headline: 'You got the data. We help you see the opportunities.',
+      sub: 'Turn disconnected data into a clearer picture of performance, smarter decisions and actionable growth opportunities.',
       ladderTitle: 'Start small. Grow when it pays.',
       ladder: [
         { n: 'Step 1', t: 'Audit', d: 'We connect read-only, find where spend or revenue is leaking, and give you a ranked list of fixes with a 45-minute walkthrough.', m: 'Fixed price, quoted in writing. First findings in 10 working days after access.' },
