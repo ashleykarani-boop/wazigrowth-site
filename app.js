@@ -23,7 +23,7 @@
       navCta: 'Get a fixed-price audit',
       audience: 'For any team with data in more than one place',
       blurb: 'Connect any source, get insights and recommended actions, and chat with your data.',
-      eyebrow: 'For e-commerce, lead-gen, agency and lending teams',
+      eyebrow: 'For goal-driven teams',
       headline: 'You got the data. We help you see the opportunities.',
       sub: 'Turn disconnected data into a clearer picture of performance, smarter decisions and actionable growth opportunities.',
       ladderTitle: 'Start small. Grow when it pays.',
