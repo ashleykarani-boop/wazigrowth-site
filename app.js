@@ -643,7 +643,7 @@
     var p = active();
     var focused = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-key');
     document.getElementById('site-header').innerHTML = header(p);
-    document.getElementById('main').innerHTML = hero(p) + glance(p) + cases() + ask(p) + ladder(p) + roi() + how(p) + extras(p) + cadence(p) + trust(p) + fit(p) + faq(p) + founder() + contact(p) + privacy();
+    document.getElementById('main').innerHTML = hero(p) + glance(p) + cases() + ask(p) + ladder(p) + how(p) + extras(p) + cadence(p) + trust(p) + fit(p) + faq(p) + founder() + contact(p) + privacy();
     document.getElementById('site-footer').innerHTML = footer();
     document.title = 'WaziGrowth | Find where your business is losing money';
     if (focused) {
