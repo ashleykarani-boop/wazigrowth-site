@@ -521,7 +521,7 @@
     return '<section class="wrap founder" id="founder"><div class="fphoto fi" aria-hidden="true">WG</div><div class="fbody">' +
       '<div class="mono">Who you work with</div><h2 class="h3">' + esc(f.title) + '</h2><p>' + esc(f.bio) + '</p>' +
       '<div class="roles">' + each(f.roles, function (r) { return '<div class="rolecard"><b>' + esc(r.t) + '</b><span>' + esc(r.d) + '</span></div>'; }) + '</div>' +
-      '<p class="lead-by">Led by <b>' + esc(f.name) + '</b>, ' + esc(f.role.charAt(0).toLowerCase() + f.role.slice(1)) + '. <a href="' + esc(SOCIALS[1].href) + '" target="_blank" rel="noopener">LinkedIn</a></p></div></section>';
+      '</div></section>';
   }
 
   function cases() {
@@ -802,7 +802,7 @@
 
   function privacy() {
     return '<section class="wrap privacy" id="privacy"><h2 class="h3">Privacy notice</h2>' +
-      '<p>We collect only what you send us: your name, work email and the message you write, plus the booking details you enter in Google Calendar. We use it to reply and to plan the work you ask about. We do not sell it or use it for advertising. Client data is handled only under the access you agree in writing, and in line with the Data Protection Act, 2019 of Kenya. To see, correct or delete what we hold about you, email <a href="mailto:' + EMAIL + '?subject=Privacy%20request">' + EMAIL + '</a>.</p></section>';
+      '<p>We collect only what you send us: your name, work email and the message you write, plus the booking details you enter in Google Calendar. We use it to reply and to plan the work you ask about. We do not sell it or use it for advertising. Client data is handled only under the access you agree in writing, and in line with the Data Protection Act, 2019 of Kenya. To see, correct or delete what we hold about you, use the link below.</p><div class="reach-list"><a class="social" href="mailto:' + EMAIL + '?subject=Privacy%20request">' + ICONS.mail + '<b>Privacy request</b></a></div></section>';
   }
 
   function footer() {
