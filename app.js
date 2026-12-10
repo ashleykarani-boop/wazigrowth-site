@@ -38,8 +38,13 @@
       audience: 'For any team with data in more than one place',
       blurb: 'Connect any source, get insights and recommended actions, and chat with your data.',
       eyebrow: 'Your data intelligence agent',
-      headline: 'Uncover the revenue opportunities hidden inside your ad data.',
-      sub: 'We do not just tell you where budget is wasted. We reveal the insights, attribution gaps, audience opportunities and growth levers holding your campaigns back. After the audit, your team keeps an AI chat built on your audit data, to ask questions, test ideas and find new opportunities whenever you need. Delivered in 7 days when your data is ready. From $900. Read-only access.',
+      headline: 'Uncover the revenue opportunities hidden in your ad and business data.',
+      sub: 'Business performance intelligence: we turn disconnected ad, sales and payment data into financial clarity, prioritised actions and measurable growth. Delivered in 7 days when your data is ready. From $900. Read-only access.',
+      pillars: [
+        { t: 'Wazi Insights', d: 'See how the business is performing, catch anomalies early and find revenue opportunities.' },
+        { t: 'Wazi Actions', d: 'Prioritised recommendations, each with its financial impact, the evidence and the next step.' },
+        { t: 'Wazi Chat', d: 'Ask about performance and get answers grounded in validated business data.' }
+      ],
       offer: {
         name: 'Ads Data Intelligence Audit',
         price: '$900',
@@ -550,6 +555,7 @@
       '<div class="eyebrow mono"><span class="dot"></span><span>' + esc(p.eyebrow) + '</span></div>' +
       '<h1 id="h1">' + esc(p.headline) + '</h1>' +
       '<p class="lede">' + esc(p.sub) + '</p>' +
+      (p.pillars ? '<div class="pillars">' + each(p.pillars, function (m) { return '<div class="pillar"><b>' + esc(m.t) + '</b><span>' + esc(m.d) + '</span></div>'; }) + '</div>' : '') +
       '<div class="cta-row">' + ext(CAL, 'btn btn-dark', p.ctaPrimary) + '<a class="btn btn-outline" href="#sample-audit">See a sample audit</a>' + (VIDEO ? ext(VIDEO, 'btn btn-outline', 'Watch the 60-second walkthrough') : '') + '</div>' +
       '</div>' +
       truthCard(p) + '</section>';
