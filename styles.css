@@ -347,3 +347,33 @@ noscript .wrap{padding-block:48px}
 .sa-item em{font-style:normal;font-weight:600;color:var(--accent)}
 .sa-item span{color:var(--muted,#6b5444)}
 @media (max-width:900px){.sa-sections{grid-template-columns:1fr}}
+
+.sa{padding-block:8px 48px}
+.sa-head{margin-bottom:16px}
+.sa-head .lead{margin:6px 0 0}
+.sa-app{display:grid;grid-template-columns:170px minmax(0,1fr);gap:0;background:var(--card);border:1px solid var(--card-line);border-radius:14px;overflow:hidden;height:min(580px,80vh)}
+.sa-rail{display:flex;flex-direction:column;gap:4px;padding:14px;background:var(--bg);border-right:1px solid var(--card-line)}
+.sa-tabbtn{text-align:left;padding:10px 12px;border-radius:8px;border:0;background:transparent;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
+.sa-tabbtn:hover{background:rgba(0,0,0,.05)}
+.sa-tabbtn.on{background:var(--ink);color:var(--cream,#fff)}
+.sa-pane{position:relative;padding:22px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;min-width:0}
+.sa-pane .tag{position:absolute;top:12px;right:12px}
+.sa-h{font-family:var(--display);font-size:20px;margin:0;padding-right:96px}
+.sa-hint{font-size:13px;color:var(--muted,#6b5444);margin:0}
+.sa-qs{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.sa-qs .chip{text-align:left;white-space:normal}
+.sa-ans{background:var(--bg);border-radius:10px;padding:14px;font-size:14px;line-height:1.5}
+.sa-ans p{margin:4px 0 0}
+.sa-form{display:flex;gap:8px;margin-top:auto}
+.sa-form input{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--card-line);border-radius:8px;font:inherit;background:var(--card);color:var(--ink)}
+.sr{position:absolute;left:-9999px}
+.sa-pane .sa-top{padding-top:22px}
+.sa-pane .sa-top b{font-size:20px}
+.sa-pane .sa-tab{min-width:460px;font-size:13px}
+.sa-pane .sa-tab th,.sa-pane .sa-tab td{padding:7px 10px}
+@media (max-width:720px){
+  .sa-app{grid-template-columns:1fr;height:auto;max-height:none}
+  .sa-rail{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--card-line)}
+  .sa-tabbtn{white-space:nowrap}
+  .sa-pane{max-height:460px}
+}

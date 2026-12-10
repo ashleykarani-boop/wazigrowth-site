@@ -425,7 +425,7 @@
     }
   ];
 
-  var state = { product: 'analytics', inst: 'analytics', path: 0, chat: 0, cad: 2, chan: 0, spend: 1, pct: 1, done: {} };
+  var state = { sa: 0, saAns: -1, saText: '', product: 'analytics', inst: 'analytics', path: 0, chat: 0, cad: 2, chan: 0, spend: 1, pct: 1, done: {} };
 
   // ---------- helpers ----------
   function esc(s) {
@@ -528,20 +528,68 @@
       '<div class="cta-row">' + ext(CAL, 'btn btn-dark', p.ctaPrimary) + '</div></div></section>';
   }
 
+  var SA_TABS = ['Report', 'Cut', 'Move', 'Test', 'Ask the data'];
+
+  function saStats(camps) {
+    var by = {}, ts = 0, tr = 0;
+    camps.forEach(function (c) { ts += c.s; tr += c.r; var b = by[c.p] || (by[c.p] = { s: 0, r: 0 }); b.s += c.s; b.r += c.r; });
+    return { by: by, ts: ts, tr: tr };
+  }
+
+  var SA_Q = [
+    { q: 'What happens if we cut the three weakest campaigns?', k: 'cut' },
+    { q: 'If we move $1,500 to Google Shopping, what could revenue do?', k: 'move' },
+    { q: 'Which platform returns the most per $1?', k: 'platform' },
+    { q: 'Which campaign costs the most per order?', k: 'cpo' },
+    { q: 'What if we raise Google brand search by $500?', k: 'brand' }
+  ];
+
+  function saAnswer(k, camps) {
+    var st = saStats(camps), f = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+    function c(n) { return camps.filter(function (x) { return x.n === n; })[0]; }
+    if (k === 'cut') {
+      var cut = camps.filter(function (x) { return x.v === 'Cut'; }), cs = 0, cr = 0;
+      cut.forEach(function (x) { cs += x.s; cr += x.r; });
+      return 'Cutting ' + cut.length + ' campaigns frees ' + f(cs) + ' a month and gives up ' + f(cr) + ' of revenue. Overall return goes from $' + (st.tr / st.ts).toFixed(2) + ' to $' + ((st.tr - cr) / (st.ts - cs)).toFixed(2) + ' per $1, if nothing else changes.';
+    }
+    if (k === 'move') {
+      var a = c('Lookalike buyers'), b = c('Shopping');
+      return 'Prediction, not a promise: $1,500 returns about ' + f(1500 * a.x) + ' in Lookalike and about ' + f(1500 * b.x) + ' in Shopping, a gain of about ' + f(1500 * (b.x - a.x)) + ' a month. It assumes Shopping keeps its current return as spend rises, which usually weakens a little.';
+    }
+    if (k === 'platform') {
+      var rows = Object.keys(st.by).map(function (n) { return n + ' $' + (st.by[n].r / st.by[n].s).toFixed(2); }).sort(function (x, y) { return parseFloat(y.split('$')[1]) - parseFloat(x.split('$')[1]); });
+      return 'Return per $1 spent: ' + rows.join(', ') + '. Google leads, and TikTok is held back by its two Spark ad sets.';
+    }
+    if (k === 'cpo') {
+      var w = camps.filter(function (x) { return x.o > 0; }).sort(function (x, y) { return y.s / y.o - x.s / x.o; })[0];
+      return w.n + ' on ' + w.p + ' costs ' + f(w.s / w.o) + ' per order, against ' + f(st.ts / camps.reduce(function (t, x) { return t + x.o; }, 0)) + ' on average. Two more campaigns spent money and had no orders at all.';
+    }
+    var br = c('Brand search');
+    return 'Prediction, not a promise: at today’s return of $' + br.x.toFixed(2) + ' per $1, $500 would add up to about ' + f(500 * br.x) + ' a month. Brand search is limited by how many people look for you, so expect less. That is why it sits under Test.';
+  }
+
   function sampleAudit(p) {
     var s = p.sampleAudit;
     if (!s) return '';
     function usd(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+    var t = state.sa, body = '';
+    if (t === 0) {
+      body = '<div class="sa-top">' + each(s.top, function (x) { return '<div><div class="mono">' + esc(x.k) + '</div><b>' + esc(x.v) + '</b><span>' + esc(x.d) + '</span></div>'; }) + '</div>' +
+        '<div class="sa-scroll"><table class="sa-tab"><thead><tr><th>Platform</th><th>Campaign</th><th>Spend</th><th>Orders</th><th>Return per $1</th><th>Action</th></tr></thead><tbody>' +
+        each(s.camps, function (c) { return '<tr class="v-' + esc(c.v.toLowerCase()) + '"><td>' + esc(c.p) + '</td><td>' + esc(c.n) + '</td><td>' + usd(c.s) + '</td><td>' + c.o + '</td><td>$' + c.x.toFixed(2) + '</td><td><span class="vchip">' + esc(c.v) + '</span></td></tr>'; }) + '</tbody></table></div>';
+    } else if (t >= 1 && t <= 3) {
+      var sec = s.sections.filter(function (x) { return x.k === SA_TABS[t]; })[0];
+      body = '<h3 class="sa-h">' + esc(sec.t) + '</h3>' + each(sec.items, function (it) { return '<div class="sa-item"><b>' + esc(it.h) + '</b><em>' + esc(it.v) + '</em><span>' + esc(it.d) + '</span></div>'; });
+    } else {
+      body = '<h3 class="sa-h">Ask anything about this data</h3><p class="sa-hint">Tap a question. Predictions are simple arithmetic on the table, shown as estimates.</p>' +
+        '<div class="sa-qs">' + each(SA_Q, function (x, i) { return '<button type="button" class="chip' + (state.saAns === i ? ' on' : '') + '" data-action="saq" data-i="' + i + '" data-key="saq-' + i + '" aria-pressed="' + (state.saAns === i) + '">' + esc(x.q) + '</button>'; }) + '</div>' +
+        '<div class="sa-ans" aria-live="polite">' + (state.saAns >= 0 ? '<div class="mono">Answer</div><p>' + esc(saAnswer(SA_Q[state.saAns].k, s.camps)) + '</p>' : (state.saText ? '<p>' + esc(state.saText) + '</p>' : '<p class="sa-hint">Your answer appears here.</p>')) + '</div>' +
+        '<form class="sa-form" data-sa-form><label class="sr" for="sa-in">Ask a question</label><input id="sa-in" name="q" type="text" autocomplete="off" placeholder="Type a question, for example: which platform is best?"><button class="btn btn-dark btn-sm" type="submit">Ask</button></form>';
+    }
     return '<section class="wrap sa" id="sample-audit"><div class="sa-head"><div class="mono">What the audit looks like</div><h2 class="h2">' + esc(s.title) + '</h2><p class="lead">' + esc(s.sub) + '</p></div>' +
-      '<div class="sa-doc"><span class="tag">Sample data</span>' +
-      '<div class="sa-top">' + each(s.top, function (t) { return '<div><div class="mono">' + esc(t.k) + '</div><b>' + esc(t.v) + '</b><span>' + esc(t.d) + '</span></div>'; }) + '</div>' +
-      '<div class="mono sa-cap">One month of campaign data</div>' +
-      '<div class="sa-scroll"><table class="sa-tab"><thead><tr><th>Platform</th><th>Campaign</th><th>Spend</th><th>Orders</th><th>Revenue</th><th>Return per $1</th><th>Action</th></tr></thead><tbody>' +
-      each(s.camps, function (c) { return '<tr class="v-' + esc(c.v.toLowerCase()) + '"><td>' + esc(c.p) + '</td><td>' + esc(c.n) + '</td><td>' + usd(c.s) + '</td><td>' + c.o + '</td><td>' + usd(c.r) + '</td><td>$' + c.x.toFixed(2) + '</td><td><span class="vchip">' + esc(c.v) + '</span></td></tr>'; }) + '</tbody></table></div>' +
-      '<div class="sa-sections">' + each(s.sections, function (x) {
-        return '<div class="sa-sec sa-' + esc(x.k.toLowerCase()) + '"><div class="mono">' + esc(x.k) + '</div><h3>' + esc(x.t) + '</h3>' +
-          each(x.items, function (it) { return '<div class="sa-item"><b>' + esc(it.h) + '</b><em>' + esc(it.v) + '</em><span>' + esc(it.d) + '</span></div>'; }) + '</div>';
-      }) + '</div></div>' +
+      '<div class="sa-app"><div class="sa-rail" role="tablist" aria-label="Sample audit">' + each(SA_TABS, function (n, i) {
+        return '<button type="button" role="tab" class="sa-tabbtn' + (t === i ? ' on' : '') + '" data-action="sa" data-i="' + i + '" data-key="sa-' + i + '" aria-selected="' + (t === i) + '">' + esc(n) + '</button>';
+      }) + '</div><div class="sa-pane" role="tabpanel"><span class="tag">Sample data</span>' + body + '</div></div>' +
       '<div class="sa-note">' + esc(s.note) + '</div></section>';
   }
 
@@ -717,12 +765,25 @@
     }
   }
 
+  document.addEventListener('submit', function (e) {
+    var f = e.target;
+    if (!f || !f.hasAttribute || !f.hasAttribute('data-sa-form')) return;
+    e.preventDefault();
+    var q = (f.elements.q.value || '').toLowerCase(), k = null;
+    if (/cut|stop|pause/.test(q)) k = 0; else if (/move|shift|shopping|lookalike/.test(q)) k = 1; else if (/platform|meta|tiktok|google/.test(q)) k = 2; else if (/order|cpa|cost/.test(q)) k = 3; else if (/brand|raise|increase/.test(q)) k = 4;
+    if (k === null) { state.saAns = -1; state.saText = 'In this sample I can answer the five questions above. On your own data you can ask anything it holds.'; }
+    else { state.saAns = k; state.saText = ''; }
+    render();
+  });
+
   document.addEventListener('click', function (e) {
     var t = e.target.closest ? e.target.closest('[data-action]') : null;
     if (!t) return;
     var a = t.getAttribute('data-action');
     var i = parseInt(t.getAttribute('data-i'), 10);
     if (a === 'inst') { state.inst = PRODUCTS[i].id; state.chat = 0; try { history.replaceState(null, '', state.inst === 'analytics' ? location.pathname : location.pathname + '?solution=' + state.inst); } catch (e) {} }
+    else if (a === 'sa') { state.sa = i; state.saAns = -1; state.saText = ''; }
+    else if (a === 'saq') { state.saAns = i; state.saText = ''; }
     else if (a === 'spend') state.spend = i;
     else if (a === 'pct') state.pct = i;
     else if (a === 'chat') state.chat = i;
