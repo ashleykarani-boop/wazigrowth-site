@@ -304,7 +304,7 @@ noscript .wrap{padding-block:48px}
 .logo .mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#E3B27A;font-family:var(--display);font-weight:700;font-size:14px;margin-right:10px;vertical-align:middle;letter-spacing:.02em}
 .founder{max-width:1100px}.roles{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
 
-.offerbox{padding-block:64px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+.offerbox{padding-block:64px;display:grid;max-width:820px}
 .ob-main{display:flex;flex-direction:column;gap:14px;background:var(--card);border:1px solid var(--card-line);border-top:3px solid var(--accent);border-radius:14px;padding:30px}
 .ob-price{font-size:18px}
 .ob-price b{font-family:var(--display);font-size:clamp(30px,5vw,44px);margin-right:6px}

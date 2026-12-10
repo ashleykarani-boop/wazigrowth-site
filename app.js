@@ -38,25 +38,22 @@
       audience: 'For any team with data in more than one place',
       blurb: 'Connect any source, get insights and recommended actions, and chat with your data.',
       eyebrow: 'Ad spend audit for e-commerce and lead-gen brands in Kenya',
-      headline: 'Find the ad spend that is not making you money. In 10 working days.',
+      headline: 'Find the ad spend that is not making you money.',
       sub: 'We check your Meta, Google and TikTok spend against your real orders and leads, then give you a ranked list of what to cut, move and test, with the KES amount beside each. KES 120,000, fixed.',
       offer: {
         name: 'Ad Spend Leak Audit',
         price: 'KES 120,000',
-        priceNote: 'fixed. Founding clients: KES 80,000 for the first three.',
-        time: 'First findings in 10 working days after access',
+        priceNote: 'fixed price, agreed before we start.',
         gets: [
           'A ranked list of where your ad spend is not paying back, with the KES amount beside each item',
           'What to cut, what to move and what to test, with the reason for each',
           'Your tracking checked, so the numbers can be trusted',
           'A 45-minute walkthrough with your team'
         ],
-        guarantee: 'If we do not find at least KES 120,000 a year in recoverable spend or tracking errors, we refund the fee.',
-        terms: 'For brands spending KES 300,000 or more a month on ads, with read-only access granted within 5 working days. Founding clients agree to a short case study with measured results, named or anonymous as they prefer.'
       },
       ladderTitle: 'Pay for the audit. Continue only if it finds money.',
       ladder: [
-        { n: 'Step 1', t: 'Ad Spend Leak Audit', d: 'We find where spend is leaking and give you a ranked list of fixes with a 45-minute walkthrough.', from: 'KES 120,000 fixed', m: 'First findings in 10 working days after access.' },
+        { n: 'Step 1', t: 'Ad Spend Leak Audit', d: 'We find where spend is leaking and give you a ranked list of fixes with a 45-minute walkthrough.', from: 'KES 120,000 fixed', m: 'Fixed price, agreed before we start.' },
         { n: 'Step 2', t: '90-Day Profit Sprint', d: 'We make the fixes: repair tracking, build the dashboard and alerts, and run two controlled tests, with a monthly review.', from: 'From KES 450,000', m: '90 days, scoped from the audit findings.' },
         { n: 'Step 3', t: 'Monthly Profit Partner', d: 'Ongoing monitoring, a weekly briefing, chat for your team, experiments and a quarterly business review.', from: 'From KES 90,000 a month', m: 'No long lock-in. Your warehouse and models stay yours.' }
       ],
@@ -81,9 +78,8 @@
         { q: 'What do you need from us to start?', a: 'A 20-minute call and read-only access to your ad accounts, your shop or CRM, and your analytics. No access is needed to book.' },
         { q: 'Do you change anything in our accounts?', a: 'No. Wazi Analytics recommends an action with the reason and the expected result. Your team approves it and carries it out.' },
         { q: 'Where does our data live?', a: 'In a warehouse in your name, or where it already is. You choose what we can see and can remove access at any time.' },
-        { q: 'How soon do we see a first result?', a: 'First findings arrive 10 working days after you grant read-only access.' },
-        { q: 'What does it cost?', a: 'The Ad Spend Leak Audit is KES 120,000, fixed. The first three clients pay KES 80,000. The 90-Day Profit Sprint starts at KES 450,000 and the Monthly Profit Partner from KES 90,000 a month, both scoped from the audit.' },
-        { q: 'What if you find nothing worth acting on?', a: 'If we do not find at least KES 120,000 a year in recoverable spend or tracking errors, we refund the fee. This applies to brands spending KES 300,000 or more a month on ads, with access granted within 5 working days.' },
+        { q: 'How soon do we see a first result?', a: 'We agree the timeline on the scoping call, once we know which accounts and data are involved.' },
+        { q: 'What does it cost?', a: 'The Ad Spend Leak Audit is KES 120,000, fixed. The 90-Day Profit Sprint starts at KES 450,000 and the Monthly Profit Partner from KES 90,000 a month, both scoped from the audit.' },
         { q: 'Can we trust the answers?', a: 'Every chat answer shows the metric definition and the query behind it, so your team can check it.' }
       ],
       promises: [
@@ -186,8 +182,8 @@
       ],
       ctaTitle: 'Find out where your ad budget is leaking.',
       offers: [
-        { t: 'Book the Ad Spend Leak Audit', d: 'A 20-minute call to confirm the audit fits your business. KES 120,000 fixed, or KES 80,000 for the first three founding clients.', cta: 'Book a time', kind: 'cal', more: ['20 minutes, no access needed', 'You get: a written scope within 2 working days', 'Refunded if we find under KES 120,000 a year to recover'] },
-        { t: 'Not sure yet?', d: 'Email your monthly ad spend and the platforms you use. We reply within 2 working days with where we would look first, at no charge.', cta: 'Email your numbers', kind: 'mail', subject: 'Ad spend question', msg: 'Hello WaziGrowth, we spend about KES [amount] a month on [Meta / Google / TikTok]. Our main concern is [concern]. Where would you look first?', more: ['No obligation', 'You get: our first view of where to look'] }
+        { t: 'Book the Ad Spend Leak Audit', d: 'A 20-minute call to confirm the audit fits your business. KES 120,000, fixed.', cta: 'Book a time', kind: 'cal', more: ['20 minutes, no access needed', 'You get: a written scope and a timeline'] },
+        { t: 'Not sure yet?', d: 'Email your monthly ad spend and the platforms you use. We reply with where we would look first, at no charge.', cta: 'Email your numbers', kind: 'mail', subject: 'Ad spend question', msg: 'Hello WaziGrowth, we spend about KES [amount] a month on [Meta / Google / TikTok]. Our main concern is [concern]. Where would you look first?', more: ['No obligation', 'You get: our first view of where to look'] }
       ]
     },
     {
@@ -501,10 +497,9 @@
     var o = p.offer;
     if (!o) return '';
     return '<section class="wrap offerbox" id="offer"><div class="ob-main"><div class="mono">The offer</div><h2 class="h2">' + esc(o.name) + '</h2>' +
-      '<div class="ob-price"><b>' + esc(o.price) + '</b> ' + esc(o.priceNote) + '</div><div class="ob-time">' + esc(o.time) + '</div>' +
+      '<div class="ob-price"><b>' + esc(o.price) + '</b> ' + esc(o.priceNote) + '</div>' +
       '<ul class="ob-gets">' + each(o.gets, function (g) { return '<li>' + esc(g) + '</li>'; }) + '</ul>' +
-      '<div class="cta-row">' + ext(CAL, 'btn btn-dark', p.ctaPrimary) + '</div></div>' +
-      '<aside class="ob-guar"><div class="mono">Our guarantee</div><p class="g">' + esc(o.guarantee) + '</p><p class="t">' + esc(o.terms) + '</p></aside></section>';
+      '<div class="cta-row">' + ext(CAL, 'btn btn-dark', p.ctaPrimary) + '</div></div></section>';
   }
 
   function glance(p) {
@@ -646,7 +641,7 @@
         return '<div class="offer"><h3>' + esc(o.t) + '</h3><p>' + esc(o.d) + '</p>' +
           '<ul class="more">' + each(o.more, function (m) { return '<li>' + esc(m) + '</li>'; }) + '</ul>' + link + '</div>';
       }) + '</div>' +
-      '<ol class="next"><li><b>Book or email</b><span>Pick a time or send a note. No data is needed.</span></li><li><b>A short call</b><span>We agree the question, the data and what you will get.</span></li><li><b>Written scope in 2 working days</b><span>Pilots are scoped and quoted after the call.</span></li></ol>' +
+      '<ol class="next"><li><b>Book or email</b><span>Pick a time or send a note. No data is needed.</span></li><li><b>A short call</b><span>We agree the question, the data and what you will get.</span></li><li><b>A written scope</b><span>Pilots are scoped and quoted after the call.</span></li></ol>' +
       '<div class="reach"><div class="reach-label mono">Or reach us directly</div><div class="reach-list">' +
       '<a class="social" href="mailto:' + EMAIL + '">' + ICONS.mail + '<b>Email us</b></a>' +
       '<a class="social" href="' + esc(CAL) + '" target="_blank" rel="noopener">' + ICONS.cal + '<b>Book a time</b></a>' +
