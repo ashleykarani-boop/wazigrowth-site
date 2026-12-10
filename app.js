@@ -436,7 +436,7 @@
     }
   ];
 
-  var state = { saWeek: 'all', saPlat: 'all', saCamp: 'all', sa: 0, saAns: -1, saText: '', product: 'analytics', inst: 'analytics', path: 0, chat: 0, cad: 2, chan: 0, spend: 1, pct: 1, done: {} };
+  var state = { saWeek: 'all', saPlat: 'Meta', saCamp: 'all', sa: 0, saAns: -1, saText: '', product: 'analytics', inst: 'analytics', path: 0, chat: 0, cad: 2, chan: 0, spend: 1, pct: 1, done: {} };
 
   // ---------- helpers ----------
   function esc(s) {
