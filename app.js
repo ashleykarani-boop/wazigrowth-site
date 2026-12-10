@@ -54,21 +54,26 @@
       },
       sampleAudit: {
         title: 'A ranked list, with the dollars beside each item.',
-        sub: 'This is the format you receive. The brand and every number below are an illustration, not a real client.',
+        sub: 'Built on one month of sample campaign data. The brand and every number are an illustration, not a real client.',
         top: [
-          { k: 'Not paying back', v: '$1,430', d: 'a month, across three platforms' },
-          { k: 'Tracking accuracy', v: '6 of 10', d: '1 in 4 paid orders not linked to a campaign' },
-          { k: 'Biggest fix', v: '$570', d: 'a month from one budget change' }
+          { k: 'Not paying back', v: '$7,600', d: 'a month on campaigns with almost no orders' },
+          { k: 'Return overall', v: '$1.73', d: 'back for every $1 spent, across 12 campaigns' },
+          { k: 'Biggest fix', v: '$5,700', d: 'a month from two TikTok ad sets' }
         ],
-        leaks: [
-          { w: 'TikTok prospecting', d: 'Spend doubled after a budget change while orders stayed flat.', k: '$570' },
-          { w: 'Meta retargeting', d: 'The same buyers are reached by three overlapping ad sets.', k: '$470' },
-          { w: 'Google broad-match terms', d: 'Spend on search terms that brought clicks but no orders in 30 days.', k: '$390' }
-        ],
-        acts: [
-          { k: 'Cut', v: 'Two TikTok ad sets with no orders in 21 days.' },
-          { k: 'Move', v: '$310 a month from TikTok to Google brand search.' },
-          { k: 'Test', v: 'One merged retargeting audience against the current three.' }
+        camps: [{"p":"Meta","n":"Prospecting broad","s":3760,"o":77,"r":4462,"x":1.19,"v":"Move"},{"p":"Meta","n":"Retargeting 7-day","s":1500,"o":70,"r":3600,"x":2.4,"v":"Keep"},{"p":"Meta","n":"Retargeting 30-day","s":1400,"o":58,"r":2900,"x":2.07,"v":"Keep"},{"p":"Meta","n":"Lookalike buyers","s":3480,"o":76,"r":3880,"x":1.11,"v":"Move"},{"p":"TikTok","n":"Spark ads A","s":2600,"o":0,"r":0,"x":0.0,"v":"Cut"},{"p":"TikTok","n":"Spark ads B","s":3100,"o":9,"r":420,"x":0.14,"v":"Cut"},{"p":"TikTok","n":"Creator video","s":4530,"o":193,"r":7539,"x":1.66,"v":"Keep"},{"p":"Google","n":"Brand search","s":1250,"o":130,"r":7800,"x":6.24,"v":"Test"},{"p":"Google","n":"Non-brand search","s":1750,"o":112,"r":5269,"x":3.01,"v":"Keep"},{"p":"Google","n":"Broad-match terms","s":1900,"o":0,"r":0,"x":0.0,"v":"Cut"},{"p":"Google","n":"Shopping","s":2660,"o":238,"r":10224,"x":3.84,"v":"Move"},{"p":"Google","n":"Performance Max","s":2130,"o":136,"r":6000,"x":2.82,"v":"Keep"}],
+        sections: [
+          { k: 'Cut', t: 'Stop what is not working', items: [
+            { h: 'TikTok Spark ads A and B', v: 'Saves $5,700 a month', d: 'A had no orders in 30 days. B had 9 orders for $3,100.' },
+            { h: 'Google broad-match terms', v: 'Saves $1,900 a month', d: 'Clicks with no orders in 30 days. Remove the terms, keep the exact and phrase matches.' }
+          ] },
+          { k: 'Move', t: 'Put money where it pays back', items: [
+            { h: 'Meta lookalike buyers to Google Shopping', v: 'Move $1,500 a month', d: 'Lookalike returns $1.11 per $1. Shopping returns $3.84 per $1.' },
+            { h: 'Meta broad prospecting to Google non-brand search', v: 'Move $500 a month', d: 'Broad prospecting returns $1.19 per $1. Non-brand search returns $3.01 per $1.' }
+          ] },
+          { k: 'Test', t: 'Learn before you spend more', items: [
+            { h: 'Raise Google brand search by $500 a month', v: 'Run for 4 weeks', d: 'It returns $6.24 per $1 and may be capped below demand. Keep it if the return holds above $4.' },
+            { h: 'Merge the two Meta retargeting audiences', v: 'Run for 4 weeks', d: 'Both return about $2 per $1. Compare one merged audience against the two on cost per order.' }
+          ] }
         ],
         note: 'Illustration only. Your audit uses your own ad accounts, orders and leads.'
       },
@@ -526,12 +531,17 @@
   function sampleAudit(p) {
     var s = p.sampleAudit;
     if (!s) return '';
+    function usd(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
     return '<section class="wrap sa" id="sample-audit"><div class="sa-head"><div class="mono">What the audit looks like</div><h2 class="h2">' + esc(s.title) + '</h2><p class="lead">' + esc(s.sub) + '</p></div>' +
       '<div class="sa-doc"><span class="tag">Sample data</span>' +
       '<div class="sa-top">' + each(s.top, function (t) { return '<div><div class="mono">' + esc(t.k) + '</div><b>' + esc(t.v) + '</b><span>' + esc(t.d) + '</span></div>'; }) + '</div>' +
-      '<div class="sa-scroll"><table class="sa-tab"><thead><tr><th>Rank</th><th>Where</th><th>What the data shows</th><th>Per month</th></tr></thead><tbody>' +
-      each(s.leaks, function (l, i) { return '<tr><td>' + (i + 1) + '</td><td>' + esc(l.w) + '</td><td>' + esc(l.d) + '</td><td>' + esc(l.k) + '</td></tr>'; }) + '</tbody></table></div>' +
-      '<div class="sa-acts">' + each(s.acts, function (x) { return '<div><b>' + esc(x.k) + '</b><span>' + esc(x.v) + '</span></div>'; }) + '</div></div>' +
+      '<div class="mono sa-cap">One month of campaign data</div>' +
+      '<div class="sa-scroll"><table class="sa-tab"><thead><tr><th>Platform</th><th>Campaign</th><th>Spend</th><th>Orders</th><th>Revenue</th><th>Return per $1</th><th>Action</th></tr></thead><tbody>' +
+      each(s.camps, function (c) { return '<tr class="v-' + esc(c.v.toLowerCase()) + '"><td>' + esc(c.p) + '</td><td>' + esc(c.n) + '</td><td>' + usd(c.s) + '</td><td>' + c.o + '</td><td>' + usd(c.r) + '</td><td>$' + c.x.toFixed(2) + '</td><td><span class="vchip">' + esc(c.v) + '</span></td></tr>'; }) + '</tbody></table></div>' +
+      '<div class="sa-sections">' + each(s.sections, function (x) {
+        return '<div class="sa-sec sa-' + esc(x.k.toLowerCase()) + '"><div class="mono">' + esc(x.k) + '</div><h3>' + esc(x.t) + '</h3>' +
+          each(x.items, function (it) { return '<div class="sa-item"><b>' + esc(it.h) + '</b><em>' + esc(it.v) + '</em><span>' + esc(it.d) + '</span></div>'; }) + '</div>';
+      }) + '</div></div>' +
       '<div class="sa-note">' + esc(s.note) + '</div></section>';
   }
 
