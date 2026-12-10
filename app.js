@@ -37,7 +37,7 @@
       navCta: 'Book the audit',
       audience: 'For any team with data in more than one place',
       blurb: 'Connect any source, get insights and recommended actions, and chat with your data.',
-      eyebrow: 'Ads data intelligence for e-commerce and lead-gen brands in Kenya',
+      eyebrow: 'Your ads data intelligence checker',
       headline: 'Your ad data is telling you where growth is hiding.',
       sub: 'The Ads Data Intelligence Audit reads a full month of your Meta, Google and TikTok ad and creative data against your real orders and leads. You get the performance trends, audience behavior, attribution gaps and wasted spend, and the growth levers to pull next, ranked with the dollar amount beside each. $900 fixed. Read-only access.',
       offer: {
