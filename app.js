@@ -51,6 +51,26 @@
           'A 45-minute walkthrough with your team'
         ],
       },
+      sampleAudit: {
+        title: 'A ranked list, with the KES beside each item.',
+        sub: 'This is the format you receive. The brand and every number below are an illustration, not a real client.',
+        top: [
+          { k: 'Not paying back', v: 'KES 186,000', d: 'a month, across three platforms' },
+          { k: 'Tracking accuracy', v: '6 of 10', d: '1 in 4 paid orders not linked to a campaign' },
+          { k: 'Biggest fix', v: 'KES 74,000', d: 'a month from one budget change' }
+        ],
+        leaks: [
+          { w: 'TikTok prospecting', d: 'Spend doubled after a budget change while orders stayed flat.', k: 'KES 74,000' },
+          { w: 'Meta retargeting', d: 'The same buyers are reached by three overlapping ad sets.', k: 'KES 61,000' },
+          { w: 'Google broad-match terms', d: 'Spend on search terms that brought clicks but no orders in 30 days.', k: 'KES 51,000' }
+        ],
+        acts: [
+          { k: 'Cut', v: 'Two TikTok ad sets with no orders in 21 days.' },
+          { k: 'Move', v: 'KES 40,000 a month from TikTok to Google brand search.' },
+          { k: 'Test', v: 'One merged retargeting audience against the current three.' }
+        ],
+        note: 'Illustration only. Your audit uses your own ad accounts, orders and leads.'
+      },
       ladderTitle: 'Pay for the audit. Continue only if it finds money.',
       ladder: [
         { n: 'Step 1', t: 'Ad Spend Leak Audit', d: 'We find where spend is leaking and give you a ranked list of fixes with a 45-minute walkthrough.', from: 'KES 120,000 fixed', m: 'Fixed price, agreed before we start.' },
@@ -446,7 +466,7 @@
       '<h1 id="h1">' + esc(p.headline) + '</h1>' +
       '<p class="lede">' + esc(p.sub) + '</p>' +
       '<div class="promises">' + each(p.promises, function (m, i) { return '<div class="promise"><span class="pn mono">0' + (i + 1) + '</span><b>' + esc(m.t) + '</b><span class="pd">' + esc(m.d) + '</span></div>'; }) + '</div>' +
-      '<div class="cta-row">' + ext(CAL, 'btn btn-dark', p.ctaPrimary) + '<a class="btn btn-outline" href="#samples-top">See a sample audit</a>' + (VIDEO ? ext(VIDEO, 'btn btn-outline', 'Watch the 60-second walkthrough') : '') + '</div>' +
+      '<div class="cta-row">' + ext(CAL, 'btn btn-dark', p.ctaPrimary) + '<a class="btn btn-outline" href="#sample-audit">See a sample audit</a>' + (VIDEO ? ext(VIDEO, 'btn btn-outline', 'Watch the 60-second walkthrough') : '') + '</div>' +
       '</div>' +
       '<div class="brief" id="samples-top"><div class="insts" role="group" aria-label="See it on your kind of data"><span class="mono">See it on</span>' + each(PRODUCTS, function (x, i) { return chip('inst', i, x.instLabel, x.id === inst.id, 'sm'); }) + '</div><div class="brief-head"><h2>' + esc(inst.demoTitle) + '</h2><span class="badge">Sample data</span></div>' +
       '<div class="kpis">' + each(inst.kpis, function (k) {
@@ -500,6 +520,18 @@
       '<div class="ob-price"><b>' + esc(o.price) + '</b> ' + esc(o.priceNote) + '</div>' +
       '<ul class="ob-gets">' + each(o.gets, function (g) { return '<li>' + esc(g) + '</li>'; }) + '</ul>' +
       '<div class="cta-row">' + ext(CAL, 'btn btn-dark', p.ctaPrimary) + '</div></div></section>';
+  }
+
+  function sampleAudit(p) {
+    var s = p.sampleAudit;
+    if (!s) return '';
+    return '<section class="wrap sa" id="sample-audit"><div class="sa-head"><div class="mono">What the audit looks like</div><h2 class="h2">' + esc(s.title) + '</h2><p class="lead">' + esc(s.sub) + '</p></div>' +
+      '<div class="sa-doc"><span class="tag">Sample data</span>' +
+      '<div class="sa-top">' + each(s.top, function (t) { return '<div><div class="mono">' + esc(t.k) + '</div><b>' + esc(t.v) + '</b><span>' + esc(t.d) + '</span></div>'; }) + '</div>' +
+      '<div class="sa-scroll"><table class="sa-tab"><thead><tr><th>Rank</th><th>Where</th><th>What the data shows</th><th>Per month</th></tr></thead><tbody>' +
+      each(s.leaks, function (l, i) { return '<tr><td>' + (i + 1) + '</td><td>' + esc(l.w) + '</td><td>' + esc(l.d) + '</td><td>' + esc(l.k) + '</td></tr>'; }) + '</tbody></table></div>' +
+      '<div class="sa-acts">' + each(s.acts, function (x) { return '<div><b>' + esc(x.k) + '</b><span>' + esc(x.v) + '</span></div>'; }) + '</div></div>' +
+      '<div class="sa-note">' + esc(s.note) + '</div></section>';
   }
 
   function glance(p) {
@@ -665,7 +697,7 @@
     var p = active();
     var focused = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-key');
     document.getElementById('site-header').innerHTML = header(p);
-    document.getElementById('main').innerHTML = hero(p) + offer(p) + glance(p) + cases() + ask(p) + ladder(p) + how(p) + extras(p) + cadence(p) + trust(p) + fit(p) + faq(p) + founder() + contact(p) + privacy();
+    document.getElementById('main').innerHTML = hero(p) + offer(p) + sampleAudit(p) + glance(p) + cases() + ask(p) + ladder(p) + how(p) + extras(p) + cadence(p) + trust(p) + fit(p) + faq(p) + founder() + contact(p) + privacy();
     document.getElementById('site-footer').innerHTML = footer();
     document.title = 'Ad Spend Leak Audit | WaziGrowth';
     if (focused) {
