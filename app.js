@@ -60,8 +60,8 @@
           { k: 'Return overall', v: '$1.73', d: 'back for every $1 spent, across 12 campaigns' },
           { k: 'Biggest fix', v: '$5,700', d: 'a month from two TikTok ad sets' }
         ],
-        camps: [{"p":"Meta","n":"Prospecting broad","s":3760,"o":77,"r":4462,"x":1.19,"v":"Move"},{"p":"Meta","n":"Retargeting 7-day","s":1500,"o":70,"r":3600,"x":2.4,"v":"Test"},{"p":"Meta","n":"Retargeting 30-day","s":1400,"o":58,"r":2900,"x":2.07,"v":"Test"},{"p":"Meta","n":"Lookalike buyers","s":3480,"o":76,"r":3880,"x":1.11,"v":"Move"},{"p":"TikTok","n":"Spark ads A","s":2600,"o":0,"r":0,"x":0.0,"v":"Cut"},{"p":"TikTok","n":"Spark ads B","s":3100,"o":9,"r":420,"x":0.14,"v":"Cut"},{"p":"TikTok","n":"Creator video","s":4530,"o":193,"r":7539,"x":1.66,"v":"Keep"},{"p":"Google","n":"Brand search","s":1250,"o":130,"r":7800,"x":6.24,"v":"Test"},{"p":"Google","n":"Non-brand search","s":1750,"o":112,"r":5269,"x":3.01,"v":"Keep"},{"p":"Google","n":"Broad-match terms","s":1900,"o":0,"r":0,"x":0.0,"v":"Cut"},{"p":"Google","n":"Shopping","s":2660,"o":238,"r":10224,"x":3.84,"v":"Move"},{"p":"Google","n":"Performance Max","s":2130,"o":136,"r":6000,"x":2.82,"v":"Keep"}],
-        sections: [
+        camps: [{"p":"Meta","n":"Prospecting broad","s":3760,"o":77,"r":4462,"x":1.19,"v":"Move","w":[[861,18,1104],[918,20,1261],[1112,21,1088],[869,18,1009]]},{"p":"Meta","n":"Retargeting 7-day","s":1500,"o":70,"r":3600,"x":2.4,"v":"Test","w":[[299,15,742],[470,23,1106],[443,20,1128],[288,12,624]]},{"p":"Meta","n":"Retargeting 30-day","s":1400,"o":58,"r":2900,"x":2.07,"v":"Test","w":[[340,13,674],[353,16,824],[300,12,601],[407,17,801]]},{"p":"Meta","n":"Lookalike buyers","s":3480,"o":76,"r":3880,"x":1.11,"v":"Move","w":[[918,21,1100],[917,20,960],[851,19,1034],[794,16,786]]},{"p":"TikTok","n":"Spark ads A","s":2600,"o":0,"r":0,"x":0.0,"v":"Cut","w":[[827,0,0],[784,0,0],[454,0,0],[535,0,0]]},{"p":"TikTok","n":"Spark ads B","s":3100,"o":9,"r":420,"x":0.14,"v":"Cut","w":[[1378,4,199],[947,3,118],[517,1,69],[258,1,34]]},{"p":"TikTok","n":"Creator video","s":4530,"o":193,"r":7539,"x":1.66,"v":"Keep","w":[[966,39,1618],[1351,60,2386],[924,39,1317],[1289,55,2218]]},{"p":"Google","n":"Brand search","s":1250,"o":130,"r":7800,"x":6.24,"v":"Test","w":[[254,24,1648],[288,36,2134],[373,37,2180],[335,33,1838]]},{"p":"Google","n":"Non-brand search","s":1750,"o":112,"r":5269,"x":3.01,"v":"Keep","w":[[356,21,1054],[495,31,1633],[399,29,1238],[500,31,1344]]},{"p":"Google","n":"Broad-match terms","s":1900,"o":0,"r":0,"x":0.0,"v":"Cut","w":[[577,0,0],[552,0,0],[394,0,0],[377,0,0]]},{"p":"Google","n":"Shopping","s":2660,"o":238,"r":10224,"x":3.84,"v":"Move","w":[[485,40,1619],[857,84,3997],[565,52,2020],[753,62,2588]]},{"p":"Google","n":"Performance Max","s":2130,"o":136,"r":6000,"x":2.82,"v":"Keep","w":[[527,40,1856],[617,38,1552],[544,31,1336],[442,27,1256]]}],
+       sections: [
           { k: 'Cut', t: 'Stop what is not working', items: [
             { h: 'TikTok Spark ads A and B', v: 'Saves $5,700 a month', d: 'A had no orders in 30 days. B had 9 orders for $3,100.' },
             { h: 'Google broad-match terms', v: 'Saves $1,900 a month', d: 'Clicks with no orders in 30 days. Remove the terms, keep the exact and phrase matches.' }
@@ -425,7 +425,7 @@
     }
   ];
 
-  var state = { sa: 0, saAns: -1, saText: '', product: 'analytics', inst: 'analytics', path: 0, chat: 0, cad: 2, chan: 0, spend: 1, pct: 1, done: {} };
+  var state = { saWeek: 'all', saPlat: 'all', saCamp: 'all', sa: 0, saAns: -1, saText: '', product: 'analytics', inst: 'analytics', path: 0, chat: 0, cad: 2, chan: 0, spend: 1, pct: 1, done: {} };
 
   // ---------- helpers ----------
   function esc(s) {
@@ -574,9 +574,26 @@
     function usd(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
     var t = state.sa, body = '';
     if (t === 0) {
-      body = '<div class="sa-top">' + each(s.top, function (x) { return '<div><div class="mono">' + esc(x.k) + '</div><b>' + esc(x.v) + '</b><span>' + esc(x.d) + '</span></div>'; }) + '</div>' +
+      var WEEKS = ['All of November', 'Week 1 · 1–7 Nov', 'Week 2 · 8–14 Nov', 'Week 3 · 15–21 Nov', 'Week 4 · 22–30 Nov'];
+      var plats = []; s.camps.forEach(function (c) { if (plats.indexOf(c.p) < 0) plats.push(c.p); });
+      var campsFor = s.camps.filter(function (c) { return state.saPlat === 'all' || c.p === state.saPlat; });
+      var rows = campsFor.filter(function (c) { return state.saCamp === 'all' || c.n === state.saCamp; }).map(function (c) {
+        var sp = 0, od = 0, rv = 0;
+        c.w.forEach(function (x, k) { if (state.saWeek === 'all' || +state.saWeek === k) { sp += x[0]; od += x[1]; rv += x[2]; } });
+        return { p: c.p, n: c.n, s: sp, o: od, r: rv, v: c.v };
+      });
+      var T = rows.reduce(function (t2, x) { t2.s += x.s; t2.o += x.o; t2.r += x.r; return t2; }, { s: 0, o: 0, r: 0 });
+      function sel(key, label, opts, cur) {
+        return '<label class="sa-f"><span>' + label + '</span><select data-sa-filter="' + key + '" data-key="saf-' + key + '">' + each(opts, function (o) { return '<option value="' + esc(o[0]) + '"' + (String(cur) === String(o[0]) ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }) + '</select></label>';
+      }
+      var wOpts = WEEKS.map(function (w, i) { return [i === 0 ? 'all' : String(i - 1), w]; });
+      var pOpts = [['all', 'All platforms']].concat(plats.map(function (x) { return [x, x]; }));
+      var cOpts = [['all', 'All campaigns']].concat(campsFor.map(function (c) { return [c.n, c.n]; }));
+      body = '<div class="sa-brand"><span class="mark" aria-hidden="true">WG</span><div><b>WaziGrowth</b><span>Ad Spend Leak Audit · Sample report · November</span></div></div>' +
+        '<div class="sa-filters">' + sel('week', 'Date', wOpts, state.saWeek) + sel('plat', 'Platform', pOpts, state.saPlat) + sel('camp', 'Campaign', cOpts, state.saCamp) + '</div>' +
+        '<div class="sa-top sa-top4">' + [['Spend', usd(T.s)], ['Orders', String(T.o)], ['Revenue', usd(T.r)], ['Return per $1', T.s ? '$' + (T.r / T.s).toFixed(2) : '–']].map(function (x) { return '<div><div class="mono">' + x[0] + '</div><b>' + x[1] + '</b></div>'; }).join('') + '</div>' +
         '<div class="sa-scroll"><table class="sa-tab"><thead><tr><th>Platform</th><th>Campaign</th><th>Spend</th><th>Orders</th><th>Return per $1</th><th>Action</th></tr></thead><tbody>' +
-        each(s.camps, function (c) { return '<tr class="v-' + esc(c.v.toLowerCase()) + '"><td>' + esc(c.p) + '</td><td>' + esc(c.n) + '</td><td>' + usd(c.s) + '</td><td>' + c.o + '</td><td>$' + c.x.toFixed(2) + '</td><td><span class="vchip">' + esc(c.v) + '</span></td></tr>'; }) + '</tbody></table></div>';
+        (rows.length ? each(rows, function (c) { return '<tr class="v-' + esc(c.v.toLowerCase()) + '"><td>' + esc(c.p) + '</td><td>' + esc(c.n) + '</td><td>' + usd(c.s) + '</td><td>' + c.o + '</td><td>' + (c.s ? '$' + (c.r / c.s).toFixed(2) : '–') + '</td><td><span class="vchip">' + esc(c.v) + '</span></td></tr>'; }) : '<tr><td colspan="6">No campaigns match these filters.</td></tr>') + '</tbody></table></div>';
     } else if (t >= 1 && t <= 3) {
       var sec = s.sections.filter(function (x) { return x.k === SA_TABS[t]; })[0];
       body = '<h3 class="sa-h">' + esc(sec.t) + '</h3>' + each(sec.items, function (it) { return '<div class="sa-item"><b>' + esc(it.h) + '</b><em>' + esc(it.v) + '</em><span>' + esc(it.d) + '</span></div>'; });
@@ -764,6 +781,15 @@
       if (el && el.focus) { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }
     }
   }
+
+  document.addEventListener('change', function (e) {
+    var t = e.target, k = t && t.getAttribute && t.getAttribute('data-sa-filter');
+    if (!k) return;
+    if (k === 'week') state.saWeek = t.value;
+    else if (k === 'plat') { state.saPlat = t.value; state.saCamp = 'all'; }
+    else state.saCamp = t.value;
+    render();
+  });
 
   document.addEventListener('submit', function (e) {
     var f = e.target;
