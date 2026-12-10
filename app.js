@@ -39,11 +39,12 @@
       blurb: 'Connect any source, get insights and recommended actions, and chat with your data.',
       eyebrow: 'Your data intelligence agent',
       headline: 'Uncover the revenue opportunities hidden inside your ad data.',
-      sub: 'We do not just tell you where budget is wasted. We reveal the insights, attribution gaps, audience opportunities and growth levers holding your campaigns back. After the audit, your team keeps an AI chat built on your audit data, to ask questions, test ideas and find new opportunities whenever you need. Delivered in 7 days when your data is ready. $900 fixed. Read-only access.',
+      sub: 'We do not just tell you where budget is wasted. We reveal the insights, attribution gaps, audience opportunities and growth levers holding your campaigns back. After the audit, your team keeps an AI chat built on your audit data, to ask questions, test ideas and find new opportunities whenever you need. Delivered in 7 days when your data is ready. From $900. Read-only access.',
       offer: {
         name: 'Ads Data Intelligence Audit',
         price: '$900',
-        priceNote: 'fixed price, delivered in 7 days once your data is ready.',
+        priceNote: 'delivered in 7 days once your data is ready.',
+        costNote: 'Cost may vary slightly with your setup and usage. We confirm it during the audit.',
         noData: 'No data yet, or not in one place? We first consolidate it from your platforms. That work is priced separately, agreed with you based on your setup. The $900 covers the audit itself.',
         gets: [
           'Performance trends across Meta, Google and TikTok, week by week',
@@ -147,9 +148,9 @@
       },
       ladderTitle: 'Start with the insight. Continue only if it pays off.',
       ladder: [
-        { n: 'Step 1', t: 'Ads Data Intelligence Audit', d: 'In 7 days we read your ad and creative data for trends, audiences and gaps, then give you a ranked plan with a 45-minute walkthrough.', from: '$900 fixed', m: 'Delivered in 7 days once your data is ready. Consolidating data first is agreed separately, based on your setup.' },
-        { n: 'Step 2', t: '90-Day Profit Sprint', d: 'We make the fixes: repair tracking, build the dashboard and alerts, and run two controlled tests, with a monthly review.', from: 'From $3,500', m: '90 days, scoped from the audit findings.' },
-        { n: 'Step 3', t: 'Monthly Profit Partner', d: 'Ongoing monitoring, a weekly briefing, chat for your team, experiments and a quarterly business review.', from: 'From $700 a month', m: 'No long lock-in. Your warehouse and models stay yours.' }
+        { n: 'Step 1', t: 'Ads Data Intelligence Audit', d: 'In 7 days we read your ad and creative data for trends, audiences and gaps, then give you a ranked plan with a 45-minute walkthrough.', from: '$900', m: 'Delivered in 7 days once your data is ready. Consolidating data first is agreed separately, based on your setup. Cost may vary slightly with your setup and usage. We confirm it during the audit.' },
+        { n: 'Step 2', t: '90-Day Profit Sprint', d: 'We make the fixes: repair tracking, build the dashboard and alerts, and run two controlled tests, with a monthly review.', from: 'From $3,500', m: '90 days, scoped from the audit findings. Cost may vary slightly with your setup and usage. We confirm it during the audit.' },
+        { n: 'Step 3', t: 'Monthly Profit Partner', d: 'Ongoing monitoring, a weekly briefing, chat for your team, experiments and a quarterly business review.', from: 'From $700 a month', m: 'No long lock-in. Your warehouse and models stay yours. Cost may vary slightly with your setup and usage. We confirm it during the audit.' }
       ],
       contrast: [
         { before: 'Numbers in five tools that do not agree', after: 'One set of metrics every team shares' },
@@ -175,7 +176,7 @@
         { q: 'How soon do we see a first result?', a: 'If your data is in good shape, the audit is delivered in 7 days from the day we have access, with a walkthrough of the findings. If it is not ready, we first consolidate it from your platforms, agreed and priced separately based on your setup, then run the audit.' },
         { q: 'What if our data is not in one place, or we are missing some?', a: 'That is the usual starting point. We get the data from your platforms with read-only access or simple exports, set up recording for what is missing, and gather enough data. That work is agreed and priced with you based on your infrastructure. The 7-day, $900 audit runs once the data is in.' },
         { q: 'How is this different from a spend report?', a: 'A spend report says what was spent. The audit reads your ad and creative performance against your real orders and leads, and tells you what is driving results, what is not, where the platforms and your sales disagree, and what to do next.' },
-        { q: 'What does it cost?', a: 'The Ads Data Intelligence Audit is $900 fixed when your data is ready. Consolidating data first, if needed, is agreed separately based on your setup. The 90-Day Profit Sprint starts at $3,500 and the Monthly Profit Partner from $700 a month, both scoped from the audit.' },
+        { q: 'What does it cost?', a: 'The Ads Data Intelligence Audit is $900 when your data is ready. Consolidating data first, if needed, is agreed separately based on your setup. The 90-Day Profit Sprint starts at $3,500 and the Monthly Profit Partner from $700 a month, both scoped from the audit. Each cost may vary slightly with your setup and usage, and we confirm it during the audit.' },
         { q: 'Can we trust the answers?', a: 'Every chat answer shows the metric definition and the query behind it, so your team can check it.' }
       ],
       promises: [
@@ -278,7 +279,7 @@
       ],
       ctaTitle: 'Find out what your ad data is telling you.',
       offers: [
-        { t: 'Book the Ads Data Intelligence Audit', d: 'A 20-minute call to confirm the audit fits your business. $900 fixed.', cta: 'Book a time', kind: 'cal', more: ['20 minutes, no access needed', 'You get: a written scope and a timeline'] },
+        { t: 'Book the Ads Data Intelligence Audit', d: 'A 20-minute call to confirm the audit fits your business. $900. Cost may vary slightly with your setup and usage. We confirm it during the audit.', cta: 'Book a time', kind: 'cal', more: ['20 minutes, no access needed', 'You get: a written scope and a timeline'] },
         { t: 'Not sure yet?', d: 'Email your monthly ad spend and the platforms you use. We reply with where we would look first, at no charge.', cta: 'Email your numbers', kind: 'mail', subject: 'Ad spend question', msg: 'Hello WaziGrowth, we spend about $[amount] a month on [Meta / Google / TikTok]. Our main concern is [concern]. Where would you look first?', more: ['No obligation', 'You get: our first view of where to look'] }
       ]
     },
@@ -608,7 +609,7 @@
     var o = p.offer;
     if (!o) return '';
     return '<section class="wrap offerbox" id="offer"><div class="ob-main"><div class="mono">The offer</div><h2 class="h2">' + esc(o.name) + '</h2>' +
-      '<div class="ob-price"><b>' + esc(o.price) + '</b> ' + esc(o.priceNote) + '</div>' +
+      '<div class="ob-price"><b>' + esc(o.price) + '</b> ' + esc(o.priceNote) + '</div>' + (o.costNote ? '<p class="ob-cost">' + esc(o.costNote) + '</p>' : '') +
       (o.noData ? '<p class="ob-nodata">' + esc(o.noData) + '</p>' : '') + '<ul class="ob-gets">' + each(o.gets, function (g) { return '<li>' + esc(g) + '</li>'; }) + '</ul>' +
       '<div class="cta-row">' + ext(CAL, 'btn btn-dark', p.ctaPrimary) + '</div></div></section>';
   }
