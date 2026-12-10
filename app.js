@@ -33,18 +33,32 @@
       id: 'analytics',
       name: 'Wazi Analytics',
       instLabel: 'All your data',
-      instCta: { t: 'Get this on your data: fixed-price audit', kind: 'cal' },
-      navCta: 'Get a fixed-price audit',
+      instCta: { t: 'Get this on your data: book the audit', kind: 'cal' },
+      navCta: 'Book the audit',
       audience: 'For any team with data in more than one place',
       blurb: 'Connect any source, get insights and recommended actions, and chat with your data.',
-      eyebrow: 'For goal-driven teams',
-      headline: 'You got the data. We help you see the opportunities.',
-      sub: 'Turn disconnected data into a clearer picture of performance, smarter decisions and actionable growth opportunities.',
-      ladderTitle: 'Start small. Grow when it pays.',
+      eyebrow: 'Ad spend audit for e-commerce and lead-gen brands in Kenya',
+      headline: 'Find the ad spend that is not making you money. In 10 working days.',
+      sub: 'We check your Meta, Google and TikTok spend against your real orders and leads, then give you a ranked list of what to cut, move and test, with the KES amount beside each. KES 120,000, fixed.',
+      offer: {
+        name: 'Ad Spend Leak Audit',
+        price: 'KES 120,000',
+        priceNote: 'fixed. Founding clients: KES 80,000 for the first three.',
+        time: 'First findings in 10 working days after access',
+        gets: [
+          'A ranked list of where your ad spend is not paying back, with the KES amount beside each item',
+          'What to cut, what to move and what to test, with the reason for each',
+          'Your tracking checked, so the numbers can be trusted',
+          'A 45-minute walkthrough with your team'
+        ],
+        guarantee: 'If we do not find at least KES 120,000 a year in recoverable spend or tracking errors, we refund the fee.',
+        terms: 'For brands spending KES 300,000 or more a month on ads, with read-only access granted within 5 working days. Founding clients agree to a short case study with measured results, named or anonymous as they prefer.'
+      },
+      ladderTitle: 'Pay for the audit. Continue only if it finds money.',
       ladder: [
-        { n: 'Step 1', t: 'Audit', d: 'We connect read-only, find where spend or revenue is leaking, and give you a ranked list of fixes with a 45-minute walkthrough.', m: 'Fixed price, quoted in writing. First findings in 10 working days after access.' },
-        { n: 'Step 2', t: 'Growth sprint', d: 'We act on the audit: fix tracking, build the dashboard and alerts, and run two controlled tests, with a monthly review.', m: '90 days. Scoped from the audit findings.' },
-        { n: 'Step 3', t: 'Monthly partner', d: 'Ongoing monitoring, a weekly briefing, chat for your team, experiments and a quarterly business review.', m: 'Monthly, with no long lock-in. Your warehouse and models stay yours.' }
+        { n: 'Step 1', t: 'Ad Spend Leak Audit', d: 'We find where spend is leaking and give you a ranked list of fixes with a 45-minute walkthrough.', from: 'KES 120,000 fixed', m: 'First findings in 10 working days after access.' },
+        { n: 'Step 2', t: '90-Day Profit Sprint', d: 'We make the fixes: repair tracking, build the dashboard and alerts, and run two controlled tests, with a monthly review.', from: 'From KES 450,000', m: '90 days, scoped from the audit findings.' },
+        { n: 'Step 3', t: 'Monthly Profit Partner', d: 'Ongoing monitoring, a weekly briefing, chat for your team, experiments and a quarterly business review.', from: 'From KES 90,000 a month', m: 'No long lock-in. Your warehouse and models stay yours.' }
       ],
       contrast: [
         { before: 'Numbers in five tools that do not agree', after: 'One set of metrics every team shares' },
@@ -64,20 +78,21 @@
         'You have no data yet. Start by tracking it, then come back.'
       ],
       faq: [
-        { q: 'What do you need from us to start?', a: 'A 15-minute call and one question that matters. No access is needed to book. For a pilot we ask for read-only access to just the data that question needs.' },
+        { q: 'What do you need from us to start?', a: 'A 20-minute call and read-only access to your ad accounts, your shop or CRM, and your analytics. No access is needed to book.' },
         { q: 'Do you change anything in our accounts?', a: 'No. Wazi Analytics recommends an action with the reason and the expected result. Your team approves it and carries it out.' },
         { q: 'Where does our data live?', a: 'In a warehouse in your name, or where it already is. You choose what we can see and can remove access at any time.' },
-        { q: 'How soon do we see a first result?', a: 'The one-question pilot takes about 2 weeks. The data map call gives you a written list of sources, questions and update frequency the same week.' },
-        { q: 'What does it cost?', a: 'Work is scoped and quoted after the first call, so you pay for what you need.' },
+        { q: 'How soon do we see a first result?', a: 'First findings arrive 10 working days after you grant read-only access.' },
+        { q: 'What does it cost?', a: 'The Ad Spend Leak Audit is KES 120,000, fixed. The first three clients pay KES 80,000. The 90-Day Profit Sprint starts at KES 450,000 and the Monthly Profit Partner from KES 90,000 a month, both scoped from the audit.' },
+        { q: 'What if you find nothing worth acting on?', a: 'If we do not find at least KES 120,000 a year in recoverable spend or tracking errors, we refund the fee. This applies to brands spending KES 300,000 or more a month on ads, with access granted within 5 working days.' },
         { q: 'Can we trust the answers?', a: 'Every chat answer shows the metric definition and the query behind it, so your team can check it.' }
       ],
       promises: [
-        { t: 'Insights', d: 'Spoken up, not buried in a report' },
-        { t: 'Actions', d: 'Recommended, with the reason' },
-        { t: 'Chat', d: 'At any frequency you choose' }
+        { t: 'Find the leak', d: 'Ranked by the KES it costs you' },
+        { t: 'Fix it', d: 'You approve every move' },
+        { t: 'Ask why', d: 'Plain answers, working shown' }
       ],
       sources: ['Warehouses', 'Databases', 'Ad platforms', 'CRMs', 'Spreadsheets', 'Any API'],
-      ctaPrimary: 'Get a fixed-price audit',
+      ctaPrimary: 'Book the Ad Spend Leak Audit',
       demoTitle: 'Your briefing, Wednesday morning',
       kpis: [
         { label: 'Sources', value: '6 connected', note: 'ads, shop, CRM, database, sheets' },
@@ -169,10 +184,10 @@
         { t: 'Who sees what is agreed', d: 'Access for each person and team is agreed in writing before we start, and data checks run before a number reaches a decision.' },
         { t: 'You can leave cleanly', d: 'If we stop working together, you keep the warehouse, the models and the documentation.' }
       ],
-      ctaTitle: 'Tell us where your data lives.',
+      ctaTitle: 'Find out where your ad budget is leaking.',
       offers: [
-        { t: 'Audit scoping call', d: 'A 20-minute call. We agree the question, the data and a fixed price for your audit, in writing within 2 working days. No access is needed to book.', cta: 'Book a time', kind: 'cal', more: ['20 minutes, no access needed','You get: a written scope and fixed price within 2 working days'] },
-        { t: 'Fixed-price audit', d: 'We connect read-only to the data that matters, find where money is leaking, and recommend what to change. Your team can chat with the results.', cta: 'Ask about an audit by email', kind: 'mail', subject: 'Fixed-price audit enquiry', msg: 'Hello WaziGrowth, I would like a fixed-price audit. My team spends about KES [amount] a month on [channels], and our main question is [question].', more: ['First findings in 10 working days after access','You provide: read-only access to the data the audit needs','You get: a ranked list of fixes, recommended actions and a 45-minute walkthrough'] }
+        { t: 'Book the Ad Spend Leak Audit', d: 'A 20-minute call to confirm the audit fits your business. KES 120,000 fixed, or KES 80,000 for the first three founding clients.', cta: 'Book a time', kind: 'cal', more: ['20 minutes, no access needed', 'You get: a written scope within 2 working days', 'Refunded if we find under KES 120,000 a year to recover'] },
+        { t: 'Not sure yet?', d: 'Email your monthly ad spend and the platforms you use. We reply within 2 working days with where we would look first, at no charge.', cta: 'Email your numbers', kind: 'mail', subject: 'Ad spend question', msg: 'Hello WaziGrowth, we spend about KES [amount] a month on [Meta / Google / TikTok]. Our main concern is [concern]. Where would you look first?', more: ['No obligation', 'You get: our first view of where to look'] }
       ]
     },
     {
@@ -435,8 +450,7 @@
       '<h1 id="h1">' + esc(p.headline) + '</h1>' +
       '<p class="lede">' + esc(p.sub) + '</p>' +
       '<div class="promises">' + each(p.promises, function (m, i) { return '<div class="promise"><span class="pn mono">0' + (i + 1) + '</span><b>' + esc(m.t) + '</b><span class="pd">' + esc(m.d) + '</span></div>'; }) + '</div>' +
-      '<div class="works"><div class="works-label mono">Works with</div><div class="works-list">' + each(p.sources, function (s) { return '<span class="s"><i aria-hidden="true"></i>' + esc(s) + '</span>'; }) + '</div></div>' +
-      '<div class="cta-row">' + ext(CAL, 'btn btn-dark', p.ctaPrimary) + '<a class="btn btn-outline" href="#how">See how it works</a>' + (VIDEO ? ext(VIDEO, 'btn btn-outline', 'Watch the 60-second walkthrough') : '') + '</div>' +
+      '<div class="cta-row">' + ext(CAL, 'btn btn-dark', p.ctaPrimary) + '<a class="btn btn-outline" href="#samples-top">See a sample audit</a>' + (VIDEO ? ext(VIDEO, 'btn btn-outline', 'Watch the 60-second walkthrough') : '') + '</div>' +
       '</div>' +
       '<div class="brief" id="samples-top"><div class="insts" role="group" aria-label="See it on your kind of data"><span class="mono">See it on</span>' + each(PRODUCTS, function (x, i) { return chip('inst', i, x.instLabel, x.id === inst.id, 'sm'); }) + '</div><div class="brief-head"><h2>' + esc(inst.demoTitle) + '</h2><span class="badge">Sample data</span></div>' +
       '<div class="kpis">' + each(inst.kpis, function (k) {
@@ -481,6 +495,16 @@
       '<div class="roi-label mono">Share that may be recoverable</div><div class="chips">' + each(PCT, function (v, i) { return chip('pct', i, v + '%', i === state.pct); }) + '</div></div>' +
       '<div class="roi-out"><div class="mono">Illustration only</div><div class="big">' + money(yr) + ' a year</div>' +
       '<p>' + pc + '% of ' + money(s) + ' a month, over 12 months. This is an arithmetic example, not a forecast or a promise. Your audit measures the real figure from your own data.</p></div></div></section>';
+  }
+
+  function offer(p) {
+    var o = p.offer;
+    if (!o) return '';
+    return '<section class="wrap offerbox" id="offer"><div class="ob-main"><div class="mono">The offer</div><h2 class="h2">' + esc(o.name) + '</h2>' +
+      '<div class="ob-price"><b>' + esc(o.price) + '</b> ' + esc(o.priceNote) + '</div><div class="ob-time">' + esc(o.time) + '</div>' +
+      '<ul class="ob-gets">' + each(o.gets, function (g) { return '<li>' + esc(g) + '</li>'; }) + '</ul>' +
+      '<div class="cta-row">' + ext(CAL, 'btn btn-dark', p.ctaPrimary) + '</div></div>' +
+      '<aside class="ob-guar"><div class="mono">Our guarantee</div><p class="g">' + esc(o.guarantee) + '</p><p class="t">' + esc(o.terms) + '</p></aside></section>';
   }
 
   function glance(p) {
@@ -646,9 +670,9 @@
     var p = active();
     var focused = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-key');
     document.getElementById('site-header').innerHTML = header(p);
-    document.getElementById('main').innerHTML = hero(p) + glance(p) + cases() + ask(p) + ladder(p) + how(p) + extras(p) + cadence(p) + trust(p) + fit(p) + faq(p) + founder() + contact(p) + privacy();
+    document.getElementById('main').innerHTML = hero(p) + offer(p) + glance(p) + cases() + ask(p) + ladder(p) + how(p) + extras(p) + cadence(p) + trust(p) + fit(p) + faq(p) + founder() + contact(p) + privacy();
     document.getElementById('site-footer').innerHTML = footer();
-    document.title = 'WaziGrowth | Find where your business is losing money';
+    document.title = 'Ad Spend Leak Audit | WaziGrowth';
     if (focused) {
       var el = document.querySelector('[data-key="' + focused + '"]');
       if (el && el.focus) { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }
