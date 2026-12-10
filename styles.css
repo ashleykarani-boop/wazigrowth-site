@@ -451,3 +451,5 @@ noscript .wrap{padding-block:48px}
 .sc-item p{margin:4px 0 0;font-size:14px;line-height:1.45}
 .sc-note{font-size:12px;color:var(--muted,#6b5444);margin-top:10px}
 @media (max-width:860px){.in-grid,.sc-card{grid-template-columns:1fr}.sc-right{grid-template-columns:1fr;padding-top:0}}
+
+.ob-nodata{margin:0;font-size:14px;line-height:1.5;background:var(--bg);border-left:3px solid var(--accent);padding:10px 12px;border-radius:6px}
