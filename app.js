@@ -37,9 +37,9 @@
       navCta: 'Book the audit',
       audience: 'For any team with data in more than one place',
       blurb: 'Connect any source, get insights and recommended actions, and chat with your data.',
-      eyebrow: 'Your data intelligence agent',
-      headline: 'Uncover the revenue opportunities hidden in your ad and business data.',
-      sub: 'Business performance intelligence: we turn disconnected ad, sales and payment data into financial clarity, prioritised actions and measurable growth. Delivered in 7 days when your data is ready. From $900. Read-only access.',
+      eyebrow: 'Your business intelligence partner',
+      headline: 'Uncover the revenue opportunities hidden in your business data.',
+      sub: 'We turn your disconnected data, such as your ads, sales and payments, into financial clarity, prioritised actions and measurable growth. The audit is delivered in 7 days when your data is ready, from $900, with read-only access.',
       pillars: [
         { t: 'Wazi Insights', d: 'See how the business is performing, catch anomalies early and find revenue opportunities.' },
         { t: 'Wazi Actions', d: 'Prioritised recommendations, each with its financial impact, the evidence and the next step.' },
