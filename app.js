@@ -571,7 +571,7 @@
   }
 
   function briefing(p) {
-    return '<section class="wrap briefing" id="briefing"><div class="brief-intro"><div class="mono">After the audit</div><h2 class="h2">If you want the answers every week, this is the briefing.</h2><p class="lead">Optional. You approve every action, and nothing changes in your accounts until your team applies it.</p></div>' + briefCard(p) + '</section>';
+    return '<section class="wrap briefing" id="briefing"><div class="brief-intro"><div class="mono">After the audit</div><h2 class="h2">If you want the answers every week, this is the briefing.</h2><p class="gd-callout">Sooner or later, you will want every answer about your business from one place. This is that place.</p><p class="lead">Optional. You approve every action, and nothing changes in your accounts until your team applies it.</p></div>' + briefCard(p) + '</section>';
   }
 
   function founder() {
