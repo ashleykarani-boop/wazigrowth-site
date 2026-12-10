@@ -52,6 +52,16 @@
           'A 45-minute walkthrough with your team'
         ],
       },
+      getData: {
+        title: 'No data in one place yet? We get it from your platforms.',
+        sub: 'Most brands start with numbers scattered across ad accounts, a shop and a few spreadsheets. You do not need to clean anything up first.',
+        steps: [
+          { t: 'You give read-only access', d: 'An invitation to each ad account, shop or CRM, or a simple export where that is easier. We cannot change anything in your accounts.' },
+          { t: 'We pull it together', d: 'We collect your Meta, Google and TikTok spend, and your orders or leads, into one view, and match them up.' },
+          { t: 'We fix what is missing', d: 'If tracking is broken or a source is not recorded, we find it and tell you how to repair it, or repair it with you.' }
+        ],
+        chips: ['Meta Ads', 'Google Ads', 'TikTok Ads', 'Shopify and WooCommerce', 'M-Pesa and card exports', 'GA4', 'HubSpot and other CRMs', 'Spreadsheets']
+      },
       sampleAudit: {
         title: 'A ranked list, with the dollars beside each item.',
         sub: 'Built on one month of sample campaign data. The brand and every number are an illustration, not a real client.',
@@ -105,6 +115,7 @@
         { q: 'Do you change anything in our accounts?', a: 'No. Wazi Analytics recommends an action with the reason and the expected result. Your team approves it and carries it out.' },
         { q: 'Where does our data live?', a: 'In a warehouse in your name, or where it already is. You choose what we can see and can remove access at any time.' },
         { q: 'How soon do we see a first result?', a: 'The audit runs for one month from the day we have access, and ends with a walkthrough of the findings.' },
+        { q: 'What if our data is not in one place, or we are missing some?', a: 'That is the usual starting point. We help you get it from your platforms with read-only access or simple exports, and we tell you what is not being recorded and how to start recording it.' },
         { q: 'What does it cost?', a: 'The Ad Spend Leak Audit is $900 fixed. The 90-Day Profit Sprint starts at $3,500 and the Monthly Profit Partner from $700 a month, both scoped from the audit.' },
         { q: 'Can we trust the answers?', a: 'Every chat answer shows the metric definition and the query behind it, so your team can check it.' }
       ],
@@ -610,6 +621,14 @@
       '<div class="sa-note">' + esc(s.note) + '</div></section>';
   }
 
+  function getData(p) {
+    var g = p.getData;
+    if (!g) return '';
+    return '<section class="band soft getdata" id="get-data"><div class="wrap"><div class="mono">Where the data comes from</div><h2 class="h2">' + esc(g.title) + '</h2><p class="lead">' + esc(g.sub) + '</p>' +
+      '<ol class="gd-steps">' + each(g.steps, function (x, i) { return '<li><span class="gd-n mono">0' + (i + 1) + '</span><b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span></li>'; }) + '</ol>' +
+      '<div class="gd-chips" aria-label="Sources we can pull from">' + each(g.chips, function (x) { return '<span class="gd-chip">' + esc(x) + '</span>'; }) + '</div></div></section>';
+  }
+
   function glance(p) {
     if (!p.contrast) return '';
     return '<section class="band soft glance" aria-label="At a glance"><div class="wrap"><div class="mono">At a glance</div>' +
@@ -773,7 +792,7 @@
     var p = active();
     var focused = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-key');
     document.getElementById('site-header').innerHTML = header(p);
-    document.getElementById('main').innerHTML = hero(p) + offer(p) + sampleAudit(p) + glance(p) + cases() + ask(p) + ladder(p) + how(p) + extras(p) + cadence(p) + trust(p) + fit(p) + faq(p) + founder() + contact(p) + privacy();
+    document.getElementById('main').innerHTML = hero(p) + offer(p) + sampleAudit(p) + getData(p) + glance(p) + cases() + ask(p) + ladder(p) + how(p) + extras(p) + cadence(p) + trust(p) + fit(p) + faq(p) + founder() + contact(p) + privacy();
     document.getElementById('site-footer').innerHTML = footer();
     document.title = 'Ad Spend Leak Audit | WaziGrowth';
     if (focused) {
