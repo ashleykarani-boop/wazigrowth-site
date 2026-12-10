@@ -38,8 +38,8 @@
       audience: 'For any team with data in more than one place',
       blurb: 'Connect any source, get insights and recommended actions, and chat with your data.',
       eyebrow: 'Ad spend audit for e-commerce and lead-gen brands in Kenya',
-      headline: 'Find the ad spend that is not making you money.',
-      sub: 'We check your Meta, Google and TikTok spend against your real orders and leads, then give you a ranked list of what to cut, move and test, with the dollar amount beside each. $900 fixed.',
+      headline: 'Ads Manager says you are profitable. Your bank account may disagree.',
+      sub: 'We match a full month of your Meta, Google and TikTok spend against your real paid orders and leads, then give you a ranked list of what to cut, move and test, with the dollar amount beside each. $900 fixed. Read-only access.',
       offer: {
         name: 'Ad Spend Leak Audit',
         price: '$900',
@@ -51,6 +51,13 @@
           'Your tracking checked, so the numbers can be trusted',
           'A 45-minute walkthrough with your team'
         ],
+      },
+      truth: {
+        title: 'What the platform says, and what was paid',
+        a: { k: 'Meta Ads Manager says', v: '$14,842', d: '281 purchases \u00b7 $1.46 back per $1' },
+        b: { k: 'Paid orders show', v: '$9,120', d: '174 paid orders \u00b7 $0.90 back per $1' },
+        gap: { v: '$5,722 gap', d: 'Unattributed or cancelled on delivery' },
+        note: 'Illustration with sample data. The audit finds your real gap.'
       },
       getData: {
         title: 'No data in one place yet? We get it from your platforms.',
@@ -100,10 +107,10 @@
         { before: 'Changes made on a hunch', after: 'Tests with lift and confidence before you roll out' }
       ],
       fit: [
+        'You spend about $2,500 or more a month on paid ads.',
         'You have data in two or more places, such as ad platforms, a shop, a CRM or spreadsheets.',
         'Someone on your team makes decisions from those numbers every week.',
-        'You want recommendations your team approves, not changes made behind your back.',
-        'You can name one question that would be worth answering first.'
+        'You want recommendations your team approves, not changes made behind your back.'
       ],
       notFit: [
         'You want a one-off dashboard with no questions or follow-up.',
@@ -136,7 +143,7 @@
       actionLabel: 'Do this',
       approveLabel: 'Approve',
       doneLabel: 'Approved. Undo',
-      pendingText: 'Waiting for your approval. Nothing changes in your accounts until your team acts on it.',
+      pendingText: 'Waiting for your approval.',
       doneText: 'Approved and marked for your team to carry out.',
       feed: [
         { tone: 'crit', tag: 'Act now', impact: 'Saves about $140 a week', insight: 'CPA rose 38% on Tuesday. TikTok spend doubled after a budget change while conversions stayed flat.', action: 'Cut the TikTok daily budget back to $92 and pause two ad sets.' },
@@ -251,7 +258,7 @@
       actionLabel: 'Do this',
       approveLabel: 'Approve',
       doneLabel: 'Approved. Undo',
-      pendingText: 'Waiting for your approval. We never change your ad accounts. Your team applies each approved action.',
+      pendingText: 'Waiting for your approval.',
       doneText: 'Approved and marked for your team to carry out.',
       feed: [
         { tone: 'crit', tag: 'Act now', impact: 'Restores Bing reporting', insight: 'Bing conversions have read zero since Monday. The conversion tag stopped firing.', action: 'Re-add the Bing conversion tag. We provide the exact snippet.' },
@@ -334,7 +341,7 @@
       actionLabel: 'Do this',
       approveLabel: 'Approve',
       doneLabel: 'Approved. Undo',
-      pendingText: 'Waiting for your approval. Nothing changes in your CRM until your team acts on it.',
+      pendingText: 'Waiting for your approval.',
       doneText: 'Approved and marked for your team to carry out.',
       feed: [
         { tone: 'crit', tag: 'Act now', impact: 'Recovers about 6 sales a month', insight: 'Nineteen leads have had no reply in 10 days, and fourteen came from the same campaign.', action: 'Send the follow-up sequence today and review that landing page form.' },
@@ -461,11 +468,11 @@
   // ---------- sections ----------
   function header(p) {
     return '<div class="wrap nav"><a class="logo" href="./" aria-label="WaziGrowth home"><span class="mark" aria-hidden="true">WG</span>Wazi<span>Growth</span></a>' +
-      '<nav class="tabs" aria-label="Page sections"><a class="navlink" href="#samples-top">Sample reports</a><a class="navlink" href="#how">How it works</a><a class="navlink" href="#faq">FAQ</a></nav>' +
+      '<nav class="tabs" aria-label="Page sections"><a class="navlink" href="#sample-audit">Sample audit</a><a class="navlink" href="#how">How it works</a><a class="navlink" href="#faq">FAQ</a></nav>' +
       ext(CAL, 'btn btn-dark', p.navCta) + '</div>';
   }
 
-  function hero(p) {
+  function briefCard(p) {
     var inst = instance();
     var feed = each(inst.feed, function (f, i) {
       var done = !!state.done[inst.id + '-' + i];
@@ -477,20 +484,36 @@
         '" data-key="approve-' + i + '" aria-pressed="' + done + '">' + esc(done ? inst.doneLabel : inst.approveLabel) + '</button></div>' +
         '<p class="status">' + esc(done ? inst.doneText : inst.pendingText) + '</p></article>';
     });
+    return '<div class="brief" id="samples-top"><div class="insts" role="group" aria-label="See it on your kind of data"><span class="mono">See it on</span>' + each(PRODUCTS, function (x, i) { return chip('inst', i, x.instLabel, x.id === inst.id, 'sm'); }) + '</div><div class="brief-head"><h2>' + esc(inst.demoTitle) + '</h2><span class="badge">Sample data</span></div>' +
+      '<div class="kpis">' + each(inst.kpis, function (k) {
+        return '<div class="kpi"><div class="l">' + esc(k.label) + '</div><div class="v">' + esc(k.value) + '</div><div class="n">' + esc(k.note) + '</div></div>';
+      }) + '</div>' +
+      '<div class="feed"><div class="feed-label">' + esc(inst.feedLabel) + '</div>' + feed + '</div>' + instCta(inst) + '</div>';
+  }
+
+  function hero(p) {
     return '<section class="wrap hero" aria-labelledby="h1">' +
       '<div class="hero-copy">' +
       '<div class="eyebrow mono"><span class="dot"></span><span>' + esc(p.eyebrow) + '</span></div>' +
       '<h1 id="h1">' + esc(p.headline) + '</h1>' +
       '<p class="lede">' + esc(p.sub) + '</p>' +
-      '<div class="promises">' + each(p.promises, function (m, i) { return '<div class="promise"><span class="pn mono">0' + (i + 1) + '</span><b>' + esc(m.t) + '</b><span class="pd">' + esc(m.d) + '</span></div>'; }) + '</div>' +
       '<div class="cta-row">' + ext(CAL, 'btn btn-dark', p.ctaPrimary) + '<a class="btn btn-outline" href="#sample-audit">See a sample audit</a>' + (VIDEO ? ext(VIDEO, 'btn btn-outline', 'Watch the 60-second walkthrough') : '') + '</div>' +
       '</div>' +
-      '<div class="brief" id="samples-top"><div class="insts" role="group" aria-label="See it on your kind of data"><span class="mono">See it on</span>' + each(PRODUCTS, function (x, i) { return chip('inst', i, x.instLabel, x.id === inst.id, 'sm'); }) + '</div><div class="brief-head"><h2>' + esc(inst.demoTitle) + '</h2><span class="badge">Sample data</span></div>' +
-      '<div class="kpis">' + each(inst.kpis, function (k) {
-        return '<div class="kpi"><div class="l">' + esc(k.label) + '</div><div class="v">' + esc(k.value) + '</div><div class="n">' + esc(k.note) + '</div></div>';
-      }) + '</div>' +
-      '<div class="feed"><div class="feed-label">' + esc(inst.feedLabel) + '</div>' + feed + '</div>' + instCta(inst) + '</div>' +
-      '</section>';
+      truthCard(p) + '</section>';
+  }
+
+  function truthCard(p) {
+    var t = p.truth;
+    if (!t) return '';
+    return '<div class="truth"><div class="truth-head"><h2>' + esc(t.title) + '</h2><span class="badge">Sample data</span></div>' +
+      '<div class="truth-cols"><div class="tc claim"><div class="mono">' + esc(t.a.k) + '</div><b>' + esc(t.a.v) + '</b><span>' + esc(t.a.d) + '</span></div>' +
+      '<div class="tc real"><div class="mono">' + esc(t.b.k) + '</div><b>' + esc(t.b.v) + '</b><span>' + esc(t.b.d) + '</span></div></div>' +
+      '<div class="truth-gap"><b>' + esc(t.gap.v) + '</b><span>' + esc(t.gap.d) + '</span></div>' +
+      '<p class="truth-note">' + esc(t.note) + '</p></div>';
+  }
+
+  function briefing(p) {
+    return '<section class="wrap briefing" id="briefing"><div class="brief-intro"><div class="mono">After the audit</div><h2 class="h2">If you want the answers every week, this is the briefing.</h2><p class="lead">Optional. You approve every action, and nothing changes in your accounts until your team applies it.</p></div>' + briefCard(p) + '</section>';
   }
 
   function founder() {
@@ -624,7 +647,7 @@
   function getData(p) {
     var g = p.getData;
     if (!g) return '';
-    return '<section class="band soft getdata" id="get-data"><div class="wrap"><div class="mono">Where the data comes from</div><h2 class="h2">' + esc(g.title) + '</h2><p class="lead">' + esc(g.sub) + '</p>' +
+    return '<section class="band soft getdata" id="how"><div class="wrap"><div class="mono">Where the data comes from</div><h2 class="h2">' + esc(g.title) + '</h2><p class="lead">' + esc(g.sub) + '</p>' +
       '<ol class="gd-steps">' + each(g.steps, function (x, i) { return '<li><span class="gd-n mono">0' + (i + 1) + '</span><b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span></li>'; }) + '</ol>' +
       '<div class="gd-chips" aria-label="Sources we can pull from">' + each(g.chips, function (x) { return '<span class="gd-chip">' + esc(x) + '</span>'; }) + '</div></div></section>';
   }
@@ -639,9 +662,8 @@
 
   function fit(p) {
     if (!p.fit) return '';
-    return '<section class="wrap fit" id="fit"><div class="lead"><div class="mono">Is this for you?</div><h2 class="h2">Best for teams who want answers they can act on.</h2></div>' +
-      '<div class="fitcols"><div class="fitcol yes"><h3>A good fit if</h3><ul>' + each(p.fit, function (t) { return '<li>' + esc(t) + '</li>'; }) + '</ul></div>' +
-      '<div class="fitcol no"><h3>Probably not yet if</h3><ul>' + each(p.notFit, function (t) { return '<li>' + esc(t) + '</li>'; }) + '</ul></div></div></section>';
+    return '<section class="wrap fit" id="fit"><div class="lead"><div class="mono">Is this for you?</div><h2 class="h2">A good fit if</h2></div>' +
+      '<div class="fitcols one"><div class="fitcol yes"><ul>' + each(p.fit, function (t) { return '<li>' + esc(t) + '</li>'; }) + '</ul></div></div></section>';
   }
 
   function faq(p) {
@@ -792,7 +814,7 @@
     var p = active();
     var focused = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-key');
     document.getElementById('site-header').innerHTML = header(p);
-    document.getElementById('main').innerHTML = hero(p) + offer(p) + sampleAudit(p) + getData(p) + glance(p) + cases() + ask(p) + ladder(p) + how(p) + extras(p) + cadence(p) + trust(p) + fit(p) + faq(p) + founder() + contact(p) + privacy();
+    document.getElementById('main').innerHTML = hero(p) + glance(p) + sampleAudit(p) + getData(p) + offer(p) + ladder(p) + briefing(p) + trust(p) + fit(p) + faq(p) + founder() + contact(p) + privacy();
     document.getElementById('site-footer').innerHTML = footer();
     document.title = 'Ad Spend Leak Audit | WaziGrowth';
     if (focused) {
