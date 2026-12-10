@@ -43,8 +43,9 @@
       offer: {
         name: 'Ad Spend Leak Audit',
         price: '$900',
-        priceNote: 'fixed price, agreed before we start.',
+        priceNote: 'fixed price for a one-month audit, agreed before we start.',
         gets: [
+          'A one-month audit: we review your spend over a full month, so the findings rest on a full cycle, not a snapshot',
           'A ranked list of where your ad spend is not paying back, with the dollar amount beside each item',
           'What to cut, what to move and what to test, with the reason for each',
           'Your tracking checked, so the numbers can be trusted',
@@ -73,7 +74,7 @@
       },
       ladderTitle: 'Pay for the audit. Continue only if it finds money.',
       ladder: [
-        { n: 'Step 1', t: 'Ad Spend Leak Audit', d: 'We find where spend is leaking and give you a ranked list of fixes with a 45-minute walkthrough.', from: '$900 fixed', m: 'Fixed price, agreed before we start.' },
+        { n: 'Step 1', t: 'Ad Spend Leak Audit', d: 'Over one month we find where spend is leaking, then give you a ranked list of fixes with a 45-minute walkthrough.', from: '$900 fixed', m: 'Runs for one month. Fixed price, agreed before we start.' },
         { n: 'Step 2', t: '90-Day Profit Sprint', d: 'We make the fixes: repair tracking, build the dashboard and alerts, and run two controlled tests, with a monthly review.', from: 'From $3,500', m: '90 days, scoped from the audit findings.' },
         { n: 'Step 3', t: 'Monthly Profit Partner', d: 'Ongoing monitoring, a weekly briefing, chat for your team, experiments and a quarterly business review.', from: 'From $700 a month', m: 'No long lock-in. Your warehouse and models stay yours.' }
       ],
@@ -98,7 +99,7 @@
         { q: 'What do you need from us to start?', a: 'A 20-minute call and read-only access to your ad accounts, your shop or CRM, and your analytics. No access is needed to book.' },
         { q: 'Do you change anything in our accounts?', a: 'No. Wazi Analytics recommends an action with the reason and the expected result. Your team approves it and carries it out.' },
         { q: 'Where does our data live?', a: 'In a warehouse in your name, or where it already is. You choose what we can see and can remove access at any time.' },
-        { q: 'How soon do we see a first result?', a: 'We agree the timeline on the scoping call, once we know which accounts and data are involved.' },
+        { q: 'How soon do we see a first result?', a: 'The audit runs for one month from the day we have access, and ends with a walkthrough of the findings.' },
         { q: 'What does it cost?', a: 'The Ad Spend Leak Audit is $900 fixed. The 90-Day Profit Sprint starts at $3,500 and the Monthly Profit Partner from $700 a month, both scoped from the audit.' },
         { q: 'Can we trust the answers?', a: 'Every chat answer shows the metric definition and the query behind it, so your team can check it.' }
       ],
