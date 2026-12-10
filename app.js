@@ -31,33 +31,39 @@
   var PRODUCTS = [
     {
       id: 'analytics',
-      name: 'Wazi Analytics',
+      name: 'WaziGrowth',
       instLabel: 'All your data',
       instCta: { t: 'Get this on your data: book the audit', kind: 'cal' },
       navCta: 'Book the audit',
       audience: 'For any team with data in more than one place',
       blurb: 'Connect any source, get insights and recommended actions, and chat with your data.',
-      eyebrow: 'Ad spend audit for e-commerce and lead-gen brands in Kenya',
-      headline: 'Ads Manager says you are profitable. Your bank account may disagree.',
-      sub: 'We match a full month of your Meta, Google and TikTok spend against your real paid orders and leads, then give you a ranked list of what to cut, move and test, with the dollar amount beside each. $900 fixed. Read-only access.',
+      eyebrow: 'Ads data intelligence for e-commerce and lead-gen brands in Kenya',
+      headline: 'Your ad data is telling you where growth is hiding.',
+      sub: 'The Ads Data Intelligence Audit reads a full month of your Meta, Google and TikTok ad and creative data against your real orders and leads. You get the performance trends, audience behavior, attribution gaps and wasted spend, and the growth levers to pull next, ranked with the dollar amount beside each. $900 fixed. Read-only access.',
       offer: {
-        name: 'Ad Spend Leak Audit',
+        name: 'Ads Data Intelligence Audit',
         price: '$900',
         priceNote: 'fixed price for a one-month audit, agreed before we start.',
         gets: [
-          'A one-month audit: we review your spend over a full month, so the findings rest on a full cycle, not a snapshot',
-          'A ranked list of where your ad spend is not paying back, with the dollar amount beside each item',
-          'What to cut, what to move and what to test, with the reason for each',
-          'Your tracking checked, so the numbers can be trusted',
+          'Performance trends across Meta, Google and TikTok, week by week',
+          'Audience and creative insight: which audiences and ad formats earn their budget',
+          'Attribution gaps: what the platforms report against what was actually paid',
+          'Wasted spend and missed opportunities, with the dollar amount beside each',
+          'Growth levers and a ranked plan: cut, move, test and scale',
           'A 45-minute walkthrough with your team'
         ],
       },
       truth: {
-        title: 'What the platform says, and what was paid',
-        a: { k: 'Meta Ads Manager says', v: '$14,842', d: '281 purchases \u00b7 $1.46 back per $1' },
-        b: { k: 'Paid orders show', v: '$9,120', d: '174 paid orders \u00b7 $0.90 back per $1' },
-        gap: { v: '$5,722 gap', d: 'Unattributed or cancelled on delivery' },
-        note: 'Illustration with sample data. The audit finds your real gap.'
+        title: 'What your ad data reveals',
+        rows: [
+          { k: 'Attribution', t: 'Meta reports $14,842. Paid orders show $9,120.', v: '$5,722 unaccounted for' },
+          { k: 'Audience', t: 'Warm audiences return $2.24 per $1. Broad prospecting returns $1.19.', v: 'Shift budget toward warm' },
+          { k: 'Creative', t: 'Creator-style TikTok video returns $1.66 per $1. Spark ads return $0.07.', v: 'Scale the format that works' },
+          { k: 'Trend', t: 'Overall return rose from $1.49 to $1.83 across the month. Meta slipped.', v: 'Meta $1.50 to $1.37' },
+          { k: 'Growth lever', t: 'Google brand search returns $6.24 per $1 and is capped below demand.', v: 'Test a higher cap' }
+        ],
+        gap: { v: '$7,600 a month', d: 'spent on campaigns with almost no orders' },
+        note: 'Illustration with sample data. Your audit uses your own accounts, orders and leads.'
       },
       getData: {
         title: 'No data in one place yet? We get it from your platforms.',
@@ -70,15 +76,23 @@
         chips: ['Meta Ads', 'Google Ads', 'TikTok Ads', 'Shopify and WooCommerce', 'M-Pesa and card exports', 'GA4', 'HubSpot and other CRMs', 'Spreadsheets']
       },
       sampleAudit: {
-        title: 'A ranked list, with the dollars beside each item.',
-        sub: 'Built on one month of sample campaign data. The brand and every number are an illustration, not a real client.',
+        title: 'Insights first, then the plan.',
+        sub: 'One month of sample ad data, read for trends, audiences, creative, attribution gaps and growth levers. The brand and every number are an illustration, not a real client.',
         top: [
           { k: 'Not paying back', v: '$7,600', d: 'a month on campaigns with almost no orders' },
           { k: 'Return overall', v: '$1.73', d: 'back for every $1 spent, across 12 campaigns' },
           { k: 'Biggest fix', v: '$5,700', d: 'a month from two TikTok ad sets' }
         ],
         camps: [{"p":"Meta","n":"Prospecting broad","s":3760,"o":77,"r":4462,"x":1.19,"v":"Move","w":[[861,18,1104],[918,20,1261],[1112,21,1088],[869,18,1009]]},{"p":"Meta","n":"Retargeting 7-day","s":1500,"o":70,"r":3600,"x":2.4,"v":"Test","w":[[299,15,742],[470,23,1106],[443,20,1128],[288,12,624]]},{"p":"Meta","n":"Retargeting 30-day","s":1400,"o":58,"r":2900,"x":2.07,"v":"Test","w":[[340,13,674],[353,16,824],[300,12,601],[407,17,801]]},{"p":"Meta","n":"Lookalike buyers","s":3480,"o":76,"r":3880,"x":1.11,"v":"Move","w":[[918,21,1100],[917,20,960],[851,19,1034],[794,16,786]]},{"p":"TikTok","n":"Spark ads A","s":2600,"o":0,"r":0,"x":0.0,"v":"Cut","w":[[827,0,0],[784,0,0],[454,0,0],[535,0,0]]},{"p":"TikTok","n":"Spark ads B","s":3100,"o":9,"r":420,"x":0.14,"v":"Cut","w":[[1378,4,199],[947,3,118],[517,1,69],[258,1,34]]},{"p":"TikTok","n":"Creator video","s":4530,"o":193,"r":7539,"x":1.66,"v":"Keep","w":[[966,39,1618],[1351,60,2386],[924,39,1317],[1289,55,2218]]},{"p":"Google","n":"Brand search","s":1250,"o":130,"r":7800,"x":6.24,"v":"Test","w":[[254,24,1648],[288,36,2134],[373,37,2180],[335,33,1838]]},{"p":"Google","n":"Non-brand search","s":1750,"o":112,"r":5269,"x":3.01,"v":"Keep","w":[[356,21,1054],[495,31,1633],[399,29,1238],[500,31,1344]]},{"p":"Google","n":"Broad-match terms","s":1900,"o":0,"r":0,"x":0.0,"v":"Cut","w":[[577,0,0],[552,0,0],[394,0,0],[377,0,0]]},{"p":"Google","n":"Shopping","s":2660,"o":238,"r":10224,"x":3.84,"v":"Move","w":[[485,40,1619],[857,84,3997],[565,52,2020],[753,62,2588]]},{"p":"Google","n":"Performance Max","s":2130,"o":136,"r":6000,"x":2.82,"v":"Keep","w":[[527,40,1856],[617,38,1552],[544,31,1336],[442,27,1256]]}],
-       sections: [
+       insights: [
+          { k: 'Trend', h: 'Overall return rose through the month', d: 'It went from $1.49 per $1 in week 1 to $1.83 in week 4, mostly because Spark ad spend fell. Meta moved the other way, from $1.50 to $1.37.', n: 'Watch Meta before it slips further.' },
+          { k: 'Audience', h: 'Warm audiences earn about twice what broad ones do', d: 'Retargeting returns $2.24 per $1. Broad prospecting returns $1.19 and lookalike buyers $1.11.', n: 'Move budget toward warm audiences.' },
+          { k: 'Creative', h: 'One TikTok format works, the other does not', d: 'Creator-style video returns $1.66 per $1. The two Spark ad sets return $0.07 per $1 between them.', n: 'Make more of the creator format.' },
+          { k: 'Attribution', h: 'Meta reports more than was paid', d: 'Meta reports $14,842 and 281 purchases. Paid orders show $9,120 and 174 orders, a gap of $5,722.', n: 'Fix tracking before trusting its return.' },
+          { k: 'Wasted opportunity', h: 'Money is going where nothing comes back', d: 'Three campaigns spent $7,600 and produced 9 orders between them.', n: 'Pause them and redeploy the budget.' },
+          { k: 'Growth lever', h: 'Your best returns are capped below demand', d: 'Google brand search returns $6.24 per $1 and Shopping $3.84, both on small budgets.', n: 'Raise their caps in steps and watch the return.' }
+        ],
+        sections: [
           { k: 'Cut', t: 'Stop what is not working', items: [
             { h: 'TikTok Spark ads A and B', v: 'Saves $5,700 a month', d: 'A had no orders in 30 days. B had 9 orders for $3,100.' },
             { h: 'Google broad-match terms', v: 'Saves $1,900 a month', d: 'Clicks with no orders in 30 days. Remove the terms, keep the exact and phrase matches.' }
@@ -94,9 +108,9 @@
         ],
         note: 'Illustration only. Your audit uses your own ad accounts, orders and leads.'
       },
-      ladderTitle: 'Pay for the audit. Continue only if it finds money.',
+      ladderTitle: 'Start with the insight. Continue only if it pays off.',
       ladder: [
-        { n: 'Step 1', t: 'Ad Spend Leak Audit', d: 'Over one month we find where spend is leaking, then give you a ranked list of fixes with a 45-minute walkthrough.', from: '$900 fixed', m: 'Runs for one month. Fixed price, agreed before we start.' },
+        { n: 'Step 1', t: 'Ads Data Intelligence Audit', d: 'Over one month we read your ad and creative data for trends, audiences and gaps, then give you a ranked plan with a 45-minute walkthrough.', from: '$900 fixed', m: 'Runs for one month. Fixed price, agreed before we start.' },
         { n: 'Step 2', t: '90-Day Profit Sprint', d: 'We make the fixes: repair tracking, build the dashboard and alerts, and run two controlled tests, with a monthly review.', from: 'From $3,500', m: '90 days, scoped from the audit findings.' },
         { n: 'Step 3', t: 'Monthly Profit Partner', d: 'Ongoing monitoring, a weekly briefing, chat for your team, experiments and a quarterly business review.', from: 'From $700 a month', m: 'No long lock-in. Your warehouse and models stay yours.' }
       ],
@@ -119,20 +133,21 @@
       ],
       faq: [
         { q: 'What do you need from us to start?', a: 'A 20-minute call and read-only access to your ad accounts, your shop or CRM, and your analytics. No access is needed to book.' },
-        { q: 'Do you change anything in our accounts?', a: 'No. Wazi Analytics recommends an action with the reason and the expected result. Your team approves it and carries it out.' },
+        { q: 'Do you change anything in our accounts?', a: 'No. WaziGrowth recommends an action with the reason and the expected result. Your team approves it and carries it out.' },
         { q: 'Where does our data live?', a: 'In a warehouse in your name, or where it already is. You choose what we can see and can remove access at any time.' },
         { q: 'How soon do we see a first result?', a: 'The audit runs for one month from the day we have access, and ends with a walkthrough of the findings.' },
         { q: 'What if our data is not in one place, or we are missing some?', a: 'That is the usual starting point. We help you get it from your platforms with read-only access or simple exports, and we tell you what is not being recorded and how to start recording it.' },
-        { q: 'What does it cost?', a: 'The Ad Spend Leak Audit is $900 fixed. The 90-Day Profit Sprint starts at $3,500 and the Monthly Profit Partner from $700 a month, both scoped from the audit.' },
+        { q: 'How is this different from a spend report?', a: 'A spend report says what was spent. The audit reads your ad and creative performance against your real orders and leads, and tells you what is driving results, what is not, where the platforms and your sales disagree, and what to do next.' },
+        { q: 'What does it cost?', a: 'The Ads Data Intelligence Audit is $900 fixed. The 90-Day Profit Sprint starts at $3,500 and the Monthly Profit Partner from $700 a month, both scoped from the audit.' },
         { q: 'Can we trust the answers?', a: 'Every chat answer shows the metric definition and the query behind it, so your team can check it.' }
       ],
       promises: [
-        { t: 'Find the leak', d: 'Ranked by what it costs you' },
+        { t: 'Find the insight', d: 'Ranked by what it is worth' },
         { t: 'Fix it', d: 'You approve every move' },
         { t: 'Ask why', d: 'Plain answers, working shown' }
       ],
       sources: ['Warehouses', 'Databases', 'Ad platforms', 'CRMs', 'Spreadsheets', 'Any API'],
-      ctaPrimary: 'Book the Ad Spend Leak Audit',
+      ctaPrimary: 'Book the Ads Data Intelligence Audit',
       demoTitle: 'Your briefing, Wednesday morning',
       kpis: [
         { label: 'Sources', value: '6 connected', note: 'ads, shop, CRM, database, sheets' },
@@ -156,7 +171,7 @@
         { q: 'Which leads are going cold?', a: 'Nineteen leads have had no reply in 10 days, and fourteen of them came from the same campaign. Suggested action: send the follow-up sequence and review that landing page.', d: 'CRM leads with last activity older than 10 days, joined to campaign source.' }
       ],
       howTitle: 'We speak up when something matters, and recommend the next action.',
-      howSub: 'Reports wait for someone to open them. Wazi Analytics watches your data on the schedule you choose and tells your team when something changes, why it changed, and what to do about it.',
+      howSub: 'Reports wait for someone to open them. WaziGrowth watches your data on the schedule you choose and tells your team when something changes, why it changed, and what to do about it.',
       insights: ['Trends, growth and anomalies across every source you connect', 'Joins between systems, such as ad spend to orders to repeat purchases', 'Metric definitions your whole team shares', 'Data quality checks, so a broken feed is caught before it drives a decision'],
       actions: ['A recommended next step with the reason and the expected range', 'Experiments you can set up, run and read with confidence', 'Alerts when a metric moves outside its normal range', 'Every action waits for a person to approve it'],
       outputs: ['Dashboards with a login for each team', 'Briefings by email or Slack on your schedule', 'Reports and review packs', 'Chat with your data, with the definition shown'],
@@ -224,9 +239,9 @@
         { t: 'Who sees what is agreed', d: 'Access for each person and team is agreed in writing before we start, and data checks run before a number reaches a decision.' },
         { t: 'You can leave cleanly', d: 'If we stop working together, you keep the warehouse, the models and the documentation.' }
       ],
-      ctaTitle: 'Find out where your ad budget is leaking.',
+      ctaTitle: 'Find out what your ad data is telling you.',
       offers: [
-        { t: 'Book the Ad Spend Leak Audit', d: 'A 20-minute call to confirm the audit fits your business. $900 fixed.', cta: 'Book a time', kind: 'cal', more: ['20 minutes, no access needed', 'You get: a written scope and a timeline'] },
+        { t: 'Book the Ads Data Intelligence Audit', d: 'A 20-minute call to confirm the audit fits your business. $900 fixed.', cta: 'Book a time', kind: 'cal', more: ['20 minutes, no access needed', 'You get: a written scope and a timeline'] },
         { t: 'Not sure yet?', d: 'Email your monthly ad spend and the platforms you use. We reply with where we would look first, at no charge.', cta: 'Email your numbers', kind: 'mail', subject: 'Ad spend question', msg: 'Hello WaziGrowth, we spend about $[amount] a month on [Meta / Google / TikTok]. Our main concern is [concern]. Where would you look first?', more: ['No obligation', 'You get: our first view of where to look'] }
       ]
     },
@@ -506,8 +521,7 @@
     var t = p.truth;
     if (!t) return '';
     return '<div class="truth"><div class="truth-head"><h2>' + esc(t.title) + '</h2><span class="badge">Sample data</span></div>' +
-      '<div class="truth-cols"><div class="tc claim"><div class="mono">' + esc(t.a.k) + '</div><b>' + esc(t.a.v) + '</b><span>' + esc(t.a.d) + '</span></div>' +
-      '<div class="tc real"><div class="mono">' + esc(t.b.k) + '</div><b>' + esc(t.b.v) + '</b><span>' + esc(t.b.d) + '</span></div></div>' +
+      '<ul class="truth-rows">' + each(t.rows, function (r) { return '<li><span class="tk mono">' + esc(r.k) + '</span><span class="tt">' + esc(r.t) + '</span><b class="tv">' + esc(r.v) + '</b></li>'; }) + '</ul>' +
       '<div class="truth-gap"><b>' + esc(t.gap.v) + '</b><span>' + esc(t.gap.d) + '</span></div>' +
       '<p class="truth-note">' + esc(t.note) + '</p></div>';
   }
@@ -562,7 +576,7 @@
       '<div class="cta-row">' + ext(CAL, 'btn btn-dark', p.ctaPrimary) + '</div></div></section>';
   }
 
-  var SA_TABS = ['Report', 'Cut', 'Move', 'Test', 'Ask the data'];
+  var SA_TABS = ['Report', 'Insights', 'Cut', 'Move', 'Test', 'Ask the data'];
 
   function saStats(camps) {
     var by = {}, ts = 0, tr = 0;
@@ -623,12 +637,14 @@
       var wOpts = WEEKS.map(function (w, i) { return [i === 0 ? 'all' : String(i - 1), w]; });
       var pOpts = [['all', 'All platforms']].concat(plats.map(function (x) { return [x, x]; }));
       var cOpts = [['all', 'All campaigns']].concat(campsFor.map(function (c) { return [c.n, c.n]; }));
-      body = '<div class="sa-brand"><span class="mark" aria-hidden="true">WG</span><div><b>WaziGrowth</b><span>Ad Spend Leak Audit · Sample report · November</span></div></div>' +
+      body = '<div class="sa-brand"><span class="mark" aria-hidden="true">WG</span><div><b>WaziGrowth</b><span>Ads Data Intelligence Audit · Sample report · November</span></div></div>' +
         '<div class="sa-filters">' + sel('week', 'Date', wOpts, state.saWeek) + sel('plat', 'Platform', pOpts, state.saPlat) + sel('camp', 'Campaign', cOpts, state.saCamp) + '</div>' +
         '<div class="sa-top sa-top4">' + [['Spend', usd(T.s)], ['Orders', String(T.o)], ['Revenue', usd(T.r)], ['Return per $1', T.s ? '$' + (T.r / T.s).toFixed(2) : '–']].map(function (x) { return '<div><div class="mono">' + x[0] + '</div><b>' + x[1] + '</b></div>'; }).join('') + '</div>' +
         '<div class="sa-scroll"><table class="sa-tab"><thead><tr><th>Platform</th><th>Campaign</th><th>Spend</th><th>Orders</th><th>Return per $1</th><th>Action</th></tr></thead><tbody>' +
         (rows.length ? each(rows, function (c) { return '<tr class="v-' + esc(c.v.toLowerCase()) + '"><td>' + esc(c.p) + '</td><td>' + esc(c.n) + '</td><td>' + usd(c.s) + '</td><td>' + c.o + '</td><td>' + (c.s ? '$' + (c.r / c.s).toFixed(2) : '–') + '</td><td><span class="vchip">' + esc(c.v) + '</span></td></tr>'; }) : '<tr><td colspan="6">No campaigns match these filters.</td></tr>') + '</tbody></table></div>';
-    } else if (t >= 1 && t <= 3) {
+    } else if (t === 1) {
+      body = '<h3 class="sa-h">What the data shows</h3>' + each(s.insights, function (it) { return '<div class="sa-item"><span class="mono">' + esc(it.k) + '</span><b>' + esc(it.h) + '</b><span>' + esc(it.d) + '</span><em>' + esc(it.n) + '</em></div>'; });
+    } else if (t >= 2 && t <= 4) {
       var sec = s.sections.filter(function (x) { return x.k === SA_TABS[t]; })[0];
       body = '<h3 class="sa-h">' + esc(sec.t) + '</h3>' + each(sec.items, function (it) { return '<div class="sa-item"><b>' + esc(it.h) + '</b><em>' + esc(it.v) + '</em><span>' + esc(it.d) + '</span></div>'; });
     } else {
@@ -816,7 +832,7 @@
     document.getElementById('site-header').innerHTML = header(p);
     document.getElementById('main').innerHTML = hero(p) + glance(p) + sampleAudit(p) + getData(p) + offer(p) + ladder(p) + briefing(p) + trust(p) + fit(p) + faq(p) + founder() + contact(p) + privacy();
     document.getElementById('site-footer').innerHTML = footer();
-    document.title = 'Ad Spend Leak Audit | WaziGrowth';
+    document.title = 'Ads Data Intelligence Audit | WaziGrowth';
     if (focused) {
       var el = document.querySelector('[data-key="' + focused + '"]');
       if (el && el.focus) { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }
