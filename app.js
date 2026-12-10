@@ -39,43 +39,43 @@
       blurb: 'Connect any source, get insights and recommended actions, and chat with your data.',
       eyebrow: 'Ad spend audit for e-commerce and lead-gen brands in Kenya',
       headline: 'Find the ad spend that is not making you money.',
-      sub: 'We check your Meta, Google and TikTok spend against your real orders and leads, then give you a ranked list of what to cut, move and test, with the KES amount beside each. KES 120,000, fixed.',
+      sub: 'We check your Meta, Google and TikTok spend against your real orders and leads, then give you a ranked list of what to cut, move and test, with the dollar amount beside each. $900 fixed.',
       offer: {
         name: 'Ad Spend Leak Audit',
-        price: 'KES 120,000',
+        price: '$900',
         priceNote: 'fixed price, agreed before we start.',
         gets: [
-          'A ranked list of where your ad spend is not paying back, with the KES amount beside each item',
+          'A ranked list of where your ad spend is not paying back, with the dollar amount beside each item',
           'What to cut, what to move and what to test, with the reason for each',
           'Your tracking checked, so the numbers can be trusted',
           'A 45-minute walkthrough with your team'
         ],
       },
       sampleAudit: {
-        title: 'A ranked list, with the KES beside each item.',
+        title: 'A ranked list, with the dollars beside each item.',
         sub: 'This is the format you receive. The brand and every number below are an illustration, not a real client.',
         top: [
-          { k: 'Not paying back', v: 'KES 186,000', d: 'a month, across three platforms' },
+          { k: 'Not paying back', v: '$1,430', d: 'a month, across three platforms' },
           { k: 'Tracking accuracy', v: '6 of 10', d: '1 in 4 paid orders not linked to a campaign' },
-          { k: 'Biggest fix', v: 'KES 74,000', d: 'a month from one budget change' }
+          { k: 'Biggest fix', v: '$570', d: 'a month from one budget change' }
         ],
         leaks: [
-          { w: 'TikTok prospecting', d: 'Spend doubled after a budget change while orders stayed flat.', k: 'KES 74,000' },
-          { w: 'Meta retargeting', d: 'The same buyers are reached by three overlapping ad sets.', k: 'KES 61,000' },
-          { w: 'Google broad-match terms', d: 'Spend on search terms that brought clicks but no orders in 30 days.', k: 'KES 51,000' }
+          { w: 'TikTok prospecting', d: 'Spend doubled after a budget change while orders stayed flat.', k: '$570' },
+          { w: 'Meta retargeting', d: 'The same buyers are reached by three overlapping ad sets.', k: '$470' },
+          { w: 'Google broad-match terms', d: 'Spend on search terms that brought clicks but no orders in 30 days.', k: '$390' }
         ],
         acts: [
           { k: 'Cut', v: 'Two TikTok ad sets with no orders in 21 days.' },
-          { k: 'Move', v: 'KES 40,000 a month from TikTok to Google brand search.' },
+          { k: 'Move', v: '$310 a month from TikTok to Google brand search.' },
           { k: 'Test', v: 'One merged retargeting audience against the current three.' }
         ],
         note: 'Illustration only. Your audit uses your own ad accounts, orders and leads.'
       },
       ladderTitle: 'Pay for the audit. Continue only if it finds money.',
       ladder: [
-        { n: 'Step 1', t: 'Ad Spend Leak Audit', d: 'We find where spend is leaking and give you a ranked list of fixes with a 45-minute walkthrough.', from: 'KES 120,000 fixed', m: 'Fixed price, agreed before we start.' },
-        { n: 'Step 2', t: '90-Day Profit Sprint', d: 'We make the fixes: repair tracking, build the dashboard and alerts, and run two controlled tests, with a monthly review.', from: 'From KES 450,000', m: '90 days, scoped from the audit findings.' },
-        { n: 'Step 3', t: 'Monthly Profit Partner', d: 'Ongoing monitoring, a weekly briefing, chat for your team, experiments and a quarterly business review.', from: 'From KES 90,000 a month', m: 'No long lock-in. Your warehouse and models stay yours.' }
+        { n: 'Step 1', t: 'Ad Spend Leak Audit', d: 'We find where spend is leaking and give you a ranked list of fixes with a 45-minute walkthrough.', from: '$900 fixed', m: 'Fixed price, agreed before we start.' },
+        { n: 'Step 2', t: '90-Day Profit Sprint', d: 'We make the fixes: repair tracking, build the dashboard and alerts, and run two controlled tests, with a monthly review.', from: 'From $3,500', m: '90 days, scoped from the audit findings.' },
+        { n: 'Step 3', t: 'Monthly Profit Partner', d: 'Ongoing monitoring, a weekly briefing, chat for your team, experiments and a quarterly business review.', from: 'From $700 a month', m: 'No long lock-in. Your warehouse and models stay yours.' }
       ],
       contrast: [
         { before: 'Numbers in five tools that do not agree', after: 'One set of metrics every team shares' },
@@ -99,11 +99,11 @@
         { q: 'Do you change anything in our accounts?', a: 'No. Wazi Analytics recommends an action with the reason and the expected result. Your team approves it and carries it out.' },
         { q: 'Where does our data live?', a: 'In a warehouse in your name, or where it already is. You choose what we can see and can remove access at any time.' },
         { q: 'How soon do we see a first result?', a: 'We agree the timeline on the scoping call, once we know which accounts and data are involved.' },
-        { q: 'What does it cost?', a: 'The Ad Spend Leak Audit is KES 120,000, fixed. The 90-Day Profit Sprint starts at KES 450,000 and the Monthly Profit Partner from KES 90,000 a month, both scoped from the audit.' },
+        { q: 'What does it cost?', a: 'The Ad Spend Leak Audit is $900 fixed. The 90-Day Profit Sprint starts at $3,500 and the Monthly Profit Partner from $700 a month, both scoped from the audit.' },
         { q: 'Can we trust the answers?', a: 'Every chat answer shows the metric definition and the query behind it, so your team can check it.' }
       ],
       promises: [
-        { t: 'Find the leak', d: 'Ranked by the KES it costs you' },
+        { t: 'Find the leak', d: 'Ranked by what it costs you' },
         { t: 'Fix it', d: 'You approve every move' },
         { t: 'Ask why', d: 'Plain answers, working shown' }
       ],
@@ -122,9 +122,9 @@
       pendingText: 'Waiting for your approval. Nothing changes in your accounts until your team acts on it.',
       doneText: 'Approved and marked for your team to carry out.',
       feed: [
-        { tone: 'crit', tag: 'Act now', impact: 'Saves about KES 18k a week', insight: 'CPA rose 38% on Tuesday. TikTok spend doubled after a budget change while conversions stayed flat.', action: 'Cut the TikTok daily budget back to KES 12k and pause two ad sets.' },
-        { tone: 'ok', tag: 'Opportunity', impact: 'About 25 to 35 more orders', insight: 'Google brand search is under its budget cap and has the lowest CPA this month.', action: 'Move KES 40k from TikTok to Google brand search.' },
-        { tone: 'ok', tag: 'Test result', impact: 'About 14% more conversions', insight: 'Free delivery over KES 3,000 won after 14 days: 3.2% against 2.8%, at 96% confidence.', action: 'Roll it out to all customers.' }
+        { tone: 'crit', tag: 'Act now', impact: 'Saves about $140 a week', insight: 'CPA rose 38% on Tuesday. TikTok spend doubled after a budget change while conversions stayed flat.', action: 'Cut the TikTok daily budget back to $92 and pause two ad sets.' },
+        { tone: 'ok', tag: 'Opportunity', impact: 'About 25 to 35 more orders', insight: 'Google brand search is under its budget cap and has the lowest CPA this month.', action: 'Move $310 from TikTok to Google brand search.' },
+        { tone: 'ok', tag: 'Test result', impact: 'About 14% more conversions', insight: 'Free delivery over $25 won after 14 days: 3.2% against 2.8%, at 96% confidence.', action: 'Roll it out to all customers.' }
       ],
       chat: [
         { q: 'What changed in revenue since last week?', a: 'Revenue is up 9%. Almost all of it comes from repeat customers in the Shopify orders, while new-customer revenue is flat and ad spend rose 14%.', d: 'Revenue from the orders table, week over week, split by first-order flag. Spend from the ad platform tables.' },
@@ -202,15 +202,15 @@
       ],
       ctaTitle: 'Find out where your ad budget is leaking.',
       offers: [
-        { t: 'Book the Ad Spend Leak Audit', d: 'A 20-minute call to confirm the audit fits your business. KES 120,000, fixed.', cta: 'Book a time', kind: 'cal', more: ['20 minutes, no access needed', 'You get: a written scope and a timeline'] },
-        { t: 'Not sure yet?', d: 'Email your monthly ad spend and the platforms you use. We reply with where we would look first, at no charge.', cta: 'Email your numbers', kind: 'mail', subject: 'Ad spend question', msg: 'Hello WaziGrowth, we spend about KES [amount] a month on [Meta / Google / TikTok]. Our main concern is [concern]. Where would you look first?', more: ['No obligation', 'You get: our first view of where to look'] }
+        { t: 'Book the Ad Spend Leak Audit', d: 'A 20-minute call to confirm the audit fits your business. $900 fixed.', cta: 'Book a time', kind: 'cal', more: ['20 minutes, no access needed', 'You get: a written scope and a timeline'] },
+        { t: 'Not sure yet?', d: 'Email your monthly ad spend and the platforms you use. We reply with where we would look first, at no charge.', cta: 'Email your numbers', kind: 'mail', subject: 'Ad spend question', msg: 'Hello WaziGrowth, we spend about $[amount] a month on [Meta / Google / TikTok]. Our main concern is [concern]. Where would you look first?', more: ['No obligation', 'You get: our first view of where to look'] }
       ]
     },
     {
       id: 'marketing',
       name: 'Marketing Analytics',
       instLabel: 'Ad spend',
-      instCta: { t: 'Get this on your ad data', kind: 'mail', subject: 'Ad spend audit enquiry', msg: 'Hello WaziGrowth, I would like a fixed-price ad spend audit. We spend about KES [amount] a month on [platforms], and our main question is [question].' },
+      instCta: { t: 'Get this on your ad data', kind: 'mail', subject: 'Ad spend audit enquiry', msg: 'Hello WaziGrowth, I would like a fixed-price ad spend audit. We spend about $[amount] a month on [platforms], and our main question is [question].' },
       navCta: 'Book a tracking check',
       audience: 'For agencies, lead-gen and e-commerce brands',
       blurb: 'Your ad platforms in one warehouse you own, with same-day alerts and recommended moves.',
@@ -226,8 +226,8 @@
       ctaPrimary: 'Book a tracking check',
       demoTitle: 'Your briefing, this month',
       kpis: [
-        { label: 'MTD spend', value: 'KES 1.42M', note: 'of KES 1.66M target to date' },
-        { label: 'Blended CPA', value: 'KES 1,180', note: 'across four platforms' },
+        { label: 'MTD spend', value: '$10,900', note: 'of $12,800 target to date' },
+        { label: 'Blended CPA', value: '$9.10', note: 'across four platforms' },
         { label: 'Tracking', value: '1 break', note: 'Bing tag not firing' }
       ],
       feedLabel: 'Insights and recommended actions',
@@ -238,13 +238,13 @@
       doneText: 'Approved and marked for your team to carry out.',
       feed: [
         { tone: 'crit', tag: 'Act now', impact: 'Restores Bing reporting', insight: 'Bing conversions have read zero since Monday. The conversion tag stopped firing.', action: 'Re-add the Bing conversion tag. We provide the exact snippet.' },
-        { tone: 'warn', tag: 'Over pace', impact: 'Brings the month back to target', insight: 'TikTok is 18% over pace and conversions are flat.', action: 'Lower the TikTok daily cap from KES 14k to KES 11k.' },
-        { tone: 'ok', tag: 'Opportunity', impact: 'About 25 to 35 more orders', insight: 'Google brand search is under its cap and has the lowest CPA this month.', action: 'Raise its cap by KES 40k.' }
+        { tone: 'warn', tag: 'Over pace', impact: 'Brings the month back to target', insight: 'TikTok is 18% over pace and conversions are flat.', action: 'Lower the TikTok daily cap from $110 to $85.' },
+        { tone: 'ok', tag: 'Opportunity', impact: 'About 25 to 35 more orders', insight: 'Google brand search is under its cap and has the lowest CPA this month.', action: 'Raise its cap by $310.' }
       ],
       chat: [
         { q: 'Which campaigns really make money?', a: 'Three of eleven campaigns return more than they cost once duplicate conversions are removed. Meta prospecting is the largest spender and sits below break-even.', d: 'ROAS = attributed revenue ÷ spend. Orders deduplicated by order ID across platforms, 7-day click window.' },
-        { q: 'Why did CPA jump on Tuesday?', a: 'CPA rose 38% day over day. TikTok spend was 2.1 times higher after a budget change while conversions stayed flat, and the Bing tag stopped firing so Bing read as zero.', d: 'CPA = spend ÷ conversions, per day and platform, in KES.' },
-        { q: 'Where should budget move next week?', a: 'Suggested: move KES 40k from TikTok (over pace, flat conversions) to Google brand search (under its cap, lowest CPA). Waiting for your approval. Nothing changes in the ad accounts until your team applies it.', d: '28-day CPA and impression share. Shown as an action with an expected range.' }
+        { q: 'Why did CPA jump on Tuesday?', a: 'CPA rose 38% day over day. TikTok spend was 2.1 times higher after a budget change while conversions stayed flat, and the Bing tag stopped firing so Bing read as zero.', d: 'CPA = spend ÷ conversions, per day and platform, in dollars.' },
+        { q: 'Where should budget move next week?', a: 'Suggested: move $310 from TikTok (over pace, flat conversions) to Google brand search (under its cap, lowest CPA). Waiting for your approval. Nothing changes in the ad accounts until your team applies it.', d: '28-day CPA and impression share. Shown as an action with an expected range.' }
       ],
       howTitle: 'Every number comes with what to do about it.',
       howSub: 'Dashboards wait for someone to look. We watch your accounts on the schedule you choose and tell your team what changed, why, and what to do next.',
@@ -254,7 +254,7 @@
       pushes: [
         { via: 'Slack alert', when: 'Tue 07:02', text: 'Bing conversions have read zero since Monday. The tag stopped firing. Here is the fix.' },
         { via: 'Email briefing', when: 'Mon 08:00', text: 'Spend is 4% under target for the month. Three actions are waiting for you.' },
-        { via: 'Dashboard', when: 'Thu 11:40', text: 'TikTok is 18% over pace with flat conversions. Lower the daily cap to KES 11k?' }
+        { via: 'Dashboard', when: 'Thu 11:40', text: 'TikTok is 18% over pace with flat conversions. Lower the daily cap to $85?' }
       ],
       cadTitle: 'Ask about your ad spend whenever you need to.',
       cadDefault: 2,
@@ -501,7 +501,7 @@
 
   var SPEND = [100000, 500000, 1000000, 5000000];
   var PCT = [5, 10, 15];
-  function money(n) { return 'KES ' + Math.round(n).toLocaleString('en-US'); }
+  function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
   function roi() {
     var s = SPEND[state.spend], pc = PCT[state.pct], yr = s * 12 * pc / 100;
     return '<section class="band soft roi" id="roi"><div class="wrap split">' +
@@ -615,7 +615,7 @@
       '<div class="steps">' + each(p.expSteps, function (s) {
         return '<div class="step"><div class="w">' + esc(s.when) + '</div><div class="x">' + esc(s.what) + '</div></div>';
       }) + '</div></div>' +
-      '<div class="expcard"><div class="brief-head"><h3 style="font-family:var(--display);font-size:20px">Free delivery over KES 3,000</h3><span class="badge">Sample data</span></div>' +
+      '<div class="expcard"><div class="brief-head"><h3 style="font-family:var(--display);font-size:20px">Free delivery over $25</h3><span class="badge">Sample data</span></div>' +
       '<div class="stack" style="gap:12px">' +
       '<div class="bar"><div class="l"><span>Control</span><i>2.8% conversion</i></div><div class="tr"><div class="fl" style="width:70%;background:#A8977C"></div></div></div>' +
       '<div class="bar"><div class="l"><b>Variant B</b><i>3.2% conversion</i></div><div class="tr"><div class="fl" style="width:80%;background:#6B4630"></div></div></div></div>' +
