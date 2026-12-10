@@ -37,7 +37,7 @@
       navCta: 'Book the audit',
       audience: 'For any team with data in more than one place',
       blurb: 'Connect any source, get insights and recommended actions, and chat with your data.',
-      eyebrow: 'Your ads data intelligence checker',
+      eyebrow: 'Your data intelligence agent',
       headline: 'Uncover the revenue opportunities hidden inside your ad data.',
       sub: 'We do not just tell you where budget is wasted. We reveal the insights, attribution gaps, audience opportunities and growth levers holding your campaigns back. After the audit, your team keeps an AI chat built on your audit data, to ask questions, test ideas and find new opportunities whenever you need. Delivered in 7 days when your data is ready. $900 fixed. Read-only access.',
       offer: {
@@ -109,6 +109,7 @@
           { t: 'We pull it together', d: 'We collect your Meta, Google and TikTok spend, and your orders or leads, into one view, and match them up.' },
           { t: 'We fix what is missing', d: 'If tracking is broken or a source is not recorded, we find it and tell you how to repair it, or repair it with you.' }
         ],
+        callout: 'An AI agent will work with whatever numbers you give it. WaziGrowth makes sure they are the right ones.',
         chips: ['Meta Ads', 'Google Ads', 'TikTok Ads', 'Shopify and WooCommerce', 'M-Pesa and card exports', 'GA4', 'HubSpot and other CRMs', 'Spreadsheets']
       },
       sampleAudit: {
@@ -701,7 +702,7 @@
     if (!g) return '';
     return '<section class="band soft getdata" id="how"><div class="wrap"><div class="mono">Where the data comes from</div><h2 class="h2">' + esc(g.title) + '</h2><p class="lead">' + esc(g.sub) + '</p>' +
       '<ol class="gd-steps">' + each(g.steps, function (x, i) { return '<li><span class="gd-n mono">0' + (i + 1) + '</span><b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span></li>'; }) + '</ol>' +
-      '<div class="gd-chips" aria-label="Sources we can pull from">' + each(g.chips, function (x) { return '<span class="gd-chip">' + esc(x) + '</span>'; }) + '</div></div></section>';
+      (g.callout ? '<p class="gd-callout">' + esc(g.callout) + '</p>' : '') + '<div class="gd-chips" aria-label="Sources we can pull from">' + each(g.chips, function (x) { return '<span class="gd-chip">' + esc(x) + '</span>'; }) + '</div></div></section>';
   }
 
   function intel(p) {
