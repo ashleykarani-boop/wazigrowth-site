@@ -38,8 +38,8 @@
       audience: 'For any team with data in more than one place',
       blurb: 'Connect any source, get insights and recommended actions, and chat with your data.',
       eyebrow: 'Your ads data intelligence checker',
-      headline: 'Your ad data is telling you where growth is hiding.',
-      sub: 'The Ads Data Intelligence Audit reads a full month of your Meta, Google and TikTok ad and creative data against your real orders and leads. You get the performance trends, audience behavior, attribution gaps and wasted spend, and the growth levers to pull next, ranked with the dollar amount beside each. $900 fixed. Read-only access.',
+      headline: 'Uncover the revenue opportunities hidden inside your ad data.',
+      sub: 'We do not just tell you where budget is wasted. We reveal the insights, attribution gaps, audience opportunities and growth levers holding your campaigns back. $900 fixed. Read-only access.',
       offer: {
         name: 'Ads Data Intelligence Audit',
         price: '$900',
@@ -52,6 +52,40 @@
           'Growth levers and a ranked plan: cut, move, test and scale',
           'A 45-minute walkthrough with your team'
         ],
+      },
+      intel: {
+        title: 'Most ad audits tell you where money is wasted. We show you where growth is being missed.',
+        sub: 'We combine performance analysis, attribution checks, audience intelligence and budget diagnostics, and turn what we find into a clear growth roadmap.',
+        know: [
+          'Where profitable budget should be shifted',
+          'Which campaigns are limiting growth',
+          'Which audiences convert but are underfunded',
+          'Where attribution is misleading your decisions',
+          'Which actions will have the biggest impact in the next 30 days',
+          'How much revenue opportunity is being left on the table'
+        ],
+        areas: [
+          { t: 'Performance intelligence', d: 'What is driving results and what is holding growth back.' },
+          { t: 'Audience intelligence', d: 'Your most profitable audiences, and the segments being overlooked.' },
+          { t: 'Attribution intelligence', d: 'Tracking gaps, duplicate conversions and reporting that does not match your sales.' },
+          { t: 'Budget intelligence', d: 'Where spend should rise, fall or move.' },
+          { t: 'Growth intelligence', d: 'The next opportunities to scale profitably.' }
+        ]
+      },
+      score: {
+        title: 'Your executive growth summary',
+        sub: 'No 30-page report. One page that tells you where you stand and what to do first.',
+        overall: 69,
+        cats: [['Data quality', 64], ['Attribution accuracy', 61], ['Budget efficiency', 58], ['Audience potential', 82], ['Creative performance', 70], ['Scale readiness', 77]],
+        items: [
+          { k: 'Biggest growth opportunity', v: 'Google brand search and Shopping, returning $6.24 and $3.84 per $1 on capped budgets' },
+          { k: 'Estimated budget waste', v: '$7,600 a month on three campaigns with 9 orders between them' },
+          { k: 'Highest-converting audience', v: 'Meta retargeting, $2.24 back per $1' },
+          { k: 'Critical tracking issue', v: 'Meta reports $5,722 more revenue than was paid' },
+          { k: 'Quick wins', v: 'Pause three campaigns this week and move the budget to proven ones' },
+          { k: '90-day roadmap', v: 'Fix tracking, shift budget to warm audiences, then test higher caps on search' }
+        ],
+        note: 'Sample data. The Growth Opportunity Score rates six areas out of 100 from your own accounts.'
       },
       truth: {
         title: 'What your ad data reveals',
@@ -668,6 +702,24 @@
       '<div class="gd-chips" aria-label="Sources we can pull from">' + each(g.chips, function (x) { return '<span class="gd-chip">' + esc(x) + '</span>'; }) + '</div></div></section>';
   }
 
+  function intel(p) {
+    var x = p.intel;
+    if (!x) return '';
+    return '<section class="wrap intel" id="intel"><div class="mono">What is in it for you</div><h2 class="h2">' + esc(x.title) + '</h2><p class="lead">' + esc(x.sub) + '</p>' +
+      '<div class="in-grid"><div class="in-know"><h3>After the audit you will know</h3><ul>' + each(x.know, function (k) { return '<li>' + esc(k) + '</li>'; }) + '</ul></div>' +
+      '<div class="in-areas"><h3>Insights you walk away with</h3>' + each(x.areas, function (r) { return '<div class="in-area"><b>' + esc(r.t) + '</b><span>' + esc(r.d) + '</span></div>'; }) + '</div></div></section>';
+  }
+
+  function score(p) {
+    var s = p.score;
+    if (!s) return '';
+    return '<section class="band soft score" id="summary"><div class="wrap"><div class="mono">Executive summary</div><h2 class="h2">' + esc(s.title) + '</h2><p class="lead">' + esc(s.sub) + '</p>' +
+      '<div class="sc-card"><span class="badge">Sample data</span><div class="sc-left"><div class="mono">Growth Opportunity Score</div><div class="sc-big"><b>' + s.overall + '</b><span>/100</span></div>' +
+      '<div class="sc-cats">' + each(s.cats, function (c) { return '<div class="sc-cat"><span>' + esc(c[0]) + '</span><i><em style="width:' + c[1] + '%"></em></i><b>' + c[1] + '</b></div>'; }) + '</div></div>' +
+      '<div class="sc-right">' + each(s.items, function (it) { return '<div class="sc-item"><div class="mono">' + esc(it.k) + '</div><p>' + esc(it.v) + '</p></div>'; }) + '</div></div>' +
+      '<p class="sc-note">' + esc(s.note) + '</p></div></section>';
+  }
+
   function glance(p) {
     if (!p.contrast) return '';
     return '<section class="band soft glance" aria-label="At a glance"><div class="wrap"><div class="mono">At a glance</div>' +
@@ -830,7 +882,7 @@
     var p = active();
     var focused = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-key');
     document.getElementById('site-header').innerHTML = header(p);
-    document.getElementById('main').innerHTML = hero(p) + glance(p) + sampleAudit(p) + getData(p) + offer(p) + ladder(p) + briefing(p) + trust(p) + fit(p) + faq(p) + founder() + contact(p) + privacy();
+    document.getElementById('main').innerHTML = hero(p) + intel(p) + score(p) + sampleAudit(p) + getData(p) + offer(p) + ladder(p) + briefing(p) + trust(p) + fit(p) + faq(p) + founder() + contact(p) + privacy();
     document.getElementById('site-footer').innerHTML = footer();
     document.title = 'Ads Data Intelligence Audit | WaziGrowth';
     if (focused) {
