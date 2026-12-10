@@ -39,7 +39,7 @@
       blurb: 'Connect any source, get insights and recommended actions, and chat with your data.',
       eyebrow: 'Your ads data intelligence checker',
       headline: 'Uncover the revenue opportunities hidden inside your ad data.',
-      sub: 'We do not just tell you where budget is wasted. We reveal the insights, attribution gaps, audience opportunities and growth levers holding your campaigns back. Delivered in 7 days when your data is ready. $550 fixed. Read-only access.',
+      sub: 'We do not just tell you where budget is wasted. We reveal the insights, attribution gaps, audience opportunities and growth levers holding your campaigns back. After the audit, your team keeps an AI chat built on your audit data, to ask questions, test ideas and find new opportunities whenever you need. Delivered in 7 days when your data is ready. $550 fixed. Read-only access.',
       offer: {
         name: 'Ads Data Intelligence Audit',
         price: '$550',
@@ -51,7 +51,8 @@
           'Attribution gaps: what the platforms report against what was actually paid',
           'Wasted spend and missed opportunities, with the dollar amount beside each',
           'Growth levers and a ranked plan: cut, move, test and scale',
-          'A 45-minute walkthrough with your team'
+          'A 45-minute walkthrough with your team',
+          'Ongoing access to an AI chat built on your audit data, for questions and new opportunities'
         ],
       },
       intel: {
