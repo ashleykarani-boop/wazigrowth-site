@@ -2,6 +2,7 @@
   'use strict';
 
   var CAL = 'https://calendar.app.google/c9VuKSQPjsdKh8rL7';
+  var APP = 'https://wazigrowth-app.netlify.app/dashboard'; // live sample-audit app (synthetic data)
   var EMAIL = 'ashley.karani@wazigrowth.com';
   var CFG = window.WG_CONFIG || {};
   var LEAD_SPEND = ['Under $1,000 a month', '$1,000 to $5,000 a month', '$5,000 to $20,000 a month', 'Over $20,000 a month', 'Not running ads yet'];
@@ -528,7 +529,7 @@
   // ---------- sections ----------
   function header(p) {
     return '<div class="wrap nav"><a class="logo" href="./" aria-label="WaziGrowth home"><span class="mark" aria-hidden="true">WG</span>Wazi<span>Growth</span></a>' +
-      '<nav class="tabs" aria-label="Page sections"><a class="navlink" href="#sample-audit">Sample audit</a><a class="navlink" href="#how">How it works</a><a class="navlink" href="#faq">FAQ</a></nav>' +
+      '<nav class="tabs" aria-label="Page sections">' + ext(APP, 'navlink', 'Sample audit') + '<a class="navlink" href="#how">How it works</a><a class="navlink" href="#faq">FAQ</a></nav>' +
       ext(CAL, 'btn btn-dark', p.navCta) + '</div>';
   }
 
@@ -558,7 +559,7 @@
       '<h1 id="h1">' + esc(p.headline) + '</h1>' +
       '<p class="lede">' + esc(p.sub) + '</p>' +
       (p.pillars ? '<div class="pillars">' + each(p.pillars, function (m) { return '<div class="pillar"><b>' + esc(m.t) + '</b><span>' + esc(m.d) + '</span></div>'; }) + '</div>' : '') +
-      '<div class="cta-row">' + ext(CAL, 'btn btn-dark', p.ctaPrimary) + '<a class="btn btn-outline" href="#sample-audit">See a sample audit</a>' + (VIDEO ? ext(VIDEO, 'btn btn-outline', 'Watch the 60-second walkthrough') : '') + '</div>' +
+      '<div class="cta-row">' + ext(CAL, 'btn btn-dark', p.ctaPrimary) + ext(APP, 'btn btn-outline', 'See a sample audit') + (VIDEO ? ext(VIDEO, 'btn btn-outline', 'Watch the 60-second walkthrough') : '') + '</div>' +
       '</div>' +
       truthCard(p) + '</section>';
   }

@@ -66,7 +66,8 @@
   var EVENTS = {
     lead: { ga: 'generate_lead', meta: 'Lead', tt: 'SubmitForm', ads: true },
     book_call: { ga: 'book_call', meta: 'Schedule', tt: 'Contact' },
-    email_click: { ga: 'email_click', meta: 'Contact', tt: 'Contact' }
+    email_click: { ga: 'email_click', meta: 'Contact', tt: 'Contact' },
+    sample_audit: { ga: 'open_sample_audit', meta: 'ViewContent', tt: 'ViewContent' }
   };
   window.wgTrack = function (name, params) {
     var ev = EVENTS[name];
@@ -87,6 +88,7 @@
     var h = a.getAttribute('href') || '';
     if (h.indexOf('calendar.app.google') !== -1) window.wgTrack('book_call');
     else if (h.indexOf('mailto:') === 0) window.wgTrack('email_click');
+    else if (h.indexOf('wazigrowth-app.netlify.app') !== -1) window.wgTrack('sample_audit');
   });
 
   // ---------- consent banner ----------
