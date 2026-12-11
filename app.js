@@ -2,7 +2,7 @@
   'use strict';
 
   var CAL = 'https://calendar.app.google/c9VuKSQPjsdKh8rL7';
-  var APP = 'https://wazigrowth-app.netlify.app/dashboard'; // live sample-audit app (synthetic data)
+  var APP = 'https://wazigrowth-app.netlify.app/insights'; // live sample-audit app (synthetic data)
   var EMAIL = 'ashley.karani@wazigrowth.com';
   var CFG = window.WG_CONFIG || {};
   var LEAD_SPEND = ['Under $1,000 a month', '$1,000 to $5,000 a month', '$5,000 to $20,000 a month', 'Over $20,000 a month', 'Not running ads yet'];
