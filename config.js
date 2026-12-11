@@ -4,10 +4,10 @@
 window.WG_CONFIG = {
   // Lead form. Paste the form endpoint from your form service (for example
   // https://formspree.io/f/abcdwxyz). While empty, the form opens a pre-filled email instead.
-  formEndpoint: '',
+  formEndpoint: 'https://formspree.io/f/mvkrkaly',
 
   // Google Analytics 4 measurement ID, for example 'G-ABC123XYZ9'.
-  ga4: '',
+  ga4: 'G-C5XGHPJQ5G',
 
   // Google Ads conversion tracking: the ID ('AW-123456789') and the label of the
   // "Lead" conversion action (the part after the slash in send_to, e.g. 'AbCdEfGhIj').

@@ -97,6 +97,16 @@
     if (v === 'granted') loadAll();
     else if (loaded) location.reload(); // withdrawing consent: reload so nothing keeps running
   }
+  function bannerText() {
+    var ads = [];
+    if (C.googleAds) ads.push('Google');
+    if (C.metaPixel) ads.push('Meta');
+    if (C.tiktokPixel) ads.push('TikTok');
+    var list = ads.length > 1 ? ads.slice(0, -1).join(', ') + ' and ' + ads[ads.length - 1] : ads[0];
+    if (C.ga4 && ads.length) return 'We use cookies for analytics and to measure our ads on ' + list + '.';
+    if (ads.length) return 'We use cookies to measure our ads on ' + list + '.';
+    return 'We use Google Analytics cookies to understand how visitors use this site.';
+  }
   function showBanner() {
     if (banner || !any) return;
     banner = document.createElement('div');
@@ -104,7 +114,7 @@
     banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-label', 'Cookie choices');
     banner.innerHTML =
-      '<p>We use cookies for analytics and to measure our ads on Google, Meta and TikTok. They load only if you accept. ' +
+      '<p>' + bannerText() + ' They load only if you accept. ' +
       '<a href="#privacy">Privacy notice</a></p>' +
       '<div class="consent-acts"><button type="button" class="btn btn-outline btn-sm" data-consent="denied">Reject</button>' +
       '<button type="button" class="btn btn-dark btn-sm" data-consent="granted">Accept</button></div>';
