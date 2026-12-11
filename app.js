@@ -3,6 +3,8 @@
 
   var CAL = 'https://calendar.app.google/c9VuKSQPjsdKh8rL7';
   var EMAIL = 'ashley.karani@wazigrowth.com';
+  var CFG = window.WG_CONFIG || {};
+  var LEAD_SPEND = ['Under $1,000 a month', '$1,000 to $5,000 a month', '$5,000 to $20,000 a month', 'Over $20,000 a month', 'Not running ads yet'];
   // Fill these in as real proof becomes available; sections appear automatically when set.
   var FOUNDER = {
     name: 'Ashley Karani',
@@ -501,7 +503,7 @@
     }
   ];
 
-  var state = { saWeek: 'all', saPlat: 'Meta', saCamp: 'all', sa: 0, saAns: -1, saText: '', product: 'analytics', inst: 'analytics', path: 0, chat: 0, cad: 2, chan: 0, spend: 1, pct: 1, done: {} };
+  var state = { saWeek: 'all', saPlat: 'Meta', saCamp: 'all', sa: 0, saAns: -1, saText: '', product: 'analytics', inst: 'analytics', path: 0, chat: 0, cad: 2, chan: 0, spend: 1, pct: 1, done: {}, lead: {}, leadStatus: '', leadMsg: '' };
 
   // ---------- helpers ----------
   function esc(s) {
@@ -868,6 +870,7 @@
         return '<div class="offer"><h3>' + esc(o.t) + '</h3><p>' + esc(o.d) + '</p>' +
           '<ul class="more">' + each(o.more, function (m) { return '<li>' + esc(m) + '</li>'; }) + '</ul>' + link + '</div>';
       }) + '</div>' +
+      leadForm() +
       '<ol class="next"><li><b>Book or email</b><span>Pick a time or send a note. No data is needed.</span></li><li><b>A short call</b><span>We agree the question, the data and what you will get.</span></li><li><b>A written scope</b><span>Pilots are scoped and quoted after the call.</span></li></ol>' +
       '<div class="reach"><div class="reach-label mono">Or reach us directly</div><div class="reach-list">' +
       '<a class="social" href="mailto:' + EMAIL + '">' + ICONS.mail + '<b>Email us</b></a>' +
@@ -878,13 +881,38 @@
       '</div></section>';
   }
 
+  function leadForm() {
+    var v = state.lead, st = state.leadStatus;
+    function field(name, label, type, auto, req) {
+      return '<label class="lf-f"><span>' + label + (req ? '' : ' <em>(optional)</em>') + '</span><input name="' + name + '" type="' + type + '" autocomplete="' + auto + '"' + (req ? ' required' : '') + ' value="' + esc(v[name] || '') + '" data-key="lf-' + name + '"></label>';
+    }
+    if (st === 'sent') {
+      return '<div class="lead-form lf-done" id="audit-request" aria-live="polite"><h3>Thanks, your request is in.</h3><p>We reply within one working day with next steps. To talk sooner, <a href="' + esc(CAL) + '" target="_blank" rel="noopener">book a time</a>.</p></div>';
+    }
+    return '<form class="lead-form" id="audit-request" data-lead-form novalidate>' +
+      '<div class="lf-head"><div class="mono">Request an audit</div><h3>Tell us about your ads and we will reply within one working day.</h3></div>' +
+      '<div class="lf-grid">' +
+      field('name', 'Your name', 'text', 'name', true) +
+      field('email', 'Work email', 'email', 'email', true) +
+      field('company', 'Company or website', 'text', 'organization', false) +
+      '<label class="lf-f"><span>Monthly ad spend</span><select name="spend" data-key="lf-spend"><option value="">Choose one</option>' +
+      each(LEAD_SPEND, function (o) { return '<option' + (v.spend === o ? ' selected' : '') + '>' + esc(o) + '</option>'; }) + '</select></label>' +
+      '<label class="lf-f lf-wide"><span>What would you like to know? <em>(optional)</em></span><textarea name="message" rows="3" data-key="lf-message" placeholder="For example: our Meta costs per lead doubled since August.">' + esc(v.message || '') + '</textarea></label>' +
+      '<label class="lf-hp" aria-hidden="true">Leave empty<input name="_gotcha" type="text" tabindex="-1" autocomplete="off"></label>' +
+      '</div>' +
+      '<div class="lf-foot"><button class="btn btn-dark" type="submit"' + (st === 'sending' ? ' disabled' : '') + '>' + (st === 'sending' ? 'Sending…' : 'Request my audit') + '</button>' +
+      '<p class="lf-note">We use your details only to reply. See the <a href="#privacy">privacy notice</a>.</p></div>' +
+      '<p class="lf-msg' + (st === 'error' ? ' err' : '') + '" role="status" aria-live="polite">' + esc(state.leadMsg) + '</p>' +
+      '</form>';
+  }
+
   function privacy() {
     return '<section class="wrap privacy" id="privacy"><h2 class="h3">Privacy notice</h2>' +
-      '<p>We collect only what you send us: your name, work email and the message you write, plus the booking details you enter in Google Calendar. We use it to reply and to plan the work you ask about. We do not sell it or use it for advertising. Client data is handled only under the access you agree in writing, and in line with the Data Protection Act, 2019 of Kenya. To see, correct or delete what we hold about you, use the link below.</p><div class="reach-list"><a class="social" href="mailto:' + EMAIL + '?subject=Privacy%20request">' + ICONS.mail + '<b>Privacy request</b></a></div></section>';
+      '<p>We collect what you send us: your name, work email, company, ad spend range and the message you write in the form or by email, plus the booking details you enter in Google Calendar. We use it to reply and to plan the work you ask about, and we do not sell it. If you accept cookies, we also use Google Analytics and the Google Ads, Meta and TikTok pixels to understand visits and measure our own ads; they do not load if you reject them, and you can change your choice at any time with Cookie settings at the bottom of the page. Client data is handled only under the access you agree in writing, and in line with the Data Protection Act, 2019 of Kenya. To see, correct or delete what we hold about you, use the link below.</p><div class="reach-list"><a class="social" href="mailto:' + EMAIL + '?subject=Privacy%20request">' + ICONS.mail + '<b>Privacy request</b></a></div></section>';
   }
 
   function footer() {
-    return '<div class="wrap"><span>WaziGrowth Solutions · Kenya</span><span>Figures shown on this site are sample data.</span><a href="#privacy">Privacy notice</a></div>';
+    return '<div class="wrap"><span>WaziGrowth Solutions · Kenya</span><span>Figures shown on this site are sample data.</span><a href="#privacy">Privacy notice</a><a href="#" data-consent-open>Cookie settings</a></div>';
   }
 
   // ---------- render ----------
@@ -910,8 +938,46 @@
     render();
   });
 
+  document.addEventListener('input', function (e) {
+    var t = e.target, f = t && t.form;
+    if (f && f.hasAttribute('data-lead-form') && t.name && t.name !== '_gotcha') state.lead[t.name] = t.value;
+  });
+
+  function leadDone(status, msg) { state.leadStatus = status; state.leadMsg = msg || ''; render(); }
+
   document.addEventListener('submit', function (e) {
     var f = e.target;
+    if (f && f.hasAttribute && f.hasAttribute('data-lead-form')) {
+      e.preventDefault();
+      var v = state.lead;
+      if (f.elements._gotcha.value) return; // bot
+      if (!(v.name || '').trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((v.email || '').trim())) {
+        leadDone('error', 'Please add your name and a valid email address.');
+        return;
+      }
+      var lines = ['Name: ' + v.name, 'Email: ' + v.email, 'Company: ' + (v.company || '-'), 'Monthly ad spend: ' + (v.spend || '-'), '', v.message || ''];
+      if (!CFG.formEndpoint) { // no form service yet: hand over to the visitor's email app
+        location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Audit request from ' + v.name) + '&body=' + encodeURIComponent(lines.join('\n'));
+        if (window.wgTrack) window.wgTrack('lead', { method: 'email' });
+        return;
+      }
+      leadDone('sending');
+      var data = new FormData();
+      ['name', 'email', 'company', 'spend', 'message'].forEach(function (k) { data.append(k, v[k] || ''); });
+      data.append('_subject', 'Audit request from ' + v.name);
+      data.append('source', location.href);
+      fetch(CFG.formEndpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+        .then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          if (window.wgTrack) window.wgTrack('lead', { method: 'form' });
+          state.lead = {};
+          leadDone('sent');
+        })
+        .catch(function () {
+          leadDone('error', 'That did not go through. Please try again, or email ' + EMAIL + '.');
+        });
+      return;
+    }
     if (!f || !f.hasAttribute || !f.hasAttribute('data-sa-form')) return;
     e.preventDefault();
     var q = (f.elements.q.value || '').toLowerCase(), k = null;

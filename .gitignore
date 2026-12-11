@@ -1,0 +1,22 @@
+# Everything committed here is published on wazigrowth.com (GitHub Pages, .nojekyll).
+# Keep tooling and local files out of the repository.
+
+# Secrets
+.env
+.env.*
+
+# ruflo / Claude Code tooling (local only)
+.claude/
+.claude-flow/
+.swarm/
+.agents/
+.mcp.json
+CLAUDE.md
+*.bak-*
+
+# OS and editor
+.DS_Store
+__pycache__/
+
+# Python tooling for build.py
+.venv/

@@ -4,7 +4,7 @@ A plain static site (HTML, CSS and JavaScript). No build step and no dependencie
 
 ## After every change
 
-Run `python3 build.py`. It pre-renders the page into `index.html` so search engines, AI tools and visitors without JavaScript can read the content. Commit the updated `index.html` with your change.
+Run `.venv/bin/python build.py` (see Local setup below). It pre-renders the page into `index.html` so search engines, AI tools and visitors without JavaScript can read the content. Commit the updated `index.html` with your change.
 
 ## Files
 
@@ -14,6 +14,24 @@ Run `python3 build.py`. It pre-renders the page into `index.html` so search engi
 - `build.py`: pre-renders the page into index.html (run it after edits)
 - `robots.txt`, `sitemap.xml`: for search engines
 - `.nojekyll`: tells GitHub Pages to serve the files as they are
+
+## Connect platforms
+
+All platform IDs live in `config.js`. Leave a value empty to switch that platform off. No rebuild is needed after editing it.
+
+- `formEndpoint`: where the audit-request form sends leads (for example a Formspree form URL). While empty, the form opens a pre-filled email to you instead.
+- `ga4`, `googleAds` + `googleAdsLeadLabel`, `metaPixel`, `tiktokPixel`: analytics and ad pixels.
+
+`tracking.js` loads these only after a visitor clicks Accept on the cookie banner (the banner appears only once at least one ID is set). It reports three conversions to every platform that is set: a form lead, a click on Book a time, and a click on an email link.
+
+Search Console: verify the domain with a DNS TXT record in Squarespace (Domains, then DNS settings), then submit `https://wazigrowth.com/sitemap.xml`.
+
+## Local setup for build.py
+
+    python3 -m venv .venv
+    .venv/bin/pip install playwright
+    .venv/bin/python -m playwright install chromium
+    .venv/bin/python build.py
 
 ## Add a product
 
