@@ -4,16 +4,22 @@ A plain static site (HTML, CSS and JavaScript). No build step and no dependencie
 
 ## After every change
 
-Run `.venv/bin/python build.py` (see Local setup below). It pre-renders the page into `index.html` so search engines, AI tools and visitors without JavaScript can read the content. Commit the updated `index.html` with your change.
+Run `.venv/bin/python build.py` (see Local setup below). It pre-renders the homepage into `index.html` so search engines, AI tools and visitors without JavaScript can read the content. Commit the updated `index.html` with your change.
 
 ## Files
 
-- `index.html`: page shell, title and description
-- `styles.css`: brown and beige design
-- `app.js`: all content and behaviour. The product list near the top is the only place you need to edit to change copy or add a product.
-- `build.py`: pre-renders the page into index.html (run it after edits)
+- `index.html`: homepage shell, title, description and the pre-rendered page
+- `home.js`: all homepage content and behaviour. `TEMPLATE` holds the markup; `Component.renderVals` holds the data (verticals, insights, Wazi Chat questions, FAQs)
+- `wg-runtime.js`: the small engine that draws `home.js` and redraws it on clicks
+- `privacy.html`: the privacy notice (plain HTML)
+- `site.css`: shared basics and the cookie banner
+- `build.py`: pre-renders the homepage into index.html (run it after edits)
 - `robots.txt`, `sitemap.xml`: for search engines
 - `.nojekyll`: tells GitHub Pages to serve the files as they are
+
+## Previous version
+
+The site before the V2 redesign is saved as the git tag `site-v1-2026-12-14`. To look at it: `git checkout site-v1-2026-12-14` in a separate clone. To restore it on the live site, revert the redesign commit on `main`.
 
 ## Connect platforms
 
@@ -22,7 +28,7 @@ All platform IDs live in `config.js`. Leave a value empty to switch that platfor
 - `formEndpoint`: where the audit-request form sends leads (for example a Formspree form URL). While empty, the form opens a pre-filled email to you instead.
 - `ga4`, `googleAds` + `googleAdsLeadLabel`, `metaPixel`, `tiktokPixel`: analytics and ad pixels.
 
-`tracking.js` loads these only after a visitor clicks Accept on the cookie banner (the banner appears only once at least one ID is set). It reports three conversions to every platform that is set: a form lead, a click on Book a time, and a click on an email link.
+`tracking.js` loads these only after a visitor clicks Accept on the cookie banner (the banner appears only once at least one ID is set). Any link with `data-consent-open` reopens the banner. It reports conversions to every platform that is set: a click on a calendar booking link, a click on an email link and a click into the demo app. `formEndpoint` is unused while the site has no lead form.
 
 Search Console: verify the domain with a DNS TXT record in Squarespace (Domains, then DNS settings), then submit `https://wazigrowth.com/sitemap.xml`.
 
@@ -33,18 +39,12 @@ Search Console: verify the domain with a DNS TXT record in Squarespace (Domains,
     .venv/bin/python -m playwright install chromium
     .venv/bin/python build.py
 
-## Add a product
-
-Add one entry to the `PRODUCTS` list in `app.js`, copying the shape of an existing entry. The tab, hero, briefing, sections, chat options and the cross-link cards all come from it. Add `connectors` and `expSteps` to also show the Connect and Experiments sections.
-
 ## Publish on GitHub Pages
 
 1. Create a public repository, for example `wazigrowth-site`, under the `ashleykarani-boop` account.
 2. Upload these files to the root of the `main` branch.
 3. Go to Settings, then Pages. Under Build and deployment choose "Deploy from a branch", branch `main`, folder `/ (root)`, then Save.
 4. After a minute the site is live at `https://ashleykarani-boop.github.io/wazigrowth-site/`.
-
-Deep links to a solution use `?solution=marketing` and `?solution=fraud`.
 
 ## Connect a Cloudflare domain
 
@@ -56,6 +56,5 @@ Deep links to a solution use `?solution=marketing` and `?solution=fraud`.
 
 ## Before promoting the site
 
-- Add a short privacy notice, since visitors will contact you by email.
 - Confirm each social link opens the right profile.
 - Replace the About text with your own bio if you prefer.

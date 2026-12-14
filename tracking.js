@@ -117,7 +117,7 @@
     banner.setAttribute('aria-label', 'Cookie choices');
     banner.innerHTML =
       '<p>' + bannerText() + ' They load only if you accept. ' +
-      '<a href="#privacy">Privacy notice</a></p>' +
+      '<a href="privacy.html">Privacy notice</a></p>' +
       '<div class="consent-acts"><button type="button" class="btn btn-outline btn-sm" data-consent="denied">Reject</button>' +
       '<button type="button" class="btn btn-dark btn-sm" data-consent="granted">Accept</button></div>';
     document.body.appendChild(banner);

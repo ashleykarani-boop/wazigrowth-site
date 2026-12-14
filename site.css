@@ -1,0 +1,30 @@
+/* Shared basics for the homepage and the privacy notice. Section styles are inline in home.js and privacy.html. */
+html{scroll-behavior:smooth}
+body{margin:0;background:#F6EFE3}
+section[id],[id]{scroll-margin-top:16px}
+summary::-webkit-details-marker{display:none}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #8C5528;outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-9999px;top:8px;background:#2A1B12;color:#F6EFE3;padding:8px 14px;border-radius:8px;z-index:60}
+.skip:focus{left:8px}
+.inc{border-collapse:separate;border-spacing:0;overflow:clip}
+.inc tbody tr:last-child th,.inc tbody tr:last-child td{border-bottom:0}
+
+/* buttons used by the cookie banner (tracking.js) */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 22px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;border:1px solid transparent;font-family:inherit}
+.btn-dark{background:#2A1B12;color:#F6EFE3}
+.btn-outline{background:transparent;color:#2A1B12;border-color:#2A1B12}
+.btn-sm{padding:8px 16px;font-size:14px}
+
+/* cookie consent banner */
+.consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:640px;margin-inline:auto;background:#FFFBF4;border:1px solid #D3C09F;border-radius:12px;padding:16px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;box-shadow:0 18px 40px -18px rgba(42,27,18,.55);font-family:'DM Sans',system-ui,sans-serif}
+.consent p{flex:1 1 280px;margin:0;font-size:14px;line-height:1.5;color:#4E3C2E}
+.consent a{color:#2A1B12;text-underline-offset:3px}
+.consent-acts{display:flex;gap:10px}
+
+/* privacy notice on small screens */
+@media (max-width:640px){
+  .pv-wrap{padding-left:20px!important;padding-right:20px!important}
+  .pv-main{padding-top:40px!important;padding-bottom:72px!important}
+  .pv-main h1{font-size:40px!important}
+}
